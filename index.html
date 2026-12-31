@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V3.3 Admiral Screenshot Stress Test</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V3.6 New Year Admiral Decision Desk</title>
 <style>
 :root{--bg:#0b111a;--panel:#121c29;--panel2:#172333;--line:#26364a;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 18px 16px;position:sticky;top:0;background:#0d1520ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.wrap{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}h1 span{color:var(--gold)}.sub{font-size:12px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101925);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.metric small,.muted{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin-top:8px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:15px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}.pill.ok{color:var(--green);border-color:#28664f}.pill.warn{color:var(--gold);border-color:#725a2b}.btn{border:1px solid #43556d;background:#1a2a3d;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.chart{height:240px;width:100%;display:block;background:#0d1722;border-radius:10px;border:1px solid var(--line)}.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #35465a;border-radius:12px}.signal{font-size:22px;font-weight:750}.kv{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.tablewrap{overflow:auto}label{font-size:12px;color:var(--muted);display:grid;gap:5px}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.note{font-size:12px;line-height:1.55;color:var(--muted)}footer{padding:8px 16px 30px;color:var(--muted);font-size:11px;text-align:center}.hide{display:none!important}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}header{padding-top:18px}.metric strong{font-size:21px}}
 </style></head>
 <body>
-<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V3.3 ADMIRAL SCREENSHOT STRESS TEST · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
+<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V3.6 NEW YEAR ADMIRAL DECISION DESK · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
 <main>
 <section class="grid">
  <div class="card metric"><small>Capitale virtuale</small><strong id="capital">€100,00</strong><span class="muted">Parametro di simulazione</span></div>
@@ -22,6 +22,71 @@
 <div class="controls"><label>Inizio grafico %<input id="cropTop" type="number" min="0" max="90" value="11"></label><label>Fine grafico %<input id="cropBottom" type="number" min="10" max="100" value="88"></label><label>Da sinistra %<input id="cropLeft" type="number" min="0" max="80" value="2"></label><label>A destra %<input id="cropRight" type="number" min="20" max="100" value="96"></label></div>
 <div class="two"><div><canvas id="screenCanvas" class="chart" width="900" height="360" style="height:auto;max-height:360px;object-fit:contain"></canvas><div class="note" id="screenFileInfo">Nessuna immagine selezionata.</div></div><div><div id="screenResult" class="empty">Lettura cromatica preliminare. Il solo screenshot non fornisce OHLC verificabili.</div></div></div>
 <div class="card"><h3>Conferma manuale quotazioni MT5</h3><div class="controls"><label>Bid attuale<input id="screenBid" type="number" min="0" step="0.01" placeholder="es. 3556.88"></label><label>Ask attuale<input id="screenAsk" type="number" min="0" step="0.01" placeholder="es. 3557.18"></label></div><p class="note">Inserisci Bid e Ask letti ora da Quotazioni. Servono per controllare lo spread istantaneo, non ricostruiscono lo storico.</p></div>
+<div class="card" id="libertexModeCard" style="margin-top:14px;border-color:#b7791f">
+<h3>LIBERTEX REAL · Scheda contratto verificata da screenshot</h3>
+<p class="note">Profilo specifico per XAUUSD_C_3560. I parametri sotto sono trascritti dalla schermata Informazioni del 31/12/2026, non sono una quotazione live.</p>
+<div class="kv">
+<div>Strumento</div><b>3560 Call</b>
+<div>Ticker</div><b>XAUUSD_C_3560</b>
+<div>Importo minimo</div><b>€20</b>
+<div>Moltiplicatore massimo</div><b>×5</b>
+<div>Spread mostrato</div><b>0,90</b>
+<div>Limite minimo profitto/perdita</div><b>0%</b>
+<div>Importo massimo operazione</div><b>€50.000</b>
+<div>Liquidazione indicata</div><b>50%</b>
+<div>Orari negoziazione</div><b>Dom 23:05 – Ven 21:59</b>
+<div>Fascia senza negoziazione</div><b>Ogni giorno 21:59–23:05</b>
+<div>Contratto attuale</div><b>G</b>
+<div>Scadenza</div><b>22/01/2027</b>
+<div>Bid / Ask premio visibili</div><b>102,00 / 102,90</b>
+</div>
+<div class="signal gold">NO TRADE · STOP/TP NON CALCOLABILI CON I SOLI DATI DISPONIBILI</div>
+<p class="note">Lo screenshot non specifica il valore monetario per punto, il payoff della Call, la regola esatta del moltiplicatore e come viene applicato lo spread. Il 50% di liquidazione non è uno Stop Loss configurabile. Non trasformo questi dati in una perdita massima fittizia.</p>
+</div>
+<div class="card" id="libertexDecisionDesk" style="margin-top:14px;border-color:#c49a45">
+<h3>AMMIRAGLIO · LIBERTEX DECISION DESK</h3>
+<p class="note">Analisi prudente dei due screenshot Libertex del 31/12/2026. Il grafico mostra il premio del 3560 Call, non il prezzo spot XAUUSD. La decisione qui sotto separa il giudizio visivo dai livelli operativi realmente calcolabili.</p>
+<div class="kv">
+<div>Strumento riconosciuto</div><b>XAUUSD_C_3560 · Call</b>
+<div>Premio Bid / Ask nello screenshot</div><b>102,00 / 102,90</b>
+<div>Spread osservato</div><b>0,90 (circa 0,88% del Bid)</b>
+<div>Struttura visiva recente</div><b>Rimbalzo dal minimo e successiva congestione</b>
+<div>Conferma direzionale</div><b>Non dimostrata</b>
+<div>Prezzo spot XAUUSD contemporaneo</div><b>Non presente nello screenshot</b>
+</div>
+<div class="signal gold">DECISIONE SULLE IMMAGINI: ATTESA · NON ENTRARE ORA</div>
+<p class="note">Motivo: il premio del Call è vicino alla parte bassa della scala visibile, ma ha già rimbalzato e sta oscillando. Non abbiamo il sottostante XAUUSD contemporaneo, la formula del payoff né il valore in euro per punto. Uno stop/target in euro sarebbe quindi inventato. Il prezzo 102,00 non è una quotazione spot dell'oro.</p>
+<div class="divider"></div>
+<h3>Conferma tecnica manuale · per un piano condizionale</h3>
+<p class="note">Compila solo con valori letti da Libertex in tempo reale. Per decidere sul Call servono anche il prezzo del sottostante e i livelli di supporto/resistenza del premio.</p>
+<div class="controls">
+<label>Bid premio attuale (€ / punti)<input id="ldBid" type="number" step="0.01" min="0" placeholder="Bid live"></label>
+<label>Ask premio attuale<input id="ldAsk" type="number" step="0.01" min="0" placeholder="Ask live"></label>
+<label>XAUUSD sottostante live<input id="ldSpot" type="number" step="0.01" min="0" placeholder="Quotazione oro live"></label>
+<label>Strike Call<input id="ldStrike" type="number" step="0.01" value="3560"></label>
+<label>Supporto premio<input id="ldSupport" type="number" step="0.01" min="0" placeholder="Supporto grafico"></label>
+<label>Resistenza premio<input id="ldResistance" type="number" step="0.01" min="0" placeholder="Resistenza grafico"></label>
+<label>Valore € per 1 punto premio e per €1 investito<input id="ldPointValue" type="number" step="0.0001" min="0" placeholder="Da specifiche Libertex"></label>
+<label>Capitale disponibile (€)<input id="ldCapital" type="number" min="20" step="1" value="100"></label>
+<label>Importo posizione (€)<input id="ldStake" type="number" min="20" step="1" value="20"></label>
+<label>Moltiplicatore selezionato<input id="ldMultiplier" type="number" min="1" max="5" step="0.5" value="1"></label>
+<label>Rischio massimo desiderato (€)<input id="ldRisk" type="number" min="1" step="0.5" value="2"></label>
+</div>
+<button class="btn primary" id="runLibertexDecision">Valuta ingresso / uscita e livelli</button>
+<div id="libertexDecisionResult" class="empty" style="margin-top:12px">In attesa di dati verificati. La decisione iniziale resta NON ENTRARE.</div>
+<p class="note">Il calcolo non invia ordini. Non considera gap, liquidità, slippage, variazione della volatilità o rischio di scadenza. Se il valore €/punto non è noto, il motore blocca SL/TP monetari.</p>
+</div>
+<div class="card" id="libertexRiskCheck" style="margin-top:12px">
+<h3>Controllo esposizione Libertex · solo simulazione</h3>
+<p class="note">Calcola solo importo impegnato e limite teorico di esposizione con il moltiplicatore massimo dichiarato. Non stima P/L, stop loss o take profit.</p>
+<div class="controls">
+<label>Saldo conto (€)<input id="lxBalance" type="number" min="0" step="0.01" value="100"></label>
+<label>Importo posizione (€)<input id="lxStake" type="number" min="20" step="1" value="20"></label>
+<label>Moltiplicatore scelto<input id="lxMult" type="number" min="1" max="5" step="0.5" value="1"></label>
+</div>
+<button class="btn primary" id="runLibertexRisk">Verifica importo ed esposizione</button>
+<div id="libertexRiskResult" class="empty" style="margin-top:12px">Inserisci importo e moltiplicatore per verificare i limiti.</div>
+</div>
 <div class="card" id="localDecisionCard" style="margin-top:14px">
 <h3>ADMIRAL LOCAL · Piano condizionale</h3>
 <p class="note">Motore deterministico offline: usa la prevalenza cromatica rilevata e livelli di mercato che confermi manualmente. Non è un modello AI e non può leggere con certezza OHLC o prezzi dall'immagine.</p>
@@ -123,7 +188,7 @@
 <label>Slippage stimato (USD)<input id="slipInput" type="number" min="0" step="0.01" value="0.05"></label>
 <label>Commissioni per lato (€)<input id="feeInput" type="number" min="0" step="0.01" value="0" disabled></label>
 <label>Stop giornaliero (%)<input id="dailyInput" type="number" min="0.1" max="5" step="0.1" value="1"></label>
-</div><div class="controls" style="margin-top:12px"><button class="btn primary" id="runBtn" disabled>Esegui backtest</button><button class="btn" id="exportBtn" disabled>Esporta operazioni CSV</button></div><p class="note">La simulazione usa unità di rischio R e non converte automaticamente in lotti o importi monetari XAU/USD: per farlo servono le specifiche contrattuali esatte del tuo conto Libertex (valore per punto, volume minimo, costi e regole di esecuzione). Spread e slippage sono ipotesi inserite dall'utente e applicate in modo semplificato come costo per oncia; non rappresentano le condizioni verificate di Libertex. Le commissioni in euro sono escluse dal calcolo finché non sono note le specifiche contrattuali per convertirle correttamente in R.</p></section>
+</div><div class="controls" style="margin-top:12px"><button class="btn primary" id="runBtn" disabled>Esegui backtest</button><button class="btn" id="exportBtn" disabled>Esporta operazioni CSV</button></div><p class="note">La simulazione usa unità di rischio R e non converte automaticamente in lotti o importi monetari XAU/USD: per farlo servono le specifiche contrattuali esatte del tuo conto Libertex (valore per punto, volume minimo, costi e regole di esecuzione). Spread e slippage sono ipotesi inserite dall’utente e applicate in modo semplificato come costo per oncia; non rappresentano le condizioni verificate di Libertex. Le commissioni in euro sono escluse dal calcolo finché non sono note le specifiche contrattuali per convertirle correttamente in R.</p></section>
 <section class="grid">
  <div class="card metric"><small>Risultato netto</small><strong id="net">—</strong><span class="muted">In unità R</span></div>
  <div class="card metric"><small>Win rate</small><strong id="winrate">—</strong><span class="muted">Operazioni chiuse</span></div>
@@ -269,8 +334,29 @@ $('csvFile').addEventListener('change',async e=>{let f=e.target.files&&e.target.
 $('runBtn').addEventListener('click',()=>{if(rows.length)backtest()});$('mcBtn').addEventListener('click',monteCarlo);$('wfBtn').addEventListener('click',walkForward);$('compareBtn').addEventListener('click',compareStrategies);$('capitalInput').addEventListener('input',()=>{$('capital').textContent='€'+num('capitalInput',750).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})});$('sampleBtn').addEventListener('click',()=>{let blob=new Blob(['timestamp,open,high,low,close,spread\n'],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modello_xauusd_ohlc_m15.csv';a.click();URL.revokeObjectURL(a.href)});$('clearBtn').addEventListener('click',()=>{rows=[];results=[];$('csvFile').value='';$('dataStatus').textContent='Nessun dato caricato';$('dataStatus').className='pill';$('wfStatus').textContent='In attesa di dati';$('compareStatus').textContent='In attesa di dati';$('compareRows').innerHTML='<tr><td colspan="7" class="muted">Carica almeno 4.000 candele M15.</td></tr>';$('wfRows').innerHTML='<tr><td colspan="6" class="muted">Carica i dati e avvia la validazione.</td></tr>';$('importMsg').textContent='';$('runBtn').disabled=true;$('wfBtn').disabled=true;$('compareBtn').disabled=true;$('exportBtn').disabled=true;$('mcBtn').disabled=true;$('mcStatus').textContent='In attesa del backtest';$('freshnessStatus').textContent='Freschezza non verificata';$('freshnessStatus').className='pill warn';['mcP5','mcP50','mcP95','mcNeg'].forEach(id=>$(id).textContent='—');$('signal').textContent='IN ATTESA';$('signalSub').textContent='Carica dati M15';$('signalBox').className='empty';$('signalBox').textContent='In attesa di dati validi.';['trades','pf','net','winrate','dd','exp','rsi','atr','lastPrice'].forEach(x=>$(x).textContent=x==='trades'?'0':'—');$('trend').textContent='—';$('quality').textContent='Non verificata';$('tradeRows').innerHTML='<tr><td colspan="6" class="muted">Nessun backtest eseguito.</td></tr>';draw([],null)});$('exportBtn').addEventListener('click',()=>{let csv='timestamp_ingresso,direzione,prezzo_ingresso,prezzo_uscita,risultato_R,motivo\n'+results.map(t=>[new Date(t.entryTime).toISOString(),t.dir,t.entry,t.exit,t.result,t.reason].join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='erjon_trading_backtest.csv';a.click();URL.revokeObjectURL(a.href)});$('capital').textContent='€100,00';draw([],null);
 })();
 
+function runLibertexRisk(){
+ const out=$('libertexRiskResult');
+ const balance=Number($('lxBalance').value),stake=Number($('lxStake').value),mult=Number($('lxMult').value);
+ if(![balance,stake,mult].every(Number.isFinite)||balance<=0||stake<20||stake>50000||mult<1||mult>5){
+  out.className='empty';out.textContent='DATI NON VALIDI · Saldo positivo, importo almeno €20 e non oltre €50.000, moltiplicatore da 1× a 5×.';return;
+ }
+ if(stake>balance){
+  out.className='empty';out.innerHTML='<div class="signal gold">BLOCCO · IMPORTO SUPERIORE AL SALDO</div><p>La posizione richiede €'+stake.toFixed(2)+' ma il saldo inserito è €'+balance.toFixed(2)+'.</p>';return;
+ }
+ const exposure=stake*mult,free=balance-stake;
+ out.className='';
+ out.innerHTML='<div class="signal gold">SIMULAZIONE · NON È UN SEGNALE</div><div class="kv"><div>Importo impegnato</div><b>€'+stake.toFixed(2)+'</b><div>Moltiplicatore</div><b>'+mult.toFixed(1)+'×</b><div>Esposizione nozionale teorica</div><b>€'+exposure.toFixed(2)+'</b><div>Saldo non impegnato</div><b>€'+free.toFixed(2)+'</b><div>Minimo piattaforma</div><b>€20,00</b></div><p class="note">Esposizione teorica = importo × moltiplicatore, assumendo che il moltiplicatore si applichi in questo modo. Non equivale alla perdita massima né al valore di mercato del Call. Spread 0,90 e liquidazione 50% non sono stati convertiti in euro perché manca la formula contrattuale.</p>';
+}
+$('runLibertexRisk').addEventListener('click',runLibertexRisk);
+
 function runAdmiralLocal(){
  const out=$('admiralLocalResult');
+ const screenshotText=$('screenResult')?.textContent||'';
+ if(screenshotText.includes('PREVALENZA VISIVA') && document.getElementById('libertexModeCard')){
+  out.className='empty';
+  out.innerHTML='<div class="signal gold">NO TRADE · LIBERTEX CALL/PUT</div><p>Il grafico caricato è il derivato Libertex 3560 Call (XAUUSD_C_3560), non una quotazione spot XAUUSD verificata. Il motore MT5 CFD è disabilitato per questo screenshot per evitare l’uso errato del moltiplicatore 100 XAU/lotto.</p><p>Prima di calcolare livelli e quantità servono: quotazione XAUUSD sottostante aggiornata, moltiplicatore/valore per punto del contratto, bid/ask del premio e regole di stop della specifica Call.</p>';
+  return;
+ }
  const n=id=>Number($(id).value);
  const bid=n('admBid'),ask=n('admAsk'),hi=n('admHigh'),lo=n('admLow'),atr=n('admAtr'),fx=n('admFx'),cap=n('admCapital'),riskPct=n('admRisk'),spread=n('admSpread'),slip=n('admSlip');
  const vals=[bid,ask,hi,lo,atr,fx,cap,riskPct,spread,slip];
@@ -294,4 +380,39 @@ function runAdmiralLocal(){
  out.className='';out.innerHTML='<div class="signal '+(side==='BUY'?'green':'red')+'">'+side+' · SOLO SU CONFERMA</div><p>'+reason+'</p><div class="kv"><div>Trigger condizionale</div><b>'+trigger.toFixed(2)+' USD</b><div>Stop Loss</div><b>'+sl.toFixed(2)+' USD</b><div>Take Profit (2R)</div><b>'+tp.toFixed(2)+' USD</b><div>Volume calcolato</div><b>'+lots.toFixed(2)+' lotti</b><div>Rischio massimo stimato</div><b>€'+riskEur.toFixed(2)+'</b><div>Profitto target stimato</div><b>€'+Math.max(0,rewardEur).toFixed(2)+'</b><div>Spread inserito</div><b>'+spread.toFixed(2)+' USD</b><div>Rapporto R/R lordo</div><b>2,00 : 1</b></div><p class="note">Non è un ordine né una raccomandazione garantita. Attendi una chiusura M15 oltre il trigger; se il prezzo è già oltre il livello, ricalcola. Il calcolo usa 100 XAU/lotto, conversione manuale USD/EUR, spread/slippage inseriti e non include gap, swap o esecuzione peggiore.</p>';
 }
 $('runAdmiralLocal').addEventListener('click',runAdmiralLocal);
+
+function runLibertexDecision(){
+ const out=$('libertexDecisionResult');
+ const val=id=>Number($(id).value);
+ const bid=val('ldBid'),ask=val('ldAsk'),spot=val('ldSpot'),strike=val('ldStrike');
+ const sup=val('ldSupport'),res=val('ldResistance'),pv=val('ldPointValue');
+ const capital=val('ldCapital'),stake=val('ldStake'),mult=val('ldMultiplier'),risk=val('ldRisk');
+ const all=[bid,ask,spot,strike,sup,res,pv,capital,stake,mult,risk];
+ if(all.some(v=>!Number.isFinite(v))||bid<=0||ask<bid||spot<=0||strike<=0||sup<=0||res<=sup||pv<=0||capital<20||stake<20||stake>capital||mult<1||mult>5||risk<=0){
+  out.className='empty';
+  out.innerHTML='<div class="signal gold">NO TRADE · DATI INSUFFICIENTI</div><p>Inserisci quotazioni live Bid/Ask, XAUUSD sottostante, supporto e resistenza del premio, valore monetario per punto e importo. Non stimare i campi mancanti.</p>';
+  return;
+ }
+ const spread=ask-bid, mid=(ask+bid)/2;
+ if(spread/mid>0.015){
+  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · SPREAD ELEVATO</div><p>Spread pari a '+(100*spread/mid).toFixed(2)+'% del premio medio: costo troppo rilevante per un piano prudente.</p>';return;
+ }
+ if(spot<=strike){
+  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · CALL NON CONFERMATA</div><p>Il sottostante è a '+spot.toFixed(2)+' e lo strike è '+strike.toFixed(2)+'. Il Call è sotto/sulla soglia strike: manca una conferma rialzista del sottostante.</p>';return;
+ }
+ const entry=ask;
+ const stop=Math.max(sup,entry-risk/(pv*stake*mult));
+ const target=entry+2*(entry-stop);
+ const riskCalc=(entry-stop)*pv*stake*mult;
+ const targetCalc=(target-entry)*pv*stake*mult;
+ if(stop>=entry||riskCalc>risk+0.01){
+  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · RISCHIO NON COMPATIBILE</div><p>La distanza tecnica dal supporto non è compatibile con il rischio massimo indicato.</p>';return;
+ }
+ if(entry>=res){
+  out.className='empty';out.innerHTML='<div class="signal gold">ATTENDI · PREZZO VICINO/SOPRA RESISTENZA</div><p>Non inseguire il premio. Attendi un pullback o una rottura confermata con nuova chiusura del timeframe scelto.</p>';return;
+ }
+ out.className='';
+ out.innerHTML='<div class="signal green">SETUP CALL CONDIZIONALE · NON È UN ORDINE</div><div class="kv"><div>Ingresso massimo (Ask)</div><b>'+entry.toFixed(2)+'</b><div>Stop premio indicativo</div><b>'+stop.toFixed(2)+'</b><div>Target premio 2R</div><b>'+target.toFixed(2)+'</b><div>Rischio stimato</div><b>€'+riskCalc.toFixed(2)+'</b><div>Profitto teorico target</div><b>€'+targetCalc.toFixed(2)+'</b><div>Spread attuale</div><b>'+spread.toFixed(2)+'</b></div><p class="note">Setup condizionale solo se il sottostante resta sopra strike e il premio conferma supporto/resistenza. Il valore per punto è stato inserito dall’utente: verifica che sia quello ufficiale del contratto. Nessuna garanzia di esecuzione o profitto.</p>';
+}
+$('runLibertexDecision').addEventListener('click',runLibertexDecision);
 </script></body></html>
