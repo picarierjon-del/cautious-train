@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V3.2 Local Admiral Rules Engine</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V3.3 Admiral Screenshot Stress Test</title>
 <style>
 :root{--bg:#0b111a;--panel:#121c29;--panel2:#172333;--line:#26364a;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 18px 16px;position:sticky;top:0;background:#0d1520ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.wrap{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}h1 span{color:var(--gold)}.sub{font-size:12px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101925);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.metric small,.muted{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin-top:8px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:15px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}.pill.ok{color:var(--green);border-color:#28664f}.pill.warn{color:var(--gold);border-color:#725a2b}.btn{border:1px solid #43556d;background:#1a2a3d;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.chart{height:240px;width:100%;display:block;background:#0d1722;border-radius:10px;border:1px solid var(--line)}.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #35465a;border-radius:12px}.signal{font-size:22px;font-weight:750}.kv{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.tablewrap{overflow:auto}label{font-size:12px;color:var(--muted);display:grid;gap:5px}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.note{font-size:12px;line-height:1.55;color:var(--muted)}footer{padding:8px 16px 30px;color:var(--muted);font-size:11px;text-align:center}.hide{display:none!important}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}header{padding-top:18px}.metric strong{font-size:21px}}
 </style></head>
 <body>
-<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V3.2 LOCAL ADMIRAL RULES ENGINE · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
+<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V3.3 ADMIRAL SCREENSHOT STRESS TEST · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
 <main>
 <section class="grid">
  <div class="card metric"><small>Capitale virtuale</small><strong id="capital">€100,00</strong><span class="muted">Parametro di simulazione</span></div>
@@ -37,8 +37,23 @@
 <label>Spread (USD)<input id="admSpread" type="number" value="0.30" min="0" step="0.01"></label>
 <label>Slippage (USD)<input id="admSlip" type="number" value="0.05" min="0" step="0.01"></label>
 </div>
+<label>Ora ultima candela visibile (ora italiana)<input id="admChartTime" type="datetime-local" value="2026-12-31T01:15"></label>
+<label>Ora screenshot / controllo<input id="admCheckTime" type="datetime-local" value="2026-12-31T12:19"></label>
 <button class="btn primary" id="runAdmiralLocal">Calcola piano operativo condizionale</button>
 <div id="admiralLocalResult" class="empty" style="margin-top:12px">Inserisci quotazioni e livelli verificati per calcolare un piano. Senza questi dati il motore resta in NO TRADE.</div>
+<div class="card" style="margin-top:12px;border-color:#b7791f">
+<h3>Stress test · screenshot ricevuto</h3>
+<div class="kv">
+<div>Timeframe</div><b>M15</b>
+<div>Prezzo Bid visibile</div><b>3556,88 USD</b>
+<div>Estremi asse visibili</div><b>3515,15 – 3650,30 USD</b>
+<div>Ultimo orario asse visibile</div><b>31/12 · 01:15</b>
+<div>Ora screenshot</div><b>31/12 · 12:19</b>
+<div>Ritardo apparente</div><b class="red">11 h 04 min</b>
+<div>Lettura cromatica app</div><b>18 rosse · 2 verdi</b>
+</div>
+<p class="note">Esito del test: BLOCCO CORRETTO. Il grafico sembra non aggiornato rispetto all'ora dello screenshot. Il conteggio cromatico non è una serie OHLC e non prova un trend operativo. Nessun BUY/SELL o livello SL/TP può essere validato da questa immagine.</p>
+</div>
 </div>
 <p class="note">Il modulo non inventa segnali BUY/SELL né livelli numerici. Dal solo screenshot non si ricavano con precisione OHLC, spread storico, indicatori nascosti o prezzi eseguibili. Il piano numerico condizionale resta disponibile con CSV OHLC M15 recente.</p>
 </section>
@@ -261,6 +276,8 @@ function runAdmiralLocal(){
  const vals=[bid,ask,hi,lo,atr,fx,cap,riskPct,spread,slip];
  const bad=vals.some(v=>!Number.isFinite(v))||bid<=0||ask<bid||lo<=0||hi<=lo||atr<=0||fx<=0||fx>2||cap<=0||riskPct<=0||riskPct>2||spread<0||slip<0;
  if(bad){out.className='empty';out.textContent='NO TRADE · Dati mancanti o incoerenti. Inserisci Bid/Ask aggiornati, swing high/low, ATR e cambio USD/EUR verificati.';return;}
+ const chartTime=new Date($('admChartTime').value).getTime(),checkTime=new Date($('admCheckTime').value).getTime();
+ if(!Number.isFinite(chartTime)||!Number.isFinite(checkTime)||chartTime>checkTime||checkTime-chartTime>30*60*1000){out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · GRAFICO NON AGGIORNATO</div><p>L’ultima candela visibile è più vecchia di 30 minuti rispetto al controllo. Aggiorna MT5 e ripeti il test. Non usare livelli derivati da un grafico arretrato.</p>';return;}
  const result=$('screenResult').textContent;
  const bearish=result.includes('PREVALENZA VISIVA RIBASSISTA'),bullish=result.includes('PREVALENZA VISIVA RIALZISTA');
  const mid=(hi+lo)/2,buffer=Math.max(0.10,atr*0.10),stopBuffer=Math.max(0.20,atr*0.25);
