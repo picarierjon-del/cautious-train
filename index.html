@@ -1,555 +1,159 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V4.1 Admiral Signal Pro 3565 Call</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b121c">
+<title>Erjon Trading Intelligence Pro V7 · Ammiraglio Screenshot Engine</title>
 <style>
-:root{--bg:#0b111a;--panel:#121c29;--panel2:#172333;--line:#26364a;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 18px 16px;position:sticky;top:0;background:#0d1520ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.wrap{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}h1 span{color:var(--gold)}.sub{font-size:12px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101925);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.metric small,.muted{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin-top:8px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:15px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}.pill.ok{color:var(--green);border-color:#28664f}.pill.warn{color:var(--gold);border-color:#725a2b}.btn{border:1px solid #43556d;background:#1a2a3d;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.chart{height:240px;width:100%;display:block;background:#0d1722;border-radius:10px;border:1px solid var(--line)}.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #35465a;border-radius:12px}.signal{font-size:22px;font-weight:750}.kv{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.tablewrap{overflow:auto}label{font-size:12px;color:var(--muted);display:grid;gap:5px}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.note{font-size:12px;line-height:1.55;color:var(--muted)}footer{padding:8px 16px 30px;color:var(--muted);font-size:11px;text-align:center}.hide{display:none!important}
-@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}header{padding-top:18px}.metric strong{font-size:21px}}
-</style></head>
+:root{--bg:#0b121c;--panel:#121e2c;--line:#293b50;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d1520ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px}
+.wrap,main{max-width:980px;margin:auto}main{padding:14px;display:grid;gap:12px}
+h1{font-size:18px;margin:0}h1 span{color:var(--gold)}h2{font-size:15px;margin:0 0 8px}
+.sub,.muted,.note{font-size:12px;color:var(--muted)}.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.controls{justify-content:flex-start}.panel,.metric{background:linear-gradient(145deg,var(--panel),#101925);border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.metric strong{display:block;font-size:19px;margin:4px 0;font-variant-numeric:tabular-nums}
+.btn{border:1px solid #43556d;background:#1a2a3d;color:var(--txt);border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}.btn:disabled{opacity:.45}
+input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px;width:100%}label{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;color:var(--muted)}.ok{color:var(--green);border-color:#28664f}.warn{color:var(--gold);border-color:#725a2b}.bad{color:var(--red);border-color:#7a3838}
+.preview{width:100%;height:auto;max-height:430px;object-fit:contain;display:block;background:#0b121c;border:1px solid var(--line);border-radius:10px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.verdict{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0e1723}.big{font-size:27px;font-weight:900}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:13px;margin-top:10px}.kv div{color:var(--muted)}
+canvas#work{display:none}.meter{height:8px;background:#26364a;border-radius:20px;overflow:hidden}.meter>i{display:block;height:100%;background:var(--gold);width:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 25px}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
 <body>
-<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V4.1 ADMIRAL SIGNAL PRO 3565 CALL · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
+<header><div class="wrap row"><div><h1>ERJON <span>AMMIRAGLIO</span> V7</h1><div class="sub">Screenshot Engine · Elaborazione locale · Nessun ordine automatico</div></div><span class="pill warn">ANALISI SPERIMENTALE</span></div></header>
 <main>
-<section class="grid">
- <div class="card metric"><small>Capitale virtuale</small><strong id="capital">€100,00</strong><span class="muted">Parametro di simulazione</span></div>
- <div class="card metric"><small>Segnale attuale</small><strong id="signal" class="gold">IN ATTESA</strong><span id="signalSub" class="muted">Carica dati M15</span></div>
- <div class="card metric"><small>Operazioni test</small><strong id="trades">0</strong><span class="muted">Backtest su dati importati</span></div>
- <div class="card metric"><small>Profit factor</small><strong id="pf">—</strong><span class="muted">Al netto dei costi impostati</span></div>
+<section class="metrics">
+ <div class="metric"><small>Decisione</small><strong id="mDecision" class="gold">ATTENDERE</strong><span class="muted" id="mStatus">Nessuna immagine</span></div>
+ <div class="metric"><small>Candele candidate</small><strong id="mCandles">—</strong><span class="muted">Rilevamento cromatico</span></div>
+ <div class="metric"><small>Bias visivo</small><strong id="mBias">—</strong><span class="muted">Non è un segnale d'ingresso</span></div>
+ <div class="metric"><small>Affidabilità lettura</small><strong id="mQuality">—</strong><span class="muted">Qualità immagine, non probabilità</span></div>
 </section>
-<section class="panel" id="screenshotPanel">
-<div class="row"><div><h2>0 · Screenshot Intelligence · iPhone Edition</h2><div class="muted">Analisi locale · nessuna API AI · nessun invio di immagini</div></div><span class="pill ok">OFFLINE</span></div>
-<p class="note">Da iPhone: apri MT5 su XAUUSD, centra il grafico senza menu aperti, fai uno screenshot e selezionalo qui da Foto o File.</p>
-<div class="controls"><input type="file" id="screenFile" accept="image/*"><label>Timeframe<select id="screenTf"><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option></select></label><button class="btn primary" id="analyzeScreenBtn" disabled>Analizza screenshot</button></div>
-<div class="controls"><label>Inizio grafico %<input id="cropTop" type="number" min="0" max="90" value="11"></label><label>Fine grafico %<input id="cropBottom" type="number" min="10" max="100" value="88"></label><label>Da sinistra %<input id="cropLeft" type="number" min="0" max="80" value="2"></label><label>A destra %<input id="cropRight" type="number" min="20" max="100" value="96"></label></div>
-<div class="two"><div><canvas id="screenCanvas" class="chart" width="900" height="360" style="height:auto;max-height:360px;object-fit:contain"></canvas><div class="note" id="screenFileInfo">Nessuna immagine selezionata.</div></div><div><div id="screenResult" class="empty">Lettura cromatica preliminare. Il solo screenshot non fornisce OHLC verificabili.</div></div></div>
-<div class="card"><h3>Conferma manuale quotazioni MT5</h3><div class="controls"><label>Bid attuale<input id="screenBid" type="number" min="0" step="0.01" placeholder="es. 3556.88"></label><label>Ask attuale<input id="screenAsk" type="number" min="0" step="0.01" placeholder="es. 3557.18"></label></div><p class="note">Inserisci Bid e Ask letti ora da Quotazioni. Servono per controllare lo spread istantaneo, non ricostruiscono lo storico.</p></div>
-<div class="card" id="libertexModeCard" style="margin-top:14px;border-color:#b7791f">
-<h3>LIBERTEX REAL · Scheda contratto verificata da screenshot</h3>
-<p class="note">Profilo selezionato: 3565 Call. Attenzione: la scheda Informazioni fornita in precedenza era per 3560 Call, quindi i relativi limiti e moltiplicatori NON vengono trasferiti automaticamente a 3565 Call.</p>
-<div class="kv">
-<div>Strumento</div><b>3565 Call</b>
-<div>Ticker</div><b>XAUUSD_C_3565 · da verificare su Libertex</b>
-<div>Importo minimo</div><b>NON VERIFICATO per 3565</b>
-<div>Moltiplicatore massimo</div><b>NON VERIFICATO per 3565</b>
-<div>Spread storico 3565</div><b>Non assumere 0,90</b>
-<div>Limite minimo profitto/perdita</div><b>0%</b>
-<div>Importo massimo operazione</div><b>€50.000</b>
-<div>Regola di liquidazione</div><b>NON VERIFICATA per 3565</b>
-<div>Orari negoziazione</div><b>Dom 23:05 – Ven 21:59</b>
-<div>Fascia senza negoziazione</div><b>Ogni giorno 21:59–23:05</b>
-<div>Contratto attuale</div><b>G</b>
-<div>Scadenza mostrata</div><b>22/01/2027 · verificare che sia del 3565</b>
-<div>Bid / Ask ultimo screenshot 3565</div><b>98,70 / 99,60</b>
-</div>
-<div class="signal gold">NO TRADE · STOP/TP NON CALCOLABILI CON I SOLI DATI DISPONIBILI</div>
-<p class="note">Lo screenshot non specifica il valore monetario per punto, il payoff della Call, la regola esatta del moltiplicatore e come viene applicato lo spread. Il 50% di liquidazione non è uno Stop Loss configurabile. Non trasformo questi dati in una perdita massima fittizia.</p>
-</div>
-<div class="card" id="signalPro3565" style="margin-top:14px;border:1px solid #c49a45">
-<h3>AMMIRAGLIO SIGNAL PRO · 3565 CALL</h3>
-<p class="note">Motore locale a regole esplicite. Lo screenshot viene usato come contesto visivo, ma non può fornire OHLC numerici affidabili da solo. Inserisci i valori letti sul grafico Libertex: il motore non inventa prezzi. Il comando SELL significa chiudere/vendere il Call già posseduto, non aprire una Put.</p>
-<div class="formgrid">
-<label>Bid premio live<input id="spBid" type="number" step="0.01" placeholder="es. 100.50"></label>
-<label>Ask premio live<input id="spAsk" type="number" step="0.01" placeholder="es. 101.20"></label>
-<label>Ultima chiusura M15<input id="spClose1" type="number" step="0.01" placeholder="candela chiusa più recente"></label>
-<label>Chiusura M15 precedente<input id="spClose2" type="number" step="0.01" placeholder="candela chiusa precedente"></label>
-<label>Massimo recente / resistenza<input id="spResistance" type="number" step="0.01" placeholder="livello verificato"></label>
-<label>Minimo recente / supporto<input id="spSupport" type="number" step="0.01" placeholder="livello verificato"></label>
-<label>ATR M15 premio<input id="spAtr" type="number" step="0.01" placeholder="media range 14 candele"></label>
-<label>Rischio massimo (€)<input id="spRisk" type="number" min="0.01" step="0.5" value="2"></label>
-<label>Importo posizione (€)<input id="spStake" type="number" min="1" step="1" value="20"></label>
-<label>€ P/L per movimento premio 1,00<input id="spEuroPoint" type="number" min="0" step="0.01" placeholder="da simulazione / scheda 3565"></label>
-</div>
-<div class="controls" style="margin-top:10px"><button class="btn primary" id="spEvaluate">Genera segnale Ammiraglio</button><button class="btn" id="spClear">Azzera dati</button></div>
-<div id="spOutput" class="empty" style="margin-top:12px">IN ATTESA · Inserisci quotazioni e ultime candele M15 chiuse del 3565 Call.</div>
-<p class="note">Regole: spread massimo 1% del premio medio; BUY CALL solo con breakout sopra resistenza e due chiusure coerenti; SELL/CLOSE se il premio perde il supporto; altrimenti WAIT. SL = supporto meno 0,2 ATR; TP = 2R. Il risultato è un test rule-based, non una previsione AI né una garanzia di profitto.</p>
-</div>
-<div class="card" id="admiral3565" style="margin-top:14px;border-color:#c49a45">
-<h3>AMMIRAGLIO · PROFILO 3565 CALL</h3>
-<p class="note">Questo è il profilo principale selezionato. Il motore analizza il premio del 3565 Call, non il prezzo spot dell'oro e non il 3560 Call.</p>
-<div class="kv">
-<div>Contratto</div><b>3565 Call</b>
-<div>Timeframe screenshot</div><b>M15</b>
-<div>Bid premio</div><b>98,70</b>
-<div>Ask premio</div><b>99,60</b>
-<div>Spread</div><b>0,90</b>
-<div>Spread / premio medio</div><b>0,91%</b>
-<div>Struttura visibile</div><b>Rimbalzo dopo discesa, poi recupero verso 98,70</b>
-<div>Resistenza visiva prossima</div><b>100–101 circa</b>
-<div>Decisione attuale sullo screenshot</div><b>ATTENDERE · NO TRADE</b>
-</div>
-<div class="signal gold">NON ENTRARE ADESSO · 3565 CALL</div>
-<p class="note">Il premio è risalito ma non mostra una rottura confermata dell'area 100–101. Non abbiamo una chiusura M15 successiva, né i dati contrattuali specifici del 3565 per convertire un movimento del premio in rischio monetario. Non è possibile impostare uno SL/TP numerico affidabile da questa sola immagine.</p>
-<h3>Regole semplici per la prossima candela</h3>
-<ul>
-<li>CALL da rivalutare solo dopo chiusura M15 sopra 101 e retest che tenga l'area 100–101.</li>
-<li>Se il premio torna sotto 97, annullare lo scenario di recupero e attendere.</li>
-<li>Non aprire una posizione contraria automaticamente: un calo del Call non dimostra da solo un setup Put.</li>
-<li>Prima di dimensionare la posizione, acquisire la scheda Informazioni specifica del 3565 Call.</li>
-</ul>
-<div class="signal gold">SL / TP MONETARI BLOCCATI · SPECIFICHE 3565 MANCANTI</div>
-<p class="note">I livelli 101 e 97 sono riferimenti tecnici visivi indicativi sul premio, non ordini da inserire. Non usare le condizioni del 3560 Call per il 3565 Call.</p>
-</div>
-<div class="card" id="libertexSnapshotAdmiral" style="margin-top:14px;border-color:#c49a45">
-<h3>AMMIRAGLIO VISION · LIBERTEX M15</h3>
-<p class="note">Profilo di collaudo sullo screenshot Libertex caricato. Il motore è locale e deterministico: usa l'immagine per una lettura cromatica/strutturale, ma non è una rete neurale né un OCR finanziario certificato.</p>
-<div class="kv">
-<div>Contratto visualizzato</div><b>3565 Call · scadenza 22/01/2027</b>
-<div>Timeframe</div><b>M15 · etichetta GMT</b>
-<div>Premio Bid / Ask</div><b>98,70 / 99,60</b>
-<div>Spread assoluto</div><b>0,90</b>
-<div>Spread / premio medio</div><b>0,91%</b>
-<div>Struttura visiva precedente</div><b>Discesa da area 109–110 verso 94–95</b>
-<div>Movimento recente</div><b>Rimbalzo verso area 98,70</b>
-<div>Resistenza visiva vicina</div><b>Area 100–101 circa</b>
-<div>Conferma breakout M15</div><b>Non visibile / non confermata</b>
-</div>
-<div class="signal gold">DECISIONE: NO TRADE · ATTENDERE CONFERMA</div>
-<p class="note">Il premio sta rimbalzando dopo una discesa, ma è ancora sotto la prima area di resistenza visiva 100–101. Comprare ora significherebbe anticipare la rottura; vendere/comprare Put contro il rimbalzo non è confermato. La sola fotografia non consente di validare la chiusura dell'ultima candela, lo spot XAUUSD né il payoff monetario del Call.</p>
-<div class="divider"></div>
-<h3>Regole operative da verificare sul prossimo M15</h3>
-<div class="kv">
-<div>Scenario CALL da osservare</div><b>Chiusura M15 sopra 100,00–101,00 e retest tenuto</b>
-<div>Scenario di invalidazione rialzista</div><b>Ritorno sotto area 97,00</b>
-<div>Scenario ribassista</div><b>Perdita confermata dell'area 96,00–97,00</b>
-<div>Operazione adesso</div><b>NESSUNA</b>
-</div>
-<p class="note">100–101, 97 e 96 sono zone indicative lette dalla scala del premio nello screenshot, non ordini né stop monetari garantiti. Non inserirle come SL/TP reali senza conoscere le regole del contratto.</p>
-<div class="divider"></div>
-<h3>Check aggiornato per il prossimo screenshot</h3>
-<div class="controls">
-<label>Bid premio attuale<input id="visionBid" type="number" step="0.01" value="98.70"></label>
-<label>Ask premio attuale<input id="visionAsk" type="number" step="0.01" value="99.60"></label>
-<label>Ultima chiusura M15<input id="visionClose" type="number" step="0.01" placeholder="Inserisci solo a candela chiusa"></label>
-<label>Supporto premio confermato<input id="visionSupport" type="number" step="0.01" placeholder="Livello verificato"></label>
-<label>Resistenza premio confermata<input id="visionResistance" type="number" step="0.01" placeholder="Livello verificato"></label>
-<label>Valore € per punto del contratto<input id="visionEuroPoint" type="number" step="0.0001" placeholder="Da scheda Libertex"></label>
-<label>Importo investito (€)<input id="visionStake" type="number" min="20" step="1" value="20"></label>
-<label>Rischio massimo (€)<input id="visionRisk" type="number" min="0.01" step="0.5" value="2"></label>
-</div>
-<button class="btn primary" id="runVisionDecision">Rivaluta screenshot e condizioni</button>
-<div id="visionDecisionResult" class="empty" style="margin-top:12px">Esito collaudo immagine: NO TRADE. Aggiorna i campi soltanto con dati live e livelli confermati.</div>
-</div>
-<div class="card" id="libertexDecisionDesk" style="margin-top:14px;border-color:#c49a45">
-<h3>AMMIRAGLIO · LIBERTEX DECISION DESK</h3>
-<p class="note">Analisi prudente dei due screenshot Libertex del 31/12/2026. Il grafico mostra il premio del 3560 Call, non il prezzo spot XAUUSD. La decisione qui sotto separa il giudizio visivo dai livelli operativi realmente calcolabili.</p>
-<div class="kv">
-<div>Strumento riconosciuto</div><b>XAUUSD_C_3565 · Call</b>
-<div>Premio Bid / Ask nello screenshot</div><b>102,00 / 102,90</b>
-<div>Spread osservato</div><b>0,90 (circa 0,88% del Bid)</b>
-<div>Struttura visiva recente</div><b>Rimbalzo dal minimo e successiva congestione</b>
-<div>Conferma direzionale</div><b>Non dimostrata</b>
-<div>Prezzo spot XAUUSD contemporaneo</div><b>Non presente nello screenshot</b>
-</div>
-<div class="signal gold">DECISIONE SULLE IMMAGINI: ATTESA · NON ENTRARE ORA</div>
-<p class="note">Motivo: il premio del Call è vicino alla parte bassa della scala visibile, ma ha già rimbalzato e sta oscillando. Non abbiamo il sottostante XAUUSD contemporaneo, la formula del payoff né il valore in euro per punto. Uno stop/target in euro sarebbe quindi inventato. Il prezzo 102,00 non è una quotazione spot dell'oro.</p>
-<div class="divider"></div>
-<h3>Conferma tecnica manuale · per un piano condizionale</h3>
-<p class="note">Compila solo con valori letti da Libertex in tempo reale. Per decidere sul Call servono anche il prezzo del sottostante e i livelli di supporto/resistenza del premio.</p>
-<div class="controls">
-<label>Bid premio attuale (€ / punti)<input id="ldBid" type="number" step="0.01" min="0" placeholder="Bid live"></label>
-<label>Ask premio attuale<input id="ldAsk" type="number" step="0.01" min="0" placeholder="Ask live"></label>
-<label>XAUUSD sottostante live<input id="ldSpot" type="number" step="0.01" min="0" placeholder="Quotazione oro live"></label>
-<label>Strike Call<input id="ldStrike" type="number" step="0.01" value="3560"></label>
-<label>Supporto premio<input id="ldSupport" type="number" step="0.01" min="0" placeholder="Supporto grafico"></label>
-<label>Resistenza premio<input id="ldResistance" type="number" step="0.01" min="0" placeholder="Resistenza grafico"></label>
-<label>Valore € per 1 punto premio e per €1 investito<input id="ldPointValue" type="number" step="0.0001" min="0" placeholder="Da specifiche Libertex"></label>
-<label>Capitale disponibile (€)<input id="ldCapital" type="number" min="20" step="1" value="100"></label>
-<label>Importo posizione (€)<input id="ldStake" type="number" min="20" step="1" value="20"></label>
-<label>Moltiplicatore selezionato<input id="ldMultiplier" type="number" min="1" max="5" step="0.5" value="1"></label>
-<label>Rischio massimo desiderato (€)<input id="ldRisk" type="number" min="1" step="0.5" value="2"></label>
-</div>
-<button class="btn primary" id="runLibertexDecision">Valuta ingresso / uscita e livelli</button>
-<div id="libertexDecisionResult" class="empty" style="margin-top:12px">In attesa di dati verificati. La decisione iniziale resta NON ENTRARE.</div>
-<p class="note">Il calcolo non invia ordini. Non considera gap, liquidità, slippage, variazione della volatilità o rischio di scadenza. Se il valore €/punto non è noto, il motore blocca SL/TP monetari.</p>
-</div>
-<div class="card" id="libertexRiskCheck" style="margin-top:12px">
-<h3>Controllo esposizione Libertex · solo simulazione</h3>
-<p class="note">Calcola solo importo impegnato e limite teorico di esposizione con il moltiplicatore massimo dichiarato. Non stima P/L, stop loss o take profit.</p>
-<div class="controls">
-<label>Saldo conto (€)<input id="lxBalance" type="number" min="0" step="0.01" value="100"></label>
-<label>Importo posizione (€)<input id="lxStake" type="number" min="20" step="1" value="20"></label>
-<label>Moltiplicatore scelto<input id="lxMult" type="number" min="1" max="5" step="0.5" value="1"></label>
-</div>
-<button class="btn primary" id="runLibertexRisk">Verifica importo ed esposizione</button>
-<div id="libertexRiskResult" class="empty" style="margin-top:12px">Inserisci importo e moltiplicatore per verificare i limiti.</div>
-</div>
-<div class="card" id="localDecisionCard" style="margin-top:14px">
-<h3>ADMIRAL LOCAL · Piano condizionale</h3>
-<p class="note">Motore deterministico offline: usa la prevalenza cromatica rilevata e livelli di mercato che confermi manualmente. Non è un modello AI e non può leggere con certezza OHLC o prezzi dall'immagine.</p>
-<div class="controls">
-<label>Bid aggiornato (USD)<input id="admBid" type="number" step="0.01" min="0" placeholder="Prezzo Bid MT5"></label>
-<label>Ask aggiornato (USD)<input id="admAsk" type="number" step="0.01" min="0" placeholder="Prezzo Ask MT5"></label>
-<label>Massimo swing recente<input id="admHigh" type="number" step="0.01" min="0" placeholder="Resistenza / massimo"></label>
-<label>Minimo swing recente<input id="admLow" type="number" step="0.01" min="0" placeholder="Supporto / minimo"></label>
-<label>ATR M15 verificato (USD)<input id="admAtr" type="number" step="0.01" min="0" placeholder="Da MT5/indicatore"></label>
-<label>Cambio USD→EUR<input id="admFx" type="number" step="0.000001" min="0" max="2" placeholder="Cambio aggiornato"></label>
-<label>Capitale simulato (€)<input id="admCapital" type="number" value="100" min="1" step="1"></label>
-<label>Rischio per trade (%)<input id="admRisk" type="number" value="0.5" min="0.1" max="2" step="0.1"></label>
-<label>Spread (USD)<input id="admSpread" type="number" value="0.30" min="0" step="0.01"></label>
-<label>Slippage (USD)<input id="admSlip" type="number" value="0.05" min="0" step="0.01"></label>
-</div>
-<label>Ora ultima candela visibile (ora italiana)<input id="admChartTime" type="datetime-local" value="2026-12-31T01:15"></label>
-<label>Ora screenshot / controllo<input id="admCheckTime" type="datetime-local" value="2026-12-31T12:19"></label>
-<button class="btn primary" id="runAdmiralLocal">Calcola piano operativo condizionale</button>
-<div id="admiralLocalResult" class="empty" style="margin-top:12px">Inserisci quotazioni e livelli verificati per calcolare un piano. Senza questi dati il motore resta in NO TRADE.</div>
-<div class="card" style="margin-top:12px;border-color:#b7791f">
-<h3>Stress test · screenshot ricevuto</h3>
-<div class="kv">
-<div>Timeframe</div><b>M15</b>
-<div>Prezzo Bid visibile</div><b>3556,88 USD</b>
-<div>Estremi asse visibili</div><b>3515,15 – 3650,30 USD</b>
-<div>Ultimo orario asse visibile</div><b>31/12 · 01:15</b>
-<div>Ora screenshot</div><b>31/12 · 12:19</b>
-<div>Ritardo apparente</div><b class="red">11 h 04 min</b>
-<div>Lettura cromatica app</div><b>18 rosse · 2 verdi</b>
-</div>
-<p class="note">Esito del test: BLOCCO CORRETTO. Il grafico sembra non aggiornato rispetto all'ora dello screenshot. Il conteggio cromatico non è una serie OHLC e non prova un trend operativo. Nessun BUY/SELL o livello SL/TP può essere validato da questa immagine.</p>
-</div>
-</div>
-<p class="note">Il modulo non inventa segnali BUY/SELL né livelli numerici. Dal solo screenshot non si ricavano con precisione OHLC, spread storico, indicatori nascosti o prezzi eseguibili. Il piano numerico condizionale resta disponibile con CSV OHLC M15 recente.</p>
-</section>
-<section class="panel"><div class="row"><div><h2>1 · Importazione dati di mercato</h2><div class="muted">CSV OHLC M15 · integrità temporale e qualità dati</div></div><span class="pill" id="dataStatus">Nessun dato caricato</span><span class="pill warn" id="freshnessStatus">Freschezza non verificata</span></div><div class="controls" style="margin-top:12px"><input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain,application/vnd.ms-excel"><button class="btn" id="sampleBtn">Scarica CSV modello</button><button class="btn" id="clearBtn">Azzera sessione</button></div><p class="note">Formato richiesto: timestamp,open,high,low,close. Facoltativo: spread. Una riga per candela M15, ordine cronologico già crescente, timestamp ISO-8601 con Z o offset esplicito, orario di apertura candela, prezzi in USD per oncia. Le ore H1 incomplete o con barre mancanti non alimentano il filtro trend. Il file deve provenire da una fonte dati autorizzata. Il modello CSV contiene solo intestazioni, non quotazioni.</p><div id="importMsg" class="note"></div></section>
-<section class="two">
- <div class="panel"><div class="row"><h2>2 · Grafico XAU/USD</h2><span class="pill">M15 · ultime 120 candele</span></div><canvas id="chart" class="chart" width="900" height="300"></canvas><div class="note" id="chartNote">Carica un CSV M15 reale per visualizzare i prezzi e gli indicatori.</div></div>
- <div class="panel"><h2>3 · Motore segnali</h2><div id="signalBox" class="empty">In attesa di dati validi.<br>Il sistema non si collega al conto Libertex e non invia ordini.</div><div class="kv" style="margin-top:12px"><div>Trend H1</div><b id="trend">—</b><div>RSI 14 M15</div><b id="rsi">—</b><div>ATR 14 M15</div><b id="atr">—</b><div>Ultima chiusura</div><b id="lastPrice">—</b><div>Qualità dati</div><b id="quality">Non verificata</b></div></div>
-</section>
-
-<section class="panel" id="admiralDecisionPanel">
- <div class="row"><h2>ADMIRAL · Piano operativo condizionale</h2><span class="pill warn">Solo dati OHLC CSV</span></div>
- <div id="admiralDecision" class="empty">Carica un CSV XAUUSD M15 recente e verificato. Uno screenshot da solo non consente prezzi d'ingresso, stop e target affidabili.</div>
- <p class="note">Piano condizionale, non ordine immediato. Il prezzo di trigger non equivale al prezzo di esecuzione. Verifica bid/ask e costi sul ticket MT5.</p>
-</section>
-<section class="panel" id="brokerSpecPanel">
- <div class="row"><h2>Riferimenti broker verificati online · Libertex</h2><span class="pill warn">Da confermare sul tuo conto</span></div>
- <div class="kv">
-  <div>Oro CFD – margine pubblicato</div><b>5% (leva 1:20)</b>
-  <div>Volume minimo MT5 pubblicato</div><b>0,01 LOT</b>
-  <div>Spread</div><b>Variabile</b>
-  <div>Swap overnight</div><b>Può essere applicato</b>
+<section class="panel">
+ <div class="row"><h2>1 · Screenshot Libertex</h2><span class="pill ok">Offline</span></div>
+ <div class="controls">
+  <input id="file" type="file" accept="image/*" style="max-width:310px">
+  <button class="btn primary" id="analyze" disabled>Analizza screenshot</button>
+  <button class="btn" id="reset">Reset</button>
  </div>
- <p class="note">Riferimenti generali della documentazione pubblica Libertex, non una conferma delle condizioni effettive del tuo server/demo. Le specifiche possono dipendere da entità, piattaforma, classificazione cliente e strumento. La schermata che hai inviato mostra un contratto “3555 Call” con scadenza: non è sufficiente per identificarlo come un CFD XAUUSD MT5 standard. Le condizioni del CFD oro NON vanno applicate a un'opzione/contratto Call.</p>
- <p class="note">Prima di dimensionare qualsiasi posizione occorre selezionare lo strumento esatto e verificare contract size, tick size, tick value, volume minimo/step, valuta di profitto, spread, commissioni, swap e margine nella specifica del simbolo del tuo conto.</p>
- <div class="controls"><button class="btn" type="button" onclick="window.open('https://libertex.com/terms-fees','_blank')">Condizioni e costi Libertex</button><button class="btn" type="button" onclick="window.open('https://libertex.com/specification','_blank')">Specifiche strumenti Libertex</button></div>
-</section>
-<section class="panel" id="verifiedXauSpecs">
- <div class="row"><h2>Specifiche XAUUSD · MT5</h2><span class="pill good">Da screenshot utente</span></div>
- <div class="kv">
- <div>Contract size</div><b>100 XAU / lotto</b><div>Digits / point</div><b>2 / 0,01 USD</b>
- <div>Volume minimo / step</div><b>0,01 / 0,01 lotti</b><div>Stop level</div><b>100 punti = 1,00 USD</b>
- <div>Valuta profitto</div><b>USD</b><div>Valuta margine</div><b>XAU</b>
- <div>Margine visualizzato</div><b>~€335,45 / lotto</b><div>Margine indicativo 0,01</div><b>~€3,35</b>
+ <div class="form">
+  <label>Ritaglio alto %<input id="top" type="number" min="0" max="80" value="12"></label>
+  <label>Ritaglio basso %<input id="bottom" type="number" min="20" max="100" value="88"></label>
+  <label>Ritaglio sinistra %<input id="left" type="number" min="0" max="80" value="4"></label>
+  <label>Ritaglio destra %<input id="right" type="number" min="20" max="100" value="92"></label>
  </div>
- <p class="note">Il margine è indicativo e può cambiare. Stop level è una distanza minima tecnica, non uno stop consigliato. Il valore monetario finale dipende dal cambio USD/EUR, spread, slippage, commissioni e condizioni del server.</p>
-</section>
-<section class="panel" id="capitalRiskPanel">
- <div class="row"><div><h2>5 · Capital & Risk Manager · conto demo</h2><div class="muted">Pianificazione del rischio, dimensionamento e limiti di esposizione</div></div><span class="pill warn">NESSUN ORDINE AUTOMATICO</span></div>
- <label>Strumento da simulare<select id="rmInstrument"><option value="mt5gold" selected>XAUUSD MT5 · specifiche dalle schermate</option><option value="unknown">Non verificato – blocca il calcolo</option><option value="option">Call/Put o opzione Libertex</option></select></label>
- <p class="note" id="rmInstrumentWarning">XAUUSD MT5 identificato dalle tue schermate: contratto 100 XAU, 2 decimali, minimo 0,01 lotti, step 0,01, stop level 100 punti (1,00 USD).</p>
- <p class="note">Il capitale investito/margine (€10, ad esempio) NON coincide con la perdita massima. Per calcolare correttamente la quantità servono le specifiche del contratto del broker. Il calcolatore usa il contratto verificato: 1,00 lotto = 100 XAU, quindi un movimento di 1 USD vale 100 USD per lotto. Inserisci il cambio USD/EUR corrente; spread e slippage vanno aggiunti separatamente.</p>
- <div class="formgrid">
-  <label>Capitale conto (€)<input id="rmCapital" type="number" min="1" step="1" value="100"></label>
-  <label>Rischio massimo per trade (%)<input id="rmRiskPct" type="number" min="0.1" max="2" step="0.1" value="0.5"></label>
-  <label>Rischio massimo giornaliero (%)<input id="rmDailyPct" type="number" min="0.5" max="5" step="0.5" value="2"></label>
-  <label>Massimo posizioni aperte<input id="rmMaxPos" type="number" min="1" max="5" step="1" value="2"></label>
-  <label>Prezzo ingresso (USD)<input id="rmEntry" type="number" min="0" step="0.01" placeholder="es. 2350.00"></label>
-  <label>Stop loss (USD)<input id="rmStop" type="number" min="0" step="0.01" placeholder="es. 2345.00"></label>
-  <label>Take profit (USD)<input id="rmTarget" type="number" min="0" step="0.01" placeholder="es. 2360.00"></label>
-  <label>Cambio USD→EUR (EUR per 1 USD)<input id="rmValue" type="number" min="0" max="2" step="0.000001" placeholder="Inserisci cambio aggiornato"></label>
-  <label>Spread stimato (USD)<input id="rmSpread" type="number" min="0" step="0.01" value="0.30"></label>
-  <label>Slippage prudenziale (USD)<input id="rmSlip" type="number" min="0" step="0.01" value="0.05"></label>
-  <label>Commissioni round-turn (€ per lotto)<input id="rmCommission" type="number" min="0" step="0.01" value="0"></label>
+ <div class="split" style="margin-top:12px">
+  <div><img id="preview" class="preview" alt="Anteprima screenshot Libertex"><div id="imageMeta" class="note" style="margin-top:6px">Carica uno screenshot M15 nitido, con candele e scala prezzi visibili.</div></div>
+  <div class="verdict">
+   <div id="decision" class="big gold">ATTENDERE</div>
+   <div id="reason" class="note">Carica un'immagine per iniziare. Il sistema non inventa prezzi mancanti.</div>
+   <div class="kv">
+    <div>Strumento riconosciuto</div><b id="instrument">Non verificato</b>
+    <div>Candele verdi / rosse</div><b id="counts">—</b>
+    <div>Sequenza rilevata</div><b id="sequence">—</b>
+    <div>Direzione visiva</div><b id="direction">—</b>
+    <div>Prezzo / asse letto</div><b class="gold">Non disponibile</b>
+    <div>Entry / SL / TP</div><b class="gold">Non calcolabili</b>
+    <div>Rischio in euro</div><b class="gold">Non verificabile</b>
+   </div>
+  </div>
  </div>
- <div class="controls" style="margin-top:12px"><button class="btn primary" id="rmCalc">Calcola piano di rischio</button><button class="btn" id="rmReset">Ripristina</button></div>
- <div id="rmOutput" class="empty" style="margin-top:12px">Conto in EUR · capitale di simulazione €100. Inserisci ingresso, stop, target e cambio USD/EUR aggiornato. Il calcolo include spread, slippage prudenziale e commissioni inserite; non invia ordini.</div>
- <p class="note">Regole prudenziali iniziali di simulazione: rischio 0,5% per operazione, massimo 2 posizioni, stop giornaliero 2%. Le posizioni sullo stesso sottostante o fortemente correlate devono essere conteggiate come un unico rischio aggregato. Nessuna strategia garantisce che una posizione successiva compensi una perdita precedente.</p>
 </section>
-
-<section class="panel"><div class="row"><h2>4 · Parametri di simulazione</h2><span class="pill warn">Non sono ordini reali</span></div><div class="formgrid">
-<label>Strategia da simulare<select id="strategyInput"><option value="pullback">A · Trend & Pullback (RSI 50)</option><option value="momentum">B · Trend Momentum (RSI 55/45)</option></select></label>
-<label>Capitale virtuale (€)<input id="capitalInput" type="number" min="100" step="50" value="750"></label>
-<label>Rischio teorico (%)<input id="riskInput" type="number" min="0.05" max="1" step="0.05" value="0.25"></label>
-<label>Stop ATR ×<input id="stopInput" type="number" min="0.5" max="5" step="0.1" value="1.5"></label>
-<label>Target R:R<input id="rrInput" type="number" min="0.5" max="5" step="0.25" value="2"></label>
-<label>Spread stimato (USD)<input id="spreadInput" type="number" min="0" step="0.01" value="0.30"></label>
-<label>Slippage stimato (USD)<input id="slipInput" type="number" min="0" step="0.01" value="0.05"></label>
-<label>Commissioni per lato (€)<input id="feeInput" type="number" min="0" step="0.01" value="0" disabled></label>
-<label>Stop giornaliero (%)<input id="dailyInput" type="number" min="0.1" max="5" step="0.1" value="1"></label>
-</div><div class="controls" style="margin-top:12px"><button class="btn primary" id="runBtn" disabled>Esegui backtest</button><button class="btn" id="exportBtn" disabled>Esporta operazioni CSV</button></div><p class="note">La simulazione usa unità di rischio R e non converte automaticamente in lotti o importi monetari XAU/USD: per farlo servono le specifiche contrattuali esatte del tuo conto Libertex (valore per punto, volume minimo, costi e regole di esecuzione). Spread e slippage sono ipotesi inserite dall’utente e applicate in modo semplificato come costo per oncia; non rappresentano le condizioni verificate di Libertex. Le commissioni in euro sono escluse dal calcolo finché non sono note le specifiche contrattuali per convertirle correttamente in R.</p></section>
-<section class="grid">
- <div class="card metric"><small>Risultato netto</small><strong id="net">—</strong><span class="muted">In unità R</span></div>
- <div class="card metric"><small>Win rate</small><strong id="winrate">—</strong><span class="muted">Operazioni chiuse</span></div>
- <div class="card metric"><small>Max drawdown</small><strong id="dd">—</strong><span class="muted">In unità R</span></div>
- <div class="card metric"><small>Expectancy</small><strong id="exp">—</strong><span class="muted">R per operazione</span></div>
+<section class="panel">
+ <h2>2 · Controlli di qualità</h2>
+ <div class="row"><span class="muted">Rilevamento elementi compatibili con candele</span><b id="qText">In attesa</b></div>
+ <div class="meter" style="margin:8px 0 10px"><i id="qBar"></i></div>
+ <div id="checks" class="note">Non è ancora stata analizzata un'immagine.</div>
 </section>
-<section class="panel"><div class="row"><h2>5 · Validazione cronologica walk-forward</h2><span class="pill warn">Non è una garanzia predittiva</span></div><p class="note">Divide i dati in sequenza temporale: 60% sviluppo, 20% validazione, 20% test finale. Ogni blocco viene valutato solo nel proprio intervallo; gli indicatori possono usare esclusivamente barre precedenti. Le posizioni aperte a fine intervallo sono escluse e conteggiate a parte.</p><div class="controls"><button class="btn" id="wfBtn" disabled>Esegui walk-forward</button><span class="pill" id="wfStatus">In attesa di dati</span></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Fase</th><th>Trade</th><th>Win rate</th><th>Profit factor</th><th>Netto R</th><th>Max DD R</th></tr></thead><tbody id="wfRows"><tr><td colspan="6" class="muted">Carica i dati e avvia la validazione.</td></tr></tbody></table></div></section>
-<section class="panel"><div class="row"><h2>6 · Strategy Lab – confronto controllato</h2><span class="pill warn">Stessi dati e stessi costi</span></div><p class="note">Confronta due regole predefinite senza ottimizzazione automatica: A usa il recupero RSI oltre 50; B richiede una soglia di momentum più severa (55 per BUY, 45 per SELL). Entrambe mantengono filtro trend H1, chiusura M15 oltre EMA20 e stop ATR. Il confronto non seleziona automaticamente una strategia vincente. Il piano operativo condizionale è generato solo da CSV M15 recente, mai dal solo screenshot.</p><div class="controls"><button class="btn" id="compareBtn" disabled>Confronta A e B su walk-forward</button><span class="pill" id="compareStatus">In attesa di dati</span></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Strategia</th><th>Fase</th><th>Trade</th><th>Win rate</th><th>PF</th><th>Netto R</th><th>Max DD R</th></tr></thead><tbody id="compareRows"><tr><td colspan="7" class="muted">Carica almeno 4.000 candele M15.</td></tr></tbody></table></div></section>
-<section class="panel"><div class="row"><h2>7 · Monte Carlo – robustezza dei risultati</h2><span class="pill warn">Analisi statistica, non previsione</span></div><p class="note">Rimescola con reinserimento i risultati R dei trade già generati per stimare la variabilità di sequenze alternative. Non crea nuovi segnali e non corregge bias, dati errati o costi sottostimati. Esegui prima il backtest.</p><div class="controls"><label>Simulazioni<select id="mcRuns"><option value="1000">1.000</option><option value="5000" selected>5.000</option><option value="10000">10.000</option></select></label><label>Trade per percorso<input id="mcTrades" type="number" min="10" max="500" step="10" value="100"></label><button class="btn" id="mcBtn" disabled>Esegui Monte Carlo</button><span class="pill" id="mcStatus">In attesa del backtest</span></div><div class="grid" style="margin-top:12px"><div class="card metric"><small>5° percentile risultato</small><strong id="mcP5">—</strong><span class="muted">R cumulativi</span></div><div class="card metric"><small>Mediana</small><strong id="mcP50">—</strong><span class="muted">R cumulativi</span></div><div class="card metric"><small>95° percentile</small><strong id="mcP95">—</strong><span class="muted">R cumulativi</span></div><div class="card metric"><small>Percorsi negativi</small><strong id="mcNeg">—</strong><span class="muted">Percentuale</span></div></div><p class="note" id="mcNote">I risultati Monte Carlo sono disponibili dopo un backtest con almeno 10 operazioni chiuse.</p></section>
-<section class="two"><div class="panel"><h2>8 · Storico operazioni simulate</h2><div class="tablewrap"><table><thead><tr><th>Ingresso</th><th>Verso</th><th>Prezzo</th><th>Uscita</th><th>Risultato R</th><th>Motivo</th></tr></thead><tbody id="tradeRows"><tr><td colspan="6" class="muted">Nessun backtest eseguito.</td></tr></tbody></table></div></div><div class="panel"><h2>9 · Controlli di sicurezza</h2><div class="kv"><div>Trading reale</div><b class="red">DISABILITATO</b><div>Connessione conto</div><b>ASSENTE</b><div>Auto-esecuzione</div><b>DISABILITATA</b><div>Martingala</div><b>NON PREVISTA</b><div>Prezzi live</div><b>NON CONNESSI</b><div>Persistenza</div><b>Solo sessione locale</b></div><p class="note">I dati di sessione non sono sincronizzati con Libertex. Esporta i risultati CSV per archiviarli. Il backtest usa un criterio conservativo: se stop e target sono entrambi toccati nella stessa candela, considera prima lo stop. Esclude il trade ancora aperto alla fine del periodo e segnala le lacune temporali. Nessuna chiave API, password o credenziale del broker deve essere inserita qui. La V2.0 resta uno strumento offline di ricerca: nessun prezzo live e nessun ordine reale.</p></div></section>
-<div class="panel"><h2>Nota di validazione V2.4 · Admiral Risk Integrity</h2><p class="note">La V2.4 aggiunge riferimenti pubblici Libertex e blocchi di sicurezza sul tipo di strumento. La V2.0 aggiunge il controllo della freschezza dei dati e un test Monte Carlo sui risultati del backtest. Il modulo Strategy Lab confronta due varianti fissate a priori. Non è stato eseguito un backtest pluriennale sul dataset Parquet esterno in questa consegna: i dati vanno importati come CSV M15 con timestamp UTC e spread in unità coerenti. I dati OHLC di un altro broker non equivalgono alle quotazioni bid/ask di Libertex. La simulazione non produce previsioni certe e non autorizza operazioni reali.</p></div>
-<footer>ERJON TRADING INTELLIGENCE PRO · V3.1 · Strumento sperimentale di analisi mobile. Non costituisce consulenza finanziaria né promessa di rendimento.</footer>
+<section class="panel">
+ <h2>3 · Cosa può concludere questa versione</h2>
+ <p class="note">Questa versione usa elaborazione pixel locale per individuare gruppi verticali verdi e rossi che potrebbero essere candele. Non contiene un modello OCR o un modello di visione artificiale addestrato sui grafici Libertex. Perciò non può leggere in modo affidabile prezzi, timeframe, Bid/Ask, strike o condizioni contrattuali.</p>
+ <p class="note">Può fornire un'indicazione preliminare sulla presenza e distribuzione dei colori. Non può autorizzare un BUY/SELL né calcolare uno Stop Loss, un Take Profit o il rischio in euro. La decisione operativa rimane ATTENDERE finché questi dati non sono verificati.</p>
+</section>
 </main>
+<canvas id="work"></canvas>
+<footer>V7 · Ammiraglio Screenshot Engine · Analisi sperimentale, non consulenza finanziaria.</footer>
 <script>
-(()=>{'use strict';let rows=[],results=[];const $=id=>document.getElementById(id);const num=(id,d=0)=>{const v=Number($(id).value);return Number.isFinite(v)?v:d};
-let screenImage=null;
-function detectCandles(imageData,w,h){
- const d=imageData.data, xs=[]; let greenPixels=0,redPixels=0;
- for(let x=0;x<w;x++){let g=0,r=0;for(let y=0;y<h;y++){const k=(y*w+x)*4,R=d[k],G=d[k+1],B=d[k+2],max=Math.max(R,G,B),min=Math.min(R,G,B),sat=max?((max-min)/max):0;
-  if(sat>.42&&G>R*1.18&&G>B*1.08&&G>65){g++;greenPixels++}
-  else if(sat>.42&&R>G*1.22&&R>B*1.12&&R>70){r++;redPixels++}
- } if(g+r>=2)xs.push({x,g,r});}
- let groups=[],cur=null;for(const q of xs){if(!cur||q.x>cur.end+2){if(cur)groups.push(cur);cur={start:q.x,end:q.x,g:q.g,r:q.r,pixels:q.g+q.r}}else{cur.end=q.x;cur.g+=q.g;cur.r+=q.r;cur.pixels+=q.g+q.r}}
- if(cur)groups.push(cur);
- const minW=Math.max(2,Math.round(w*.0015)),maxW=Math.max(12,Math.round(w*.035));
- const candles=groups.filter(z=>z.end-z.start+1>=minW&&z.end-z.start+1<=maxW&&z.pixels>=4&&Math.max(z.g,z.r)>=3).map(z=>({...z,color:z.g>z.r?'GREEN':'RED',purity:Math.max(z.g,z.r)/(z.g+z.r)}));
- return {candles,greenPixels,redPixels,groups:groups.length};
-}
-function analyzeScreenshot(){if(!screenImage)return;const W=screenImage.naturalWidth,H=screenImage.naturalHeight,top=Number($('cropTop').value),bottom=Number($('cropBottom').value),left=Number($('cropLeft').value),right=Number($('cropRight').value);if(!(top>=0&&bottom<=100&&bottom-top>=15&&left>=0&&right<=100&&right-left>=20)){$('screenFileInfo').textContent='Ritaglio non valido: controlla le percentuali.';return}
- const sx=Math.round(W*left/100),sy=Math.round(H*top/100),sw=Math.round(W*(right-left)/100),sh=Math.round(H*(bottom-top)/100);if(sw<80||sh<80){$('screenFileInfo').textContent='Area grafico troppo piccola.';return}
- const c=$('screenCanvas'),ctx=c.getContext('2d',{willReadFrequently:true});c.width=Math.min(1200,sw);c.height=Math.max(120,Math.round(sh*c.width/sw));ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(screenImage,sx,sy,sw,sh,0,0,c.width,c.height);const det=detectCandles(ctx.getImageData(0,0,c.width,c.height),c.width,c.height),candles=det.candles.slice(-20),bull=candles.filter(x=>x.color==='GREEN').length,bear=candles.filter(x=>x.color==='RED').length,total=candles.length,coverage=total/20;
- const purity=candles.length?candles.reduce((a,x)=>a+x.purity,0)/candles.length:0;let bias='INDETERMINATO';if(total>=12&&purity>=.68){if(bull-bear>=4)bias='PREVALENZA VISIVA RIALZISTA';else if(bear-bull>=4)bias='PREVALENZA VISIVA RIBASSISTA';else bias='MISTO / LATERALE'}
- const quality=total>=16&&purity>=.72?'LETTURA CROMATICA SUFFICIENTE':total>=10?'PARZIALE · VERIFICARE RITAGLIO':'INSUFFICIENTE · NO TRADE';const canRead=total>=12&&purity>=.68;const bid=Number($('screenBid').value),ask=Number($('screenAsk').value),quoteOk=Number.isFinite(bid)&&Number.isFinite(ask)&&bid>0&&ask>=bid;const spread=quoteOk?ask-bid:null;
- $('screenFileInfo').textContent=`Immagine ${W}×${H} · area analizzata ${sw}×${sh} · ${$('screenTf').value} · ${det.candles.length} candele candidate nell'area.`;
- $('screenResult').className='';$('screenResult').innerHTML=`<div class="signal gold">${bias}</div><div class="kv" style="margin-top:12px"><div>Candele candidate (ultime 20)</div><b>${total}/20</b><div>Verdi / rialziste</div><b class="green">${bull}</b><div>Rosse / ribassiste</div><b class="red">${bear}</b><div>Purezza cromatica media</div><b>${(purity*100).toFixed(0)}%</b><div>Qualità rilevamento</div><b>${quality}</b><div>Bid / Ask manuali</div><b>${quoteOk?bid.toFixed(2)+' / '+ask.toFixed(2):'Non verificati'}</b><div>Spread istantaneo</div><b>${quoteOk?spread.toFixed(2)+' USD':'Non disponibile'}</b></div><p class="note">Rilevamento euristico di pixel colorati: non equivale a candele OHLC. Bid/Ask inseriti manualmente, non letti dall'immagine.</p><div class="signal gold">NO TRADE · SCREENSHOT ONLY</div><p class="note">${canRead?'La lettura cromatica è sufficiente per descrivere una prevalenza, non per generare un ingresso.':'Ritaglia meglio la sola area delle candele ed evita assi, pulsanti e pannelli del broker.'} Nessun prezzo d’ingresso, stop o target viene dedotto dallo screenshot.</p>`;
-}
-
-function parseCSV(text){const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);if(lines.length<3)throw Error('Servono intestazione e almeno due candele.');const sep=lines[0].includes(';')?';':',';const headers=lines[0].toLowerCase().split(sep).map(x=>x.trim().replace(/^"|"$/g,''));const idx=n=>headers.indexOf(n);for(const n of ['open','high','low','close'])if(idx(n)<0)throw Error('Colonna obbligatoria mancante: '+n);const ti=idx('timestamp')>=0?idx('timestamp'):idx('datetime')>=0?idx('datetime'):idx('time')>=0?idx('time'):idx('date');if(ti<0)throw Error('Manca la colonna timestamp (oppure time/date).');let out=[];for(let i=1;i<lines.length;i++){if(!lines[i].trim())continue;const a=lines[i].split(sep).map(x=>x.trim().replace(/^"|"$/g,''));const stamp=a[ti];if(!/(Z|[+-]\d{2}:?\d{2})$/i.test(stamp||''))throw Error('Timestamp senza fuso orario esplicito alla riga '+(i+1)+'. Usa ISO-8601 UTC (Z) o offset.');const o={t:stamp,open:+a[idx('open')],high:+a[idx('high')],low:+a[idx('low')],close:+a[idx('close')],spread:idx('spread')>=0&&a[idx('spread')]!==''?+a[idx('spread')]:null};const dt=Date.parse(o.t);if(!Number.isFinite(dt)||![o.open,o.high,o.low,o.close].every(Number.isFinite)||[o.open,o.high,o.low,o.close].some(v=>v<=0)||o.high<o.low||o.high<Math.max(o.open,o.close)||o.low>Math.min(o.open,o.close)||(o.spread!==null&&(!Number.isFinite(o.spread)||o.spread<0)))throw Error('Riga non valida: '+(i+1)+'. Nessuna riga viene ignorata in silenzio.');o.ms=dt;if(out.length&&o.ms<=out[out.length-1].ms)throw Error('Cronologia non crescente o timestamp duplicato alla riga '+(i+1)+'. Riordina il CSV e riprova.');if(new Date(o.ms).getUTCMinutes()%15!==0||new Date(o.ms).getUTCSeconds()!==0||new Date(o.ms).getUTCMilliseconds()!==0)throw Error('Timestamp non allineato a M15 alla riga '+(i+1)+'.');out.push(o)}if(out.length<850)throw Error('Dati insufficienti: servono almeno 850 candele M15. Per il trend H1 servono almeno 200 barre orarie complete.');return out}
-function ema(a,p){let r=Array(a.length).fill(null),k=2/(p+1),s=null;for(let i=0;i<a.length;i++){if(!Number.isFinite(a[i]))continue;s=s===null?a[i]:a[i]*k+s*(1-k);r[i]=s}return r}
-function rsi(a,p=14){let r=Array(a.length).fill(null),g=0,l=0;if(a.length<=p)return r;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=p;l/=p;r[p]=l===0?100:100-100/(1+g/l);for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;r[i]=l===0?100:100-100/(1+g/l)}return r}
-function atr(data,p=14){let tr=data.map((x,i)=>i===0?x.high-x.low:Math.max(x.high-x.low,Math.abs(x.high-data[i-1].close),Math.abs(x.low-data[i-1].close)));let r=Array(data.length).fill(null),s=0;for(let i=1;i<=p;i++)s+=tr[i];if(data.length>p+1){r[p]=s/p;for(let i=p+1;i<data.length;i++)r[i]=(r[i-1]*(p-1)+tr[i])/p}return r}
-function aggregateH1(d){let buckets=new Map();for(const x of d){let bucket=Math.floor(x.ms/3600000),minute=new Date(x.ms).getUTCMinutes();if(!buckets.has(bucket))buckets.set(bucket,[]);buckets.get(bucket).push({...x,minute})}let out=[];for(const [bucket,a] of buckets){a.sort((x,y)=>x.ms-y.ms);if(a.length!==4||a.some((x,i)=>x.minute!==i*15))continue;out.push({bucket,ms:a[0].ms,open:a[0].open,high:Math.max(...a.map(x=>x.high)),low:Math.min(...a.map(x=>x.low)),close:a[3].close,count:4})}out.sort((a,b)=>a.bucket-b.bucket);return out}
-function enrich(d){
- let h=aggregateH1(d),h50=Array(h.length).fill(null),h200=Array(h.length).fill(null),run=0,s50=null,s200=null;
- for(let i=0;i<h.length;i++){run++;s50=s50===null?h[i].close:h[i].close*2/51+s50*49/51;s200=s200===null?h[i].close:h[i].close*2/201+s200*199/201;if(run>=200){h50[i]=s50;h200[i]=s200}}
- let r=Array(d.length).fill(null),a=Array(d.length).fill(null),e20=Array(d.length).fill(null),trend=Array(d.length).fill(0),seg=0;
- for(let i=0;i<=d.length;i++){if(i===d.length||(i>0&&d[i].ms-d[i-1].ms!==900000)){if(i>seg){let c=d.slice(seg,i),rr=rsi(c.map(x=>x.close)),aa=atr(c),ee=ema(c.map(x=>x.close),20);for(let k=0;k<c.length;k++){r[seg+k]=rr[k];a[seg+k]=aa[k];e20[seg+k]=ee[k]}}seg=i}}
- let j=-1;for(let i=0;i<d.length;i++){while(j+1<h.length&&(h[j+1].bucket+1)*3600000<=d[i].ms)j++;if(j>=0&&h50[j]!=null&&h200[j]!=null)trend[i]=h50[j]>h200[j]?1:h50[j]<h200[j]?-1:0}
- return {h,h50,h200,r,a,e20,trend}
-}
-function fmt(v,n=2){return Number.isFinite(v)?v.toFixed(n):'—'}function date(v){return new Date(v).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-function draw(d,ind){const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0d1722';ctx.fillRect(0,0,w,h);if(!d.length)return;let s=d.slice(-120),lo=Math.min(...s.map(x=>x.low)),hi=Math.max(...s.map(x=>x.high)),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;for(let k=0;k<5;k++){let y=15+(h-30)*k/4;ctx.strokeStyle='#26364a';ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillStyle='#9aabbe';ctx.font='11px sans-serif';ctx.fillText((hi-(hi-lo)*k/4).toFixed(2),3,y+4)}let cw=(w-60)/s.length;for(let i=0;i<s.length;i++){let x=48+i*cw+cw/2,bar=s[i],y=v=>15+(hi-v)/(hi-lo)*(h-30);ctx.strokeStyle=bar.close>=bar.open?'#42c58a':'#ef7272';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(bar.high));ctx.lineTo(x,y(bar.low));ctx.stroke();let top=y(Math.max(bar.open,bar.close)),bot=y(Math.min(bar.open,bar.close));ctx.fillRect(x-Math.max(1,cw*.28),top,Math.max(2,cw*.56),Math.max(1,bot-top))}ctx.fillStyle='#9aabbe';ctx.fillText('Ultime '+s.length+' candele M15',w-155,h-7)}
-function updateAnalysis(){
- const d=rows,ind=enrich(d),i=d.length-1,trend=ind.trend[i],rNow=ind.r[i],rPrev=ind.r[i-1],eNow=ind.e20[i],ePrev=ind.e20[i-1],aNow=ind.a[i];
- const ageH=(Date.now()-d[i].ms)/3600000,stale=ageH>0.75||ageH<-.05;
- let sig='WAIT',why='Nessuna conferma simultanea di trend H1, momentum RSI e posizione rispetto alla EMA20.';
- if(!stale&&Number.isFinite(rNow)&&Number.isFinite(rPrev)&&Number.isFinite(eNow)&&Number.isFinite(ePrev)&&Number.isFinite(aNow)&&aNow>0){
-  if(trend===1&&rPrev<=50&&rNow>50&&d[i-1].close<=ePrev&&d[i].close>eNow)sig='BUY';
-  if(trend===-1&&rPrev>=50&&rNow<50&&d[i-1].close>=ePrev&&d[i].close<eNow)sig='SELL';
- }
- if(stale)why='Dati non aggiornati o timestamp futuro: nessun setup operativo.';
- else if(trend===0)why='Filtro H1 non disponibile: servono almeno 200 barre H1 complete e consecutive.';
- else if(sig==='BUY')why='Trend H1 rialzista, RSI attraversa 50 verso l’alto e chiusura M15 recupera EMA20.';
- else if(sig==='SELL')why='Trend H1 ribassista, RSI attraversa 50 verso il basso e chiusura M15 perde EMA20.';
- $('trend').textContent=trend===1?'Rialzista':trend===-1?'Ribassista':'Non definito';
- $('rsi').textContent=fmt(rNow);$('atr').textContent=fmt(aNow,3);$('lastPrice').textContent=fmt(d[i].close,2);
- let gaps=0;for(let q=1;q<d.length;q++)if(d[q].ms-d[q-1].ms>900000)gaps++;
- $('quality').textContent='Valida · '+d.length+' barre · '+gaps+' gap M15';
- $('signal').textContent=stale?'DATI VECCHI':sig==='WAIT'?'ATTENDI':sig;$('signal').className=sig==='BUY'?'green':sig==='SELL'?'red':'gold';
- $('freshnessStatus').textContent=stale?'DATI STORICI / NON AGGIORNATI':'Ultima candela recente';$('freshnessStatus').className='pill '+(stale?'warn':'ok');
- $('signalSub').textContent=date(d[i].ms)+' · ultima candela · '+(ageH<0?'timestamp futuro':ageH.toFixed(2)+' h fa');
- $('signalBox').className='';$('signalBox').innerHTML='<div class="signal '+(sig==='BUY'?'green':sig==='SELL'?'red':'gold')+'">'+(stale?'NO TRADE':sig==='WAIT'?'NO TRADE':sig)+'</div><p class="note">'+why+'</p><p class="note">Regola: trend H1 + attraversamento RSI 50 + attraversamento EMA20 su candela M15 chiusa. Nessun segnale su dati vecchi.</p>';
- let plan='';const p=d[i],dist=Number.isFinite(aNow)?Math.max(1,aNow*1.5):NaN;
- if(stale||sig==='WAIT'||!Number.isFinite(dist)){
-  plan='<div class="signal gold">NO TRADE</div><p>Non ci sono tutte le conferme necessarie oppure i dati non sono freschi. Nessun ingresso, nessun lotto e nessun ordine suggerito.</p><p class="note">Motivo: '+why+'</p>';
- }else{
-  const dir=sig==='BUY'?1:-1,trigger=sig==='BUY'?p.high+0.01:p.low-0.01,sl=trigger-dir*dist,tp1=trigger+dir*dist*1.5,tp2=trigger+dir*dist*2;
-  plan='<div class="signal '+(sig==='BUY'?'green':'red')+'">'+sig+' · SOLO SE CONFERMATO</div><div class="kv"><div>Trigger condizionale</div><b>'+fmt(trigger,2)+'</b><div>Stop tecnico ATR×1,5</div><b>'+fmt(sl,2)+'</b><div>Target 1 · 1,5R</div><b>'+fmt(tp1,2)+'</b><div>Target 2 · 2R</div><b>'+fmt(tp2,2)+'</b><div>ATR M15</div><b>'+fmt(aNow,2)+'</b><div>Invalidazione</div><b>Chiusura oltre lo stop</b></div><p class="note">Livelli matematici derivati dall’ultima candela CSV e ATR, non prezzi garantiti. Attendere la rottura del trigger; se il prezzo apre oltre il trigger, ricalcolare e non inseguire. Il sizing resta da confermare nel Risk Manager con cambio e costi correnti.</p>';
- }
- $('admiralDecision').className='';$('admiralDecision').innerHTML=plan;
- draw(d,ind);$('chartNote').textContent='Dati caricati: '+d.length+' candele M15 · da '+date(d[0].ms)+' a '+date(d[i].ms)+'.';
-}
-function backtestRange(startIndex,endIndex,strategy=$('strategyInput')?.value||'pullback'){const d=rows,ind=enrich(d),risk=num('riskInput',.25)/100,stopM=num('stopInput',1.5),rr=num('rrInput',2),spread=num('spreadInput',.3),slip=num('slipInput',.05),fee=num('feeInput',0),daily=num('dailyInput',1)/100,capital=num('capitalInput',750);let trades=[],pos=null,dayLoss=0,dayKey='',eq=0,peak=0,maxdd=0;for(let i=Math.max(800,startIndex);i<Math.min(d.length-1,endIndex);i++){let day=new Date(d[i].ms).toISOString().slice(0,10);if(day!==dayKey){dayKey=day;dayLoss=0}if(pos){let x=d[i],exit=null,reason='';if(pos.dir===1){if(x.low<=pos.sl){exit=pos.sl;reason='STOP'}else if(x.high>=pos.tp){exit=pos.tp;reason='TARGET'}}else{if(x.high>=pos.sl){exit=pos.sl;reason='STOP'}else if(x.low<=pos.tp){exit=pos.tp;reason='TARGET'}}if(exit!==null){let gross=(exit-pos.entry)*pos.dir,unitRisk=pos.riskPrice,netR=gross/unitRisk-(spread+2*slip)/unitRisk; // costi in USD/oz; commissioni EUR escluse finche' non e' nota la conversione contrattuale
-if(!Number.isFinite(netR))netR=gross/unitRisk;trades.push({entryTime:pos.time,dir:pos.dir===1?'BUY':'SELL',entry:pos.entry,exit,result:netR,reason});eq+=netR;peak=Math.max(peak,eq);maxdd=Math.max(maxdd,peak-eq);dayLoss=Math.min(0,dayLoss+netR);pos=null;continue}}
-if(pos||dayLoss<=-num('dailyInput',1)/100/risk)continue;let prev=i-1,dir=0,upLevel=strategy==='momentum'?55:50,downLevel=strategy==='momentum'?45:50;if(ind.trend[i]===1&&ind.r[i-1]<=upLevel&&ind.r[i]>upLevel&&d[i-1].close<=ind.e20[i-1]&&d[i].close>ind.e20[i])dir=1;if(ind.trend[i]===-1&&ind.r[i-1]>=downLevel&&ind.r[i]<downLevel&&d[i-1].close>=ind.e20[i-1]&&d[i].close<ind.e20[i])dir=-1;if(!dir||!Number.isFinite(ind.a[i])||ind.a[i]<=0)continue;let entry=d[i+1].open,dist=ind.a[i]*stopM;pos={dir,entry,sl:entry-dir*dist,tp:entry+dir*dist*rr,riskPrice:dist,time:d[i+1].ms}}
-let wins=trades.filter(t=>t.result>0),losses=trades.filter(t=>t.result<=0),grossWin=wins.reduce((s,t)=>s+t.result,0),grossLoss=Math.abs(losses.reduce((s,t)=>s+t.result,0)),net=trades.reduce((s,t)=>s+t.result,0),wr=trades.length?wins.length/trades.length*100:0,pf=grossLoss?grossWin/grossLoss:grossWin?Infinity:NaN,exp=trades.length?net/trades.length:NaN;$('trades').textContent=trades.length;$('pf').textContent=Number.isFinite(pf)?fmt(pf):pf===Infinity?'∞':'—';$('net').textContent=trades.length?fmt(net)+' R':'—';$('net').className=net>=0?'green':'red';$('winrate').textContent=trades.length?fmt(wr,1)+'%':'—';$('dd').textContent=trades.length?fmt(maxdd)+' R':'—';$('exp').textContent=fmt(exp)+' R';$('tradeRows').innerHTML=trades.length?trades.slice(-100).reverse().map(t=>`<tr><td>${date(t.entryTime)}</td><td class="${t.dir==='BUY'?'green':'red'}">${t.dir}</td><td>${fmt(t.entry,2)}</td><td>${fmt(t.exit,2)}</td><td class="${t.result>=0?'green':'red'}">${fmt(t.result,2)}R</td><td>${t.reason}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">Nessuna operazione generata con queste regole.</td></tr>';$('exportBtn').disabled=!trades.length;results=trades;$('mcBtn').disabled=trades.length<10;$('mcStatus').textContent=trades.length>=10?'Backtest disponibile':'Servono almeno 10 trade chiusi';['mcP5','mcP50','mcP95','mcNeg'].forEach(id=>$(id).textContent='—');let openNote=pos?' · 1 posizione finale non conteggiata (non chiusa)':'';$('chartNote').textContent+=' Backtest: '+trades.length+' trade chiusi'+openNote+'. Il trend H1 usa solo blocchi consecutivi e 200 barre H1 complete.';return {trades,net,wr,pf,maxdd,open:!!pos};}
-function backtest(){const m=backtestRange(800,rows.length);results=m.trades;}
-function walkForward(){if(rows.length<4000){$('wfStatus').textContent='Servono almeno 4.000 barre M15 per una divisione significativa.';return}const n=rows.length,a=Math.floor(n*.6),b=Math.floor(n*.8),parts=[['Sviluppo',800,a],['Validazione',a,b],['Test finale',b,n]],out=[];for(const [name,start,end] of parts){const m=backtestRange(start,end);out.push({name,...m})} $('wfRows').innerHTML=out.map(x=>`<tr><td>${x.name}</td><td>${x.trades.length}</td><td>${x.trades.length?fmt(x.wr,1)+'%':'—'}</td><td>${Number.isFinite(x.pf)?fmt(x.pf,3):'—'}</td><td>${fmt(x.net,2)}</td><td>${fmt(x.maxdd,2)}</td></tr>`).join('');$('wfStatus').textContent='Validazione completata · '+rows.length+' barre';}
-function compareStrategies(){if(rows.length<4000){$('compareStatus').textContent='Servono almeno 4.000 barre M15.';return}const n=rows.length,a=Math.floor(n*.6),b=Math.floor(n*.8),parts=[['Sviluppo',800,a],['Validazione',a,b],['Test finale',b,n]],out=[];for(const [label,strategy] of [['A · Pullback','pullback'],['B · Momentum','momentum']])for(const [phase,start,end] of parts){const m=backtestRange(start,end,strategy);out.push({label,phase,...m})}$('compareRows').innerHTML=out.map(x=>`<tr><td>${x.label}</td><td>${x.phase}</td><td>${x.trades.length}</td><td>${x.trades.length?fmt(x.wr,1)+'%':'—'}</td><td>${Number.isFinite(x.pf)?fmt(x.pf,3):'—'}</td><td>${fmt(x.net,2)}</td><td>${fmt(x.maxdd,2)}</td></tr>`).join('');$('compareStatus').textContent='Confronto completato · '+rows.length+' barre · nessuna selezione automatica';}
-function percentile(a,p){const x=[...a].sort((u,v)=>u-v),z=(x.length-1)*p,lo=Math.floor(z),hi=Math.ceil(z);return x[lo]+(x[hi]-x[lo])*(z-lo)}
-function monteCarlo(){if(results.length<10){$('mcStatus').textContent='Servono almeno 10 trade chiusi.';return}const vals=results.map(t=>t.result).filter(Number.isFinite),runs=Math.max(100,Math.min(10000,Number($('mcRuns').value)||5000)),n=Math.max(10,Math.min(500,Number($('mcTrades').value)||100));if(vals.length<10)return;let seed=20261231;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};const totals=[];let negative=0;for(let r=0;r<runs;r++){let sum=0;for(let k=0;k<n;k++)sum+=vals[Math.floor(rnd()*vals.length)];totals.push(sum);if(sum<0)negative++}const p5=percentile(totals,.05),p50=percentile(totals,.5),p95=percentile(totals,.95),neg=negative/runs*100;$('mcP5').textContent=fmt(p5,1)+' R';$('mcP50').textContent=fmt(p50,1)+' R';$('mcP95').textContent=fmt(p95,1)+' R';$('mcNeg').textContent=fmt(neg,1)+'%';$('mcStatus').textContent=runs.toLocaleString('it-IT')+' percorsi completati';$('mcNote').textContent='Ogni percorso ricampiona '+n+' trade dalla distribuzione osservata ('+vals.length+' trade originali). Percentili descrittivi; non sono probabilità di profitto futuro né una stima di rischio di rovina.'}
-
-function riskManagerCalc(){
- const instrument=$('rmInstrument').value;
- const out=$('rmOutput'); const fail=m=>{out.className='empty';out.textContent=m};
- if(instrument==='unknown'){fail('CALCOLO BLOCCATO: strumento non identificato.');return}
- if(instrument==='option'){fail('CALCOLO BLOCCATO: Call/Put richiede payoff e moltiplicatore specifici; il modello CFD lineare non è applicabile.');return}
- const cap=Number($('rmCapital').value),rp=Number($('rmRiskPct').value),dp=Number($('rmDailyPct').value),maxp=Number($('rmMaxPos').value),
- entry=Number($('rmEntry').value),stop=Number($('rmStop').value),target=Number($('rmTarget').value),fx=Number($('rmValue').value),
- spread=Number($('rmSpread').value),slip=Number($('rmSlip').value),commission=Number($('rmCommission').value);
- const vals=[cap,rp,dp,maxp,entry,stop,target,fx,spread,slip,commission];
- if(!vals.every(Number.isFinite)||cap<=0||rp<=0||rp>2||dp<=0||dp>5||!Number.isInteger(maxp)||maxp<1||maxp>5||entry<=0||stop<=0||target<=0||fx<=0||fx>2||spread<0||slip<0||commission<0){fail('Dati incompleti o non validi. Inserisci un cambio USD/EUR aggiornato e costi non negativi.');return}
- const dir=target>entry?1:target<entry?-1:0;
- if(!dir||(dir===1&&(stop>=entry||target<=entry))||(dir===-1&&(stop<=entry||target>=entry))){fail('Livelli incoerenti: BUY richiede stop sotto ingresso e target sopra; SELL richiede stop sopra ingresso e target sotto.');return}
- const stopDist=Math.abs(entry-stop),reward=Math.abs(target-entry);
- if(stopDist<1.00){fail('STOP NON AMMISSIBILE: la distanza è inferiore allo Stop Level indicato dal broker (100 punti = 1,00 USD). Verifica comunque il ticket MT5.');return}
- const riskBudget=cap*rp/100,dailyBudget=cap*dp/100;
- // Contract specification from the user's MT5 screenshots: 100 XAU per lot.
- // P/L per lot = price movement in USD × 100 XAU, converted into EUR.
- const priceRiskUsd=stopDist+spread+slip;
- const variableRiskPerLotEur=priceRiskUsd*100*fx;
- const totalRiskPerLotEur=variableRiskPerLotEur+commission;
- const rawLots=riskBudget/totalRiskPerLotEur;
- const lots=Math.floor((rawLots+1e-10)/0.01)*0.01;
- if(!Number.isFinite(rawLots)||lots<0.01){fail('OPERAZIONE NON AMMISSIBILE: anche il lotto minimo 0,01 supera il budget di rischio. Non aumentare il rischio per forzare l’ingresso.');return}
- const actualRisk=lots*totalRiskPerLotEur;
- const rewardGrossEur=reward*100*fx*lots;
- const rewardNetApprox=Math.max(0,rewardGrossEur-(spread+slip)*100*fx*lots-commission*lots);
- const marginApprox=lots*335.45;
- const rrNet=actualRisk>0?rewardNetApprox/actualRisk:0;
- const stopPriceValid=stopDist>=1;
- out.className='';
- out.innerHTML='<div class="kv"><div>Direzione livelli</div><b class="'+(dir===1?'green':'red')+'">'+(dir===1?'BUY':'SELL')+'</b>'+
- '<div>Conto / capitale simulato</div><b>EUR · €'+cap.toFixed(2)+'</b>'+
- '<div>Cambio USD→EUR inserito</div><b>'+fx.toFixed(6)+'</b>'+
- '<div>Distanza stop / target</div><b>'+stopDist.toFixed(2)+' / '+reward.toFixed(2)+' USD</b>'+
- '<div>Rischio budget per trade</div><b>€'+riskBudget.toFixed(2)+'</b>'+
- '<div>Rischio stimato per lotto</div><b>€'+totalRiskPerLotEur.toFixed(2)+'</b>'+
- '<div>Volume teorico arrotondato</div><b>'+lots.toFixed(2)+' lotti</b>'+
- '<div>Perdita stimata allo stop</div><b>€'+actualRisk.toFixed(2)+'</b>'+
- '<div>Profitto target netto stimato</div><b>€'+rewardNetApprox.toFixed(2)+'</b>'+
- '<div>Rendimento/rischio netto stimato</div><b>'+rrNet.toFixed(2)+' : 1</b>'+
- '<div>Margine indicativo richiesto</div><b>€'+marginApprox.toFixed(2)+'</b>'+
- '<div>Rischio su '+maxp+' posizioni uguali</div><b>€'+(actualRisk*maxp).toFixed(2)+'</b>'+
- '<div>Limite perdita giornaliera</div><b>€'+dailyBudget.toFixed(2)+'</b></div>'+
- '<p class="note">Stima: 100 XAU/lotto, cambio USD/EUR manuale, spread e slippage sommati prudentemente alla distanza stop e commissioni round-turn inserite. Margine €335,45/lotto è solo il valore indicativo letto nella schermata e può cambiare. Non include gap, esecuzione peggiore, swap, variazioni del cambio o costi non inseriti. Il prezzo di stop non garantisce il prezzo di esecuzione.</p>'+
- '<div class="pill warn">PIANO DI SIMULAZIONE · NON È UN ORDINE · VERIFICA IL TICKET MT5</div>';
-}
-$('rmInstrument').addEventListener('change',()=>{$('rmInstrumentWarning').textContent=$('rmInstrument').value==='mt5gold'?'Conto in EUR. Specifiche lette dalle schermate MT5: 100 XAU/lotto, 0,01 lotto minimo e step, 2 decimali, stop level 100 punti. Il cambio USD/EUR va aggiornato prima di ogni simulazione.':$('rmInstrument').value==='option'?'Modalità opzione: dimensionamento lineare CFD disabilitato. Serve la scheda completa del contratto e del payoff.':'Seleziona lo strumento corretto. Il dimensionamento resta bloccato finché non è identificato.'});$('rmCalc').addEventListener('click',riskManagerCalc);$('rmReset').addEventListener('click',()=>{['rmCapital','rmRiskPct','rmDailyPct','rmMaxPos','rmEntry','rmStop','rmTarget','rmValue','rmSpread','rmSlip','rmCommission'].forEach(id=>$(id).value=({rmCapital:100,rmRiskPct:.5,rmDailyPct:2,rmMaxPos:2,rmSpread:.30,rmSlip:.05,rmCommission:0}[id]??''));$('rmOutput').className='empty';$('rmOutput').textContent='Conto in EUR · capitale di simulazione €100. Inserisci ingresso, stop, target e cambio USD/EUR aggiornato. Il calcolo include spread, slippage prudenziale e commissioni inserite; non invia ordini.'});
-
-$('screenFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('screenFileInfo').textContent='Seleziona un file immagine.';return}const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{screenImage=im;const c=$('screenCanvas'),ctx=c.getContext('2d');c.width=Math.min(1200,im.naturalWidth);c.height=Math.round(im.naturalHeight*c.width/im.naturalWidth);ctx.drawImage(im,0,0,c.width,c.height);$('analyzeScreenBtn').disabled=false;$('screenFileInfo').textContent=f.name+' · '+im.naturalWidth+'×'+im.naturalHeight;URL.revokeObjectURL(url)};im.onerror=()=>{$('screenFileInfo').textContent='Impossibile leggere l’immagine.';URL.revokeObjectURL(url)};im.src=url});$('analyzeScreenBtn').addEventListener('click',analyzeScreenshot);
-$('csvFile').addEventListener('change',async e=>{let f=e.target.files&&e.target.files[0];if(!f)return;try{let raw=typeof f.text==='function'?await f.text():await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result||''));r.onerror=()=>reject(Error('Impossibile leggere il file selezionato.'));r.readAsText(f)});rows=parseCSV(raw);$('dataStatus').textContent=rows.length+' candele caricate';$('dataStatus').className='pill ok';$('importMsg').textContent='Importazione riuscita. Verifica che il file contenga dati XAU/USD M15 reali, con timezone coerente.';$('runBtn').disabled=false;$('wfBtn').disabled=false;$('compareBtn').disabled=false;updateAnalysis();}catch(err){rows=[];$('runBtn').disabled=true;$('importMsg').textContent='Errore: '+err.message;$('dataStatus').textContent='Importazione non valida';$('dataStatus').className='pill warn'}});
-$('runBtn').addEventListener('click',()=>{if(rows.length)backtest()});$('mcBtn').addEventListener('click',monteCarlo);$('wfBtn').addEventListener('click',walkForward);$('compareBtn').addEventListener('click',compareStrategies);$('capitalInput').addEventListener('input',()=>{$('capital').textContent='€'+num('capitalInput',750).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})});$('sampleBtn').addEventListener('click',()=>{let blob=new Blob(['timestamp,open,high,low,close,spread\n'],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modello_xauusd_ohlc_m15.csv';a.click();URL.revokeObjectURL(a.href)});$('clearBtn').addEventListener('click',()=>{rows=[];results=[];$('csvFile').value='';$('dataStatus').textContent='Nessun dato caricato';$('dataStatus').className='pill';$('wfStatus').textContent='In attesa di dati';$('compareStatus').textContent='In attesa di dati';$('compareRows').innerHTML='<tr><td colspan="7" class="muted">Carica almeno 4.000 candele M15.</td></tr>';$('wfRows').innerHTML='<tr><td colspan="6" class="muted">Carica i dati e avvia la validazione.</td></tr>';$('importMsg').textContent='';$('runBtn').disabled=true;$('wfBtn').disabled=true;$('compareBtn').disabled=true;$('exportBtn').disabled=true;$('mcBtn').disabled=true;$('mcStatus').textContent='In attesa del backtest';$('freshnessStatus').textContent='Freschezza non verificata';$('freshnessStatus').className='pill warn';['mcP5','mcP50','mcP95','mcNeg'].forEach(id=>$(id).textContent='—');$('signal').textContent='IN ATTESA';$('signalSub').textContent='Carica dati M15';$('signalBox').className='empty';$('signalBox').textContent='In attesa di dati validi.';['trades','pf','net','winrate','dd','exp','rsi','atr','lastPrice'].forEach(x=>$(x).textContent=x==='trades'?'0':'—');$('trend').textContent='—';$('quality').textContent='Non verificata';$('tradeRows').innerHTML='<tr><td colspan="6" class="muted">Nessun backtest eseguito.</td></tr>';draw([],null)});$('exportBtn').addEventListener('click',()=>{let csv='timestamp_ingresso,direzione,prezzo_ingresso,prezzo_uscita,risultato_R,motivo\n'+results.map(t=>[new Date(t.entryTime).toISOString(),t.dir,t.entry,t.exit,t.result,t.reason].join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='erjon_trading_backtest.csv';a.click();URL.revokeObjectURL(a.href)});$('capital').textContent='€100,00';draw([],null);
-})();
-
-function runLibertexRisk(){
- const out=$('libertexRiskResult');
- const balance=Number($('lxBalance').value),stake=Number($('lxStake').value),mult=Number($('lxMult').value);
- if(![balance,stake,mult].every(Number.isFinite)||balance<=0||stake<20||stake>50000||mult<1||mult>5){
-  out.className='empty';out.textContent='DATI NON VALIDI · Saldo positivo, importo almeno €20 e non oltre €50.000, moltiplicatore da 1× a 5×.';return;
- }
- if(stake>balance){
-  out.className='empty';out.innerHTML='<div class="signal gold">BLOCCO · IMPORTO SUPERIORE AL SALDO</div><p>La posizione richiede €'+stake.toFixed(2)+' ma il saldo inserito è €'+balance.toFixed(2)+'.</p>';return;
- }
- const exposure=stake*mult,free=balance-stake;
- out.className='';
- out.innerHTML='<div class="signal gold">SIMULAZIONE · NON È UN SEGNALE</div><div class="kv"><div>Importo impegnato</div><b>€'+stake.toFixed(2)+'</b><div>Moltiplicatore</div><b>'+mult.toFixed(1)+'×</b><div>Esposizione nozionale teorica</div><b>€'+exposure.toFixed(2)+'</b><div>Saldo non impegnato</div><b>€'+free.toFixed(2)+'</b><div>Minimo piattaforma</div><b>€20,00</b></div><p class="note">Esposizione teorica = importo × moltiplicatore, assumendo che il moltiplicatore si applichi in questo modo. Non equivale alla perdita massima né al valore di mercato del Call. Spread 0,90 e liquidazione 50% non sono stati convertiti in euro perché manca la formula contrattuale.</p>';
-}
-$('runLibertexRisk').addEventListener('click',runLibertexRisk);
-
-function runAdmiralLocal(){
- const out=$('admiralLocalResult');
- const screenshotText=$('screenResult')?.textContent||'';
- if(screenshotText.includes('PREVALENZA VISIVA') && document.getElementById('libertexModeCard')){
-  out.className='empty';
-  out.innerHTML='<div class="signal gold">NO TRADE · LIBERTEX CALL/PUT</div><p>Il grafico caricato è il derivato Libertex 3560 Call (XAUUSD_C_3565), non una quotazione spot XAUUSD verificata. Il motore MT5 CFD è disabilitato per questo screenshot per evitare l’uso errato del moltiplicatore 100 XAU/lotto.</p><p>Prima di calcolare livelli e quantità servono: quotazione XAUUSD sottostante aggiornata, moltiplicatore/valore per punto del contratto, bid/ask del premio e regole di stop della specifica Call.</p>';
-  return;
- }
- const n=id=>Number($(id).value);
- const bid=n('admBid'),ask=n('admAsk'),hi=n('admHigh'),lo=n('admLow'),atr=n('admAtr'),fx=n('admFx'),cap=n('admCapital'),riskPct=n('admRisk'),spread=n('admSpread'),slip=n('admSlip');
- const vals=[bid,ask,hi,lo,atr,fx,cap,riskPct,spread,slip];
- const bad=vals.some(v=>!Number.isFinite(v))||bid<=0||ask<bid||lo<=0||hi<=lo||atr<=0||fx<=0||fx>2||cap<=0||riskPct<=0||riskPct>2||spread<0||slip<0;
- if(bad){out.className='empty';out.textContent='NO TRADE · Dati mancanti o incoerenti. Inserisci Bid/Ask aggiornati, swing high/low, ATR e cambio USD/EUR verificati.';return;}
- const chartTime=new Date($('admChartTime').value).getTime(),checkTime=new Date($('admCheckTime').value).getTime();
- if(!Number.isFinite(chartTime)||!Number.isFinite(checkTime)||chartTime>checkTime||checkTime-chartTime>30*60*1000){out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · GRAFICO NON AGGIORNATO</div><p>L’ultima candela visibile è più vecchia di 30 minuti rispetto al controllo. Aggiorna MT5 e ripeti il test. Non usare livelli derivati da un grafico arretrato.</p>';return;}
- const result=$('screenResult').textContent;
- const bearish=result.includes('PREVALENZA VISIVA RIBASSISTA'),bullish=result.includes('PREVALENZA VISIVA RIALZISTA');
- const mid=(hi+lo)/2,buffer=Math.max(0.10,atr*0.10),stopBuffer=Math.max(0.20,atr*0.25);
- let side='WAIT',trigger=0,sl=0,tp=0,reason='';
- if(bearish&&bid<mid){side='SELL';trigger=lo-buffer;sl=hi+stopBuffer;tp=trigger-2*(sl-trigger);reason='Prevalenza cromatica ribassista e Bid sotto il punto medio del range swing: si valuta solo una rottura confermata del supporto.';}
- else if(bullish&&ask>mid){side='BUY';trigger=hi+buffer;sl=lo-stopBuffer;tp=trigger+2*(trigger-sl);reason='Prevalenza cromatica rialzista e Ask sopra il punto medio del range swing: si valuta solo una rottura confermata della resistenza.';}
- else {out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE</div><p>La lettura cromatica e la posizione rispetto al range non sono concordi. Nessun ingresso da forzare.</p>';return;}
- const entry=trigger,dist=Math.abs(entry-sl),riskBudget=cap*riskPct/100;
- if(dist<1){out.className='empty';out.textContent='NO TRADE · Stop tecnico inferiore allo Stop Level MT5 indicato (1,00 USD).';return;}
- const riskPerLot=(dist+spread+slip)*100*fx;
- const lots=Math.floor((riskBudget/riskPerLot+1e-10)/.01)*.01;
- if(lots<.01){out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · LOTTO MINIMO TROPPO RISCHIOSO</div><p>La perdita stimata con 0,01 lotti supera il budget di rischio. Non aumentare il rischio per forzare l’operazione.</p><p>Budget: €'+riskBudget.toFixed(2)+' · rischio minimo stimato: €'+(riskPerLot*.01).toFixed(2)+'</p>';return;}
- const riskEur=lots*riskPerLot, rewardEur=Math.abs(tp-entry)*100*fx*lots-(spread+slip)*100*fx*lots;
- out.className='';out.innerHTML='<div class="signal '+(side==='BUY'?'green':'red')+'">'+side+' · SOLO SU CONFERMA</div><p>'+reason+'</p><div class="kv"><div>Trigger condizionale</div><b>'+trigger.toFixed(2)+' USD</b><div>Stop Loss</div><b>'+sl.toFixed(2)+' USD</b><div>Take Profit (2R)</div><b>'+tp.toFixed(2)+' USD</b><div>Volume calcolato</div><b>'+lots.toFixed(2)+' lotti</b><div>Rischio massimo stimato</div><b>€'+riskEur.toFixed(2)+'</b><div>Profitto target stimato</div><b>€'+Math.max(0,rewardEur).toFixed(2)+'</b><div>Spread inserito</div><b>'+spread.toFixed(2)+' USD</b><div>Rapporto R/R lordo</div><b>2,00 : 1</b></div><p class="note">Non è un ordine né una raccomandazione garantita. Attendi una chiusura M15 oltre il trigger; se il prezzo è già oltre il livello, ricalcola. Il calcolo usa 100 XAU/lotto, conversione manuale USD/EUR, spread/slippage inseriti e non include gap, swap o esecuzione peggiore.</p>';
-}
-$('runAdmiralLocal').addEventListener('click',runAdmiralLocal);
-
-function runLibertexDecision(){
- const out=$('libertexDecisionResult');
- const val=id=>Number($(id).value);
- const bid=val('ldBid'),ask=val('ldAsk'),spot=val('ldSpot'),strike=val('ldStrike');
- const sup=val('ldSupport'),res=val('ldResistance'),pv=val('ldPointValue');
- const capital=val('ldCapital'),stake=val('ldStake'),mult=val('ldMultiplier'),risk=val('ldRisk');
- const all=[bid,ask,spot,strike,sup,res,pv,capital,stake,mult,risk];
- if(all.some(v=>!Number.isFinite(v))||bid<=0||ask<bid||spot<=0||strike<=0||sup<=0||res<=sup||pv<=0||capital<20||stake<20||stake>capital||mult<1||mult>5||risk<=0){
-  out.className='empty';
-  out.innerHTML='<div class="signal gold">NO TRADE · DATI INSUFFICIENTI</div><p>Inserisci quotazioni live Bid/Ask, XAUUSD sottostante, supporto e resistenza del premio, valore monetario per punto e importo. Non stimare i campi mancanti.</p>';
-  return;
- }
- const spread=ask-bid, mid=(ask+bid)/2;
- if(spread/mid>0.015){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · SPREAD ELEVATO</div><p>Spread pari a '+(100*spread/mid).toFixed(2)+'% del premio medio: costo troppo rilevante per un piano prudente.</p>';return;
- }
- if(spot<=strike){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · CALL NON CONFERMATA</div><p>Il sottostante è a '+spot.toFixed(2)+' e lo strike è '+strike.toFixed(2)+'. Il Call è sotto/sulla soglia strike: manca una conferma rialzista del sottostante.</p>';return;
- }
- const entry=ask;
- const stop=Math.max(sup,entry-risk/(pv*stake*mult));
- const target=entry+2*(entry-stop);
- const riskCalc=(entry-stop)*pv*stake*mult;
- const targetCalc=(target-entry)*pv*stake*mult;
- if(stop>=entry||riskCalc>risk+0.01){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · RISCHIO NON COMPATIBILE</div><p>La distanza tecnica dal supporto non è compatibile con il rischio massimo indicato.</p>';return;
- }
- if(entry>=res){
-  out.className='empty';out.innerHTML='<div class="signal gold">ATTENDI · PREZZO VICINO/SOPRA RESISTENZA</div><p>Non inseguire il premio. Attendi un pullback o una rottura confermata con nuova chiusura del timeframe scelto.</p>';return;
- }
- out.className='';
- out.innerHTML='<div class="signal green">SETUP CALL CONDIZIONALE · NON È UN ORDINE</div><div class="kv"><div>Ingresso massimo (Ask)</div><b>'+entry.toFixed(2)+'</b><div>Stop premio indicativo</div><b>'+stop.toFixed(2)+'</b><div>Target premio 2R</div><b>'+target.toFixed(2)+'</b><div>Rischio stimato</div><b>€'+riskCalc.toFixed(2)+'</b><div>Profitto teorico target</div><b>€'+targetCalc.toFixed(2)+'</b><div>Spread attuale</div><b>'+spread.toFixed(2)+'</b></div><p class="note">Setup condizionale solo se il sottostante resta sopra strike e il premio conferma supporto/resistenza. Il valore per punto è stato inserito dall’utente: verifica che sia quello ufficiale del contratto. Nessuna garanzia di esecuzione o profitto.</p>';
-}
-$('runLibertexDecision').addEventListener('click',runLibertexDecision);
-
-function runVisionDecision(){
- const out=$('visionDecisionResult');
- const num=id=>Number($(id).value);
- const bid=num('visionBid'),ask=num('visionAsk'),close=num('visionClose');
- const sup=num('visionSupport'),res=num('visionResistance'),euroPoint=num('visionEuroPoint');
- const stake=num('visionStake'),risk=num('visionRisk');
- if(![bid,ask].every(Number.isFinite)||bid<=0||ask<bid){
-  out.className='empty';out.textContent='NO TRADE · Bid/Ask non validi.';return;
- }
- const spread=ask-bid,mid=(ask+bid)/2,spreadPct=spread/mid*100;
- if(spreadPct>0.75){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · SPREAD TROPPO ALTO</div><p>Spread '+spread.toFixed(2)+' ('+spreadPct.toFixed(2)+'% del premio medio). Attendi condizioni migliori e verifica il dato live.</p>';return;
- }
- if(!Number.isFinite(close)||close<=0||!Number.isFinite(sup)||!Number.isFinite(res)||!Number.isFinite(euroPoint)||sup<=0||res<=sup||euroPoint<=0||stake<20||risk<=0){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · CONFERME / VALORE CONTRATTUALE MANCANTI</div><p>Servono chiusura M15, supporto e resistenza verificati, e valore euro-per-punto ufficiale. Nessun SL/TP monetario verrà inventato.</p>';return;
- }
- if(close>res && bid>res && spreadPct<=0.75){
-  const stop=sup,dist=bid-stop,possibleLoss=dist*euroPoint*stake;
-  if(dist<=0||possibleLoss>risk){
-   out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · RISCHIO O STOP NON COMPATIBILE</div><p>La distanza dal supporto comporta una perdita stimata superiore al rischio impostato.</p>';return;
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let image=null, objectUrl=null, last=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function setWait(msg){$('mDecision').textContent='ATTENDERE';$('mDecision').className='gold';$('decision').textContent='ATTENDERE';$('decision').className='big gold';$('reason').textContent=msg;}
+function resetResult(){last=null;$('mCandles').textContent='—';$('mBias').textContent='—';$('mQuality').textContent='—';$('mStatus').textContent='Nessuna immagine';$('counts').textContent='—';$('sequence').textContent='—';$('direction').textContent='—';$('instrument').textContent='Non verificato';$('qText').textContent='In attesa';$('qBar').style.width='0%';$('checks').textContent='Non è ancora stata analizzata un’immagine.';setWait('Carica un’immagine per iniziare. Il sistema non inventa prezzi mancanti.');}
+function isGreen(r,g,b){return g>75&&g>r*1.22&&g>b*1.08;}
+function isRed(r,g,b){return r>85&&r>g*1.22&&r>b*1.12;}
+function analyze(){
+ if(!image)return;
+ const c=$('work'),ctx=c.getContext('2d',{willReadFrequently:true});
+ const w=900,h=Math.max(300,Math.round(image.naturalHeight*900/image.naturalWidth));
+ c.width=w;c.height=h;ctx.drawImage(image,0,0,w,h);
+ const t=clamp(Number($('top').value)||0,0,80)/100,b=clamp(Number($('bottom').value)||100,20,100)/100,l=clamp(Number($('left').value)||0,0,80)/100,r=clamp(Number($('right').value)||100,20,100)/100;
+ const x0=Math.floor(w*l),x1=Math.floor(w*r),y0=Math.floor(h*t),y1=Math.floor(h*b);
+ if(x1<=x0+20||y1<=y0+20){setWait('Ritaglio non valido.');return;}
+ const data=ctx.getImageData(x0,y0,x1-x0,y1-y0).data, cw=x1-x0,ch=y1-y0;
+ const columns=[];
+ for(let x=0;x<cw;x++){
+  let green=0,red=0,minY=ch,maxY=-1;
+  for(let y=0;y<ch;y+=1){
+   const k=(y*cw+x)*4,R=data[k],G=data[k+1],B=data[k+2];
+   if(isGreen(R,G,B)){green++;minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+   else if(isRed(R,G,B)){red++;minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
   }
-  const tp=bid+2*dist;
-  out.className='';out.innerHTML='<div class="signal green">CALL · SOLO DOPO BREAKOUT M15 CONFERMATO</div><div class="kv"><div>Premio di riferimento Bid</div><b>'+bid.toFixed(2)+'</b><div>Stop tecnico premio</div><b>'+stop.toFixed(2)+'</b><div>Target tecnico 2R</div><b>'+tp.toFixed(2)+'</b><div>Perdita teorica stimata</div><b>€'+possibleLoss.toFixed(2)+'</b></div><p class="note">Valori validi solo se il valore €/punto inserito è quello ufficiale e il supporto è un livello confermato. Verifica scadenza, spread, slippage e regole di liquidazione.</p>';return;
+  const total=green+red;
+  columns.push({x,green,red,total,minY,maxY,color:green>red?'G':red>green?'R':'?'});
  }
- if(close<sup && bid<sup){
-  out.className='empty';out.innerHTML='<div class="signal gold">NO TRADE · BREAKDOWN: CALL DA EVITARE</div><p>La struttura del Call ha perso il supporto. Non equivale automaticamente a un segnale PUT: il payoff e il sottostante devono essere valutati separatamente.</p>';return;
+ // Cluster adjacent colored columns, requiring enough vertical colored pixels.
+ const active=columns.map(p=>p.total>=2);
+ const clusters=[];let start=-1;
+ for(let x=0;x<active.length;x++){
+  if(active[x]&&start<0)start=x;
+  if((!active[x]||x===active.length-1)&&start>=0){
+   const end=active[x]?x:x-1, span=end-start+1;
+   if(span<=18){
+    let g=0,rr=0,top=ch,bottom=-1;
+    for(let j=start;j<=end;j++){g+=columns[j].green;rr+=columns[j].red;if(columns[j].total){top=Math.min(top,columns[j].minY);bottom=Math.max(bottom,columns[j].maxY);}}
+    if(bottom-top>=5)clusters.push({x:(start+end)/2,g, r:rr,top,bottom,dir:g>rr?'G':rr>g?'R':'?'});
+   }
+   start=-1;
+  }
  }
- out.className='empty';out.innerHTML='<div class="signal gold">ATTENDERE · NESSUNA CONFERMA</div><p>La chiusura M15 non conferma una rottura sopra resistenza né una perdita sotto supporto. Non anticipare il mercato.</p>';
+ // Merge adjacent detections that are split by a one-column gap.
+ const merged=[];
+ for(const p of clusters){const q=merged[merged.length-1];if(q&&p.x-q.x<3){q.x=(q.x+p.x)/2;q.g+=p.g;q.r+=p.r;q.top=Math.min(q.top,p.top);q.bottom=Math.max(q.bottom,p.bottom);q.dir=q.g>q.r?'G':q.r>q.g?'R':'?';}else merged.push({...p});}
+ const gs=merged.filter(p=>p.dir==='G').length,rs=merged.filter(p=>p.dir==='R').length,valid=merged.length;
+ const sequence=merged.slice(-12).map(p=>p.dir).join('');
+ let up=0,down=0;
+ for(let i=1;i<merged.length;i++){const a=(merged[i-1].top+merged[i-1].bottom)/2,bb=(merged[i].top+merged[i].bottom)/2;if(bb<a)up++;else if(bb>a)down++;}
+ const bias=up>down*1.25?'RIALZISTA':down>up*1.25?'RIBASSISTA':'LATERALE / INCERTO';
+ const colorPixels=columns.reduce((s,p)=>s+p.total,0),density=colorPixels/(cw*ch);
+ const countScore=clamp(valid/24,0,1),densityScore=density>0.002&&density<0.20?1:0.35,quality=Math.round((countScore*.65+densityScore*.35)*100);
+ const enough=valid>=12&&quality>=45;
+ $('mCandles').textContent=String(valid);$('mBias').textContent=enough?bias:'NON DETERMINABILE';$('mQuality').textContent=quality+'%';$('mStatus').textContent=enough?'Pattern cromatici individuati':'Rilevamento insufficiente';
+ $('counts').textContent=gs+' / '+rs;$('sequence').textContent=sequence||'Nessuna';$('direction').textContent=enough?bias:'Non determinabile';
+ $('qText').textContent=quality+'% · '+(enough?'lettura cromatica sufficiente':'lettura debole');$('qBar').style.width=quality+'%';
+ $('checks').textContent=`Candele candidate: ${valid}. Colonne colorate: ${colorPixels}. Densità cromatica: ${(density*100).toFixed(2)}%. Direzione stimata dalla posizione verticale dei gruppi: ${bias}. Questi elementi possono includere indicatori, volumi o overlay dell'interfaccia.`;
+ setWait(enough?'Lettura cromatica preliminare completata ('+bias+'). Mancano OCR dei prezzi e verifica del contratto: nessun ingresso autorizzato.':'Immagine insufficiente o candele non riconosciute con qualità adeguata. Nessun segnale.');
+ last={valid,gs,rs,bias,quality,sequence};
 }
-$('runVisionDecision').addEventListener('click',runVisionDecision);
-
-function evaluateSignalPro(){
- const g=id=>Number($(id).value),v=['spBid','spAsk','spClose1','spClose2','spResistance','spSupport','spAtr','spRisk','spStake','spEuroPoint'].map(g);
- const [bid,ask,c1,c2,res,sup,atr,risk,stake,eur]=v, out=$('spOutput');
- const required=[bid,ask,c1,c2,res,sup,atr,risk,stake];
- if(required.some(x=>!Number.isFinite(x)||x<=0)||ask<bid||res<=sup||atr<=0){out.className='empty';out.textContent='WAIT · Dati mancanti o non validi. Servono prezzi live e due candele M15 CHIUSE, supporto, resistenza e ATR.';return;}
- const mid=(bid+ask)/2,spread=ask-bid,spPct=spread/mid*100;
- if(spPct>1){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · SPREAD ECCESSIVO</div><p>Spread '+spread.toFixed(2)+' ('+spPct.toFixed(2)+'%). Non entrare: il costo iniziale è troppo elevato rispetto al premio.</p>';return;}
- const breakout=c1>res && c2>res && c1>c2;
- const breakdown=c1<sup && c2<sup && c1<c2;
- if(breakdown){out.className='empty';out.innerHTML='<div class="signal red">SELL / CLOSE CALL · INVALIDAZIONE</div><p>Due chiusure M15 sotto il supporto con progressione ribassista. Se hai già il Call, valuta l’uscita secondo il tuo piano. Non è un segnale per aprire una Put.</p><div class="kv"><div>Ultima chiusura</div><b>'+c1.toFixed(2)+'</b><div>Supporto perso</div><b>'+sup.toFixed(2)+'</b><div>Bid live</div><b>'+bid.toFixed(2)+'</b></div>';return;}
- if(!breakout){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · NESSUN INGRESSO</div><p>Il breakout non è confermato da due chiusure M15 sopra la resistenza. Non anticipare il movimento e non trasformare un rimbalzo in un segnale.</p><div class="kv"><div>Bid / Ask</div><b>'+bid.toFixed(2)+' / '+ask.toFixed(2)+'</b><div>Spread</div><b>'+spread.toFixed(2)+' ('+spPct.toFixed(2)+'%)</b><div>Ultime chiusure M15</div><b>'+c2.toFixed(2)+' → '+c1.toFixed(2)+'</b><div>Resistenza</div><b>'+res.toFixed(2)+'</b></div>';return;}
- const entry=ask,sl=sup-0.2*atr,dist=entry-sl,tp=entry+2*dist;
- if(dist<=0){out.className='empty';out.textContent='WAIT · Stop tecnico non valido rispetto all’ingresso.';return;}
- if(!Number.isFinite(eur)||eur<=0){out.className='empty';out.innerHTML='<div class="signal gold">BUY SETUP · CALCOLO € BLOCCATO</div><p>Breakout M15 rilevato. Livelli premio: ingresso indicativo '+entry.toFixed(2)+', SL '+sl.toFixed(2)+', TP '+tp.toFixed(2)+'. Inserisci il coefficiente ufficiale € P/L per ogni movimento 1,00 del premio alla dimensione scelta prima di valutare il rischio monetario.</p>';return;}
- const loss=dist*eur,profit=(tp-entry)*eur;
- if(loss>risk){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · RISCHIO SUPERIORE AL LIMITE</div><p>Perdita teorica stimata €'+loss.toFixed(2)+' contro limite €'+risk.toFixed(2)+'. Riduci la dimensione o salta l’operazione; non allargare lo stop.</p>';return;}
- out.className='';out.innerHTML='<div class="signal green">BUY CALL · SETUP CONFERMATO (DEMO)</div><div class="kv" style="margin-top:12px"><div>Ingresso indicativo (Ask)</div><b>'+entry.toFixed(2)+'</b><div>Stop Loss premio</div><b>'+sl.toFixed(2)+'</b><div>Take Profit premio · 2R</div><b>'+tp.toFixed(2)+'</b><div>Rischio teorico</div><b>€'+loss.toFixed(2)+'</b><div>Profitto teorico</div><b>€'+profit.toFixed(2)+'</b><div>Rapporto R/R</div><b>1 : 2</b><div>Importo impostato</div><b>€'+stake.toFixed(2)+'</b></div><p class="note">Segnale condizionale, non ordine. Verifica che il coefficiente € P/L sia corretto per il 3565 e per l’importo selezionato. Spread variabile, slippage, scadenza e liquidazione possono cambiare il risultato.</p>';
-}
-$('spEvaluate').addEventListener('click',evaluateSignalPro);
-$('spClear').addEventListener('click',()=>{['spBid','spAsk','spClose1','spClose2','spResistance','spSupport','spAtr','spEuroPoint'].forEach(id=>$(id).value='');$('spOutput').className='empty';$('spOutput').textContent='IN ATTESA · Inserisci quotazioni e ultime candele M15 chiuse del 3565 Call.';});
-</script></body></html>
+$('file').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){setWait('File non riconosciuto come immagine.');return;}
+ if(objectUrl)URL.revokeObjectURL(objectUrl);
+ objectUrl=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{image=im;$('preview').src=objectUrl;$('imageMeta').textContent=`${f.name} · ${im.naturalWidth}×${im.naturalHeight} · elaborazione sul dispositivo`; $('analyze').disabled=false;analyze();};
+ im.onerror=()=>setWait('Impossibile leggere l’immagine.');
+ im.src=objectUrl;
+});
+$('analyze').addEventListener('click',analyze);
+['top','bottom','left','right'].forEach(id=>$(id).addEventListener('change',()=>{if(image)analyze();}));
+$('reset').addEventListener('click',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;image=null;$('file').value='';$('preview').removeAttribute('src');$('analyze').disabled=true;$('imageMeta').textContent='Carica uno screenshot M15 nitido, con candele e scala prezzi visibili.';resetResult();});
+resetResult();
+})();
+</script>
+</body></html>
