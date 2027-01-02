@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b121c">
-<title>Erjon Trading Intelligence Pro V7 · Ammiraglio Screenshot Engine</title>
+<title>Erjon Trading Intelligence Pro V8 · Ammiraglio Kill Shot</title>
 <style>
 :root{--bg:#0b121c;--panel:#121e2c;--line:#293b50;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -21,13 +21,13 @@ input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);bo
 .preview{width:100%;height:auto;max-height:430px;object-fit:contain;display:block;background:#0b121c;border:1px solid var(--line);border-radius:10px}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.verdict{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0e1723}.big{font-size:27px;font-weight:900}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
 .kv{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:13px;margin-top:10px}.kv div{color:var(--muted)}
-canvas#work{display:none}.meter{height:8px;background:#26364a;border-radius:20px;overflow:hidden}.meter>i{display:block;height:100%;background:var(--gold);width:0}
+canvas#work{display:none}.meter{height:8px;background:#26364a;border-radius:20px;overflow:hidden}.meter>i{display:block;height:100%;background:var(--gold);width:0}.testpass{color:var(--green)}.testfail{color:var(--red)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 25px}
 @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="wrap row"><div><h1>ERJON <span>AMMIRAGLIO</span> V7</h1><div class="sub">Screenshot Engine · Elaborazione locale · Nessun ordine automatico</div></div><span class="pill warn">ANALISI SPERIMENTALE</span></div></header>
+<header><div class="wrap row"><div><h1>ERJON <span>AMMIRAGLIO</span> V8</h1><div class="sub">KILL SHOT · Controlli rinforzati · Nessun ordine automatico</div></div><span class="pill warn">MODALITÀ PROTETTA · SOLO ANALISI</span></div></header>
 <main>
 <section class="metrics">
  <div class="metric"><small>Decisione</small><strong id="mDecision" class="gold">ATTENDERE</strong><span class="muted" id="mStatus">Nessuna immagine</span></div>
@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 25px
 <section class="panel">
  <div class="row"><h2>1 · Screenshot Libertex</h2><span class="pill ok">Offline</span></div>
  <div class="controls">
-  <input id="file" type="file" accept="image/*" style="max-width:310px">
+  <input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:310px">
   <button class="btn primary" id="analyze" disabled>Analizza screenshot</button>
   <button class="btn" id="reset">Reset</button>
  </div>
@@ -72,18 +72,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 25px
  <div id="checks" class="note">Non è ancora stata analizzata un'immagine.</div>
 </section>
 <section class="panel">
- <h2>3 · Cosa può concludere questa versione</h2>
- <p class="note">Questa versione usa elaborazione pixel locale per individuare gruppi verticali verdi e rossi che potrebbero essere candele. Non contiene un modello OCR o un modello di visione artificiale addestrato sui grafici Libertex. Perciò non può leggere in modo affidabile prezzi, timeframe, Bid/Ask, strike o condizioni contrattuali.</p>
+ <div class="row"><h2>3 · Stress test locale</h2><button class="btn primary" id="stress">Esegui 10.000 controlli</button></div>
+ <div id="stressResult" class="note">Test non ancora eseguiti. I controlli verificano le protezioni software, non la redditività della strategia.</div>
+</section>
+<section class="panel">
+ <h2>4 · Limiti e sicurezza operativa</h2>
+ <p class="note">Questa versione V8 usa elaborazione pixel locale per individuare gruppi verticali verdi e rossi che potrebbero essere candele. Non contiene un modello OCR o un modello di visione artificiale addestrato sui grafici Libertex. Perciò non può leggere in modo affidabile prezzi, timeframe, Bid/Ask, strike o condizioni contrattuali.</p>
  <p class="note">Può fornire un'indicazione preliminare sulla presenza e distribuzione dei colori. Non può autorizzare un BUY/SELL né calcolare uno Stop Loss, un Take Profit o il rischio in euro. La decisione operativa rimane ATTENDERE finché questi dati non sono verificati.</p>
 </section>
 </main>
 <canvas id="work"></canvas>
-<footer>V7 · Ammiraglio Screenshot Engine · Analisi sperimentale, non consulenza finanziaria.</footer>
+<footer>V8 · Ammiraglio Kill Shot · Analisi sperimentale, non consulenza finanziaria.</footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 let image=null, objectUrl=null, last=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fileAllowed=(type,size)=>['image/jpeg','image/png','image/webp'].includes(type)&&Number.isFinite(size)&&size>0&&size<=15*1024*1024;
+const pixelsAllowed=(w,h)=>Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w*h<=24000000;
+const cropAllowed=(l,r,t,b)=>[l,r,t,b].every(Number.isFinite)&&l>=0&&r<=1&&t>=0&&b<=1&&r-l>0.02&&b-t>0.02;
 function setWait(msg){$('mDecision').textContent='ATTENDERE';$('mDecision').className='gold';$('decision').textContent='ATTENDERE';$('decision').className='big gold';$('reason').textContent=msg;}
 function resetResult(){last=null;$('mCandles').textContent='—';$('mBias').textContent='—';$('mQuality').textContent='—';$('mStatus').textContent='Nessuna immagine';$('counts').textContent='—';$('sequence').textContent='—';$('direction').textContent='—';$('instrument').textContent='Non verificato';$('qText').textContent='In attesa';$('qBar').style.width='0%';$('checks').textContent='Non è ancora stata analizzata un’immagine.';setWait('Carica un’immagine per iniziare. Il sistema non inventa prezzi mancanti.');}
 function isGreen(r,g,b){return g>75&&g>r*1.22&&g>b*1.08;}
@@ -91,11 +98,11 @@ function isRed(r,g,b){return r>85&&r>g*1.22&&r>b*1.12;}
 function analyze(){
  if(!image)return;
  const c=$('work'),ctx=c.getContext('2d',{willReadFrequently:true});
- const w=900,h=Math.max(300,Math.round(image.naturalHeight*900/image.naturalWidth));
+ const w=900,h=clamp(Math.round(image.naturalHeight*900/image.naturalWidth),300,1800);
  c.width=w;c.height=h;ctx.drawImage(image,0,0,w,h);
  const t=clamp(Number($('top').value)||0,0,80)/100,b=clamp(Number($('bottom').value)||100,20,100)/100,l=clamp(Number($('left').value)||0,0,80)/100,r=clamp(Number($('right').value)||100,20,100)/100;
  const x0=Math.floor(w*l),x1=Math.floor(w*r),y0=Math.floor(h*t),y1=Math.floor(h*b);
- if(x1<=x0+20||y1<=y0+20){setWait('Ritaglio non valido.');return;}
+ if(!cropAllowed(l,r,t,b)||x1<=x0+20||y1<=y0+20){setWait('Ritaglio non valido.');return;}
  const data=ctx.getImageData(x0,y0,x1-x0,y1-y0).data, cw=x1-x0,ch=y1-y0;
  const columns=[];
  for(let x=0;x<cw;x++){
@@ -143,16 +150,44 @@ function analyze(){
 }
 $('file').addEventListener('change',e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
- if(!f.type.startsWith('image/')){setWait('File non riconosciuto come immagine.');return;}
+ if(!fileAllowed(f.type,f.size)){setWait(f.size>15*1024*1024?'Immagine troppo pesante: limite 15 MB.':'Formato non supportato. Usa JPG, PNG o WebP.');$('file').value='';return;}
+ if(f.size>15*1024*1024){setWait('Immagine troppo pesante: limite 15 MB. Riduci lo screenshot e riprova.');$('file').value='';return;}
  if(objectUrl)URL.revokeObjectURL(objectUrl);
  objectUrl=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{image=im;$('preview').src=objectUrl;$('imageMeta').textContent=`${f.name} · ${im.naturalWidth}×${im.naturalHeight} · elaborazione sul dispositivo`; $('analyze').disabled=false;analyze();};
+ im.onload=()=>{
+  const pixels=im.naturalWidth*im.naturalHeight;
+  if(!pixelsAllowed(im.naturalWidth,im.naturalHeight)){image=null;$('analyze').disabled=true;setWait('Dimensioni non valide o oltre 24 megapixel. Usa uno screenshot più leggero.');URL.revokeObjectURL(objectUrl);objectUrl=null;$('file').value='';return;}
+  image=im;$('preview').src=objectUrl;$('imageMeta').textContent=`${f.name} · ${im.naturalWidth}×${im.naturalHeight} · elaborazione locale`;
+  $('analyze').disabled=false;safeAnalyze();
+ };
  im.onerror=()=>setWait('Impossibile leggere l’immagine.');
  im.src=objectUrl;
 });
-$('analyze').addEventListener('click',analyze);
-['top','bottom','left','right'].forEach(id=>$(id).addEventListener('change',()=>{if(image)analyze();}));
+function safeAnalyze(){try{analyze();}catch(err){console.error(err);setWait('Analisi interrotta per protezione: immagine o memoria non gestibile. Riprova con uno screenshot più leggero.');}}
+$('analyze').addEventListener('click',safeAnalyze);
+['top','bottom','left','right'].forEach(id=>$(id).addEventListener('change',()=>{if(image)safeAnalyze();}));
 $('reset').addEventListener('click',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;image=null;$('file').value='';$('preview').removeAttribute('src');$('analyze').disabled=true;$('imageMeta').textContent='Carica uno screenshot M15 nitido, con candele e scala prezzi visibili.';resetResult();});
+
+$('stress').addEventListener('click',()=>{
+ const started=performance.now();let passed=0,failed=0,issues=[];
+ const check=(name,fn)=>{try{if(fn())passed++;else{failed++;if(issues.length<5)issues.push(name);}}catch(e){failed++;if(issues.length<5)issues.push(name+': exception');}};
+ // 10,000 deterministic property checks against the actual guard functions used by the app.
+ for(let i=0;i<10000;i++){
+  const v=((i*7919)%50001)-10000;
+  check('clamp-range',()=>{const z=clamp(v,0,100);return Number.isFinite(z)&&z>=0&&z<=100;});
+  const size=(i*104729)%20000000;
+  check('file-guard-valid',()=>fileAllowed('image/png',size) === (size>0&&size<=15*1024*1024));
+  check('file-guard-type',()=>!fileAllowed('image/gif',1000));
+  const w=100+(i%6000),h=100+((i*37)%6000);
+  check('pixel-guard',()=>pixelsAllowed(w,h) === (w*h<=24000000));
+  const left=(i%80)/100,right=0.95,top=0.05,bottom=0.95;
+  check('crop-guard',()=>cropAllowed(left,right,top,bottom)===true);
+  check('crop-reject',()=>cropAllowed(0.9,0.1,0.1,0.9)===false);
+ }
+ const ms=(performance.now()-started).toFixed(1);
+ const ok=failed===0;
+ $('stressResult').innerHTML=`<b class="${ok?'testpass':'testfail'}">${ok?'SUPERATO':'NON SUPERATO'}</b><br>Controlli eseguiti: ${passed+failed} · Superati: ${passed} · Falliti: ${failed} · Tempo: ${ms} ms<br>${issues.length?'Problemi: '+issues.join(', '):'Nessuna anomalia nei controlli deterministici.'}<br><span class="muted">Nota: test logici interni; non simulano ogni dispositivo, Safari iOS, OCR o condizioni reali di mercato.</span>`;
+});
 resetResult();
 })();
 </script>
