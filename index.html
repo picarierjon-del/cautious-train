@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V3.7 Libertex Vision Control</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><title>Erjon Trading Intelligence Pro V4.1 Admiral Signal Pro 3565 Call</title>
 <style>
 :root{--bg:#0b111a;--panel:#121c29;--panel2:#172333;--line:#26364a;--txt:#edf3fa;--muted:#9aabbe;--gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a,#101a27);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 18px 16px;position:sticky;top:0;background:#0d1520ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.wrap{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}h1 span{color:var(--gold)}.sub{font-size:12px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101925);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.metric small,.muted{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin-top:8px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:15px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}.pill.ok{color:var(--green);border-color:#28664f}.pill.warn{color:var(--gold);border-color:#725a2b}.btn{border:1px solid #43556d;background:#1a2a3d;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select{background:#0d1723;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.chart{height:240px;width:100%;display:block;background:#0d1722;border-radius:10px;border:1px solid var(--line)}.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #35465a;border-radius:12px}.signal{font-size:22px;font-weight:750}.kv{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.tablewrap{overflow:auto}label{font-size:12px;color:var(--muted);display:grid;gap:5px}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.note{font-size:12px;line-height:1.55;color:var(--muted)}footer{padding:8px 16px 30px;color:var(--muted);font-size:11px;text-align:center}.hide{display:none!important}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}header{padding-top:18px}.metric strong{font-size:21px}}
 </style></head>
 <body>
-<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V3.7 LIBERTEX VISION CONTROL · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
+<header><div class="wrap"><div class="row"><div><h1>ERJON <span>TRADING INTELLIGENCE</span></h1><div class="sub">PRO · V4.1 ADMIRAL SIGNAL PRO 3565 CALL · SCREENSHOT INTELLIGENCE · LOCAL OFFLINE · XAU/USD</div></div><span class="pill warn">SOLO ANALISI / DEMO</span></div></div></header>
 <main>
 <section class="grid">
  <div class="card metric"><small>Capitale virtuale</small><strong id="capital">€100,00</strong><span class="muted">Parametro di simulazione</span></div>
@@ -24,24 +24,69 @@
 <div class="card"><h3>Conferma manuale quotazioni MT5</h3><div class="controls"><label>Bid attuale<input id="screenBid" type="number" min="0" step="0.01" placeholder="es. 3556.88"></label><label>Ask attuale<input id="screenAsk" type="number" min="0" step="0.01" placeholder="es. 3557.18"></label></div><p class="note">Inserisci Bid e Ask letti ora da Quotazioni. Servono per controllare lo spread istantaneo, non ricostruiscono lo storico.</p></div>
 <div class="card" id="libertexModeCard" style="margin-top:14px;border-color:#b7791f">
 <h3>LIBERTEX REAL · Scheda contratto verificata da screenshot</h3>
-<p class="note">Profilo specifico per XAUUSD_C_3560. I parametri sotto sono trascritti dalla schermata Informazioni del 31/12/2026, non sono una quotazione live.</p>
+<p class="note">Profilo selezionato: 3565 Call. Attenzione: la scheda Informazioni fornita in precedenza era per 3560 Call, quindi i relativi limiti e moltiplicatori NON vengono trasferiti automaticamente a 3565 Call.</p>
 <div class="kv">
-<div>Strumento</div><b>3560 Call</b>
-<div>Ticker</div><b>XAUUSD_C_3560</b>
-<div>Importo minimo</div><b>€20</b>
-<div>Moltiplicatore massimo</div><b>×5</b>
-<div>Spread mostrato</div><b>0,90</b>
+<div>Strumento</div><b>3565 Call</b>
+<div>Ticker</div><b>XAUUSD_C_3565 · da verificare su Libertex</b>
+<div>Importo minimo</div><b>NON VERIFICATO per 3565</b>
+<div>Moltiplicatore massimo</div><b>NON VERIFICATO per 3565</b>
+<div>Spread storico 3565</div><b>Non assumere 0,90</b>
 <div>Limite minimo profitto/perdita</div><b>0%</b>
 <div>Importo massimo operazione</div><b>€50.000</b>
-<div>Liquidazione indicata</div><b>50%</b>
+<div>Regola di liquidazione</div><b>NON VERIFICATA per 3565</b>
 <div>Orari negoziazione</div><b>Dom 23:05 – Ven 21:59</b>
 <div>Fascia senza negoziazione</div><b>Ogni giorno 21:59–23:05</b>
 <div>Contratto attuale</div><b>G</b>
-<div>Scadenza</div><b>22/01/2027</b>
-<div>Bid / Ask premio visibili</div><b>102,00 / 102,90</b>
+<div>Scadenza mostrata</div><b>22/01/2027 · verificare che sia del 3565</b>
+<div>Bid / Ask ultimo screenshot 3565</div><b>98,70 / 99,60</b>
 </div>
 <div class="signal gold">NO TRADE · STOP/TP NON CALCOLABILI CON I SOLI DATI DISPONIBILI</div>
 <p class="note">Lo screenshot non specifica il valore monetario per punto, il payoff della Call, la regola esatta del moltiplicatore e come viene applicato lo spread. Il 50% di liquidazione non è uno Stop Loss configurabile. Non trasformo questi dati in una perdita massima fittizia.</p>
+</div>
+<div class="card" id="signalPro3565" style="margin-top:14px;border:1px solid #c49a45">
+<h3>AMMIRAGLIO SIGNAL PRO · 3565 CALL</h3>
+<p class="note">Motore locale a regole esplicite. Lo screenshot viene usato come contesto visivo, ma non può fornire OHLC numerici affidabili da solo. Inserisci i valori letti sul grafico Libertex: il motore non inventa prezzi. Il comando SELL significa chiudere/vendere il Call già posseduto, non aprire una Put.</p>
+<div class="formgrid">
+<label>Bid premio live<input id="spBid" type="number" step="0.01" placeholder="es. 100.50"></label>
+<label>Ask premio live<input id="spAsk" type="number" step="0.01" placeholder="es. 101.20"></label>
+<label>Ultima chiusura M15<input id="spClose1" type="number" step="0.01" placeholder="candela chiusa più recente"></label>
+<label>Chiusura M15 precedente<input id="spClose2" type="number" step="0.01" placeholder="candela chiusa precedente"></label>
+<label>Massimo recente / resistenza<input id="spResistance" type="number" step="0.01" placeholder="livello verificato"></label>
+<label>Minimo recente / supporto<input id="spSupport" type="number" step="0.01" placeholder="livello verificato"></label>
+<label>ATR M15 premio<input id="spAtr" type="number" step="0.01" placeholder="media range 14 candele"></label>
+<label>Rischio massimo (€)<input id="spRisk" type="number" min="0.01" step="0.5" value="2"></label>
+<label>Importo posizione (€)<input id="spStake" type="number" min="1" step="1" value="20"></label>
+<label>€ P/L per movimento premio 1,00<input id="spEuroPoint" type="number" min="0" step="0.01" placeholder="da simulazione / scheda 3565"></label>
+</div>
+<div class="controls" style="margin-top:10px"><button class="btn primary" id="spEvaluate">Genera segnale Ammiraglio</button><button class="btn" id="spClear">Azzera dati</button></div>
+<div id="spOutput" class="empty" style="margin-top:12px">IN ATTESA · Inserisci quotazioni e ultime candele M15 chiuse del 3565 Call.</div>
+<p class="note">Regole: spread massimo 1% del premio medio; BUY CALL solo con breakout sopra resistenza e due chiusure coerenti; SELL/CLOSE se il premio perde il supporto; altrimenti WAIT. SL = supporto meno 0,2 ATR; TP = 2R. Il risultato è un test rule-based, non una previsione AI né una garanzia di profitto.</p>
+</div>
+<div class="card" id="admiral3565" style="margin-top:14px;border-color:#c49a45">
+<h3>AMMIRAGLIO · PROFILO 3565 CALL</h3>
+<p class="note">Questo è il profilo principale selezionato. Il motore analizza il premio del 3565 Call, non il prezzo spot dell'oro e non il 3560 Call.</p>
+<div class="kv">
+<div>Contratto</div><b>3565 Call</b>
+<div>Timeframe screenshot</div><b>M15</b>
+<div>Bid premio</div><b>98,70</b>
+<div>Ask premio</div><b>99,60</b>
+<div>Spread</div><b>0,90</b>
+<div>Spread / premio medio</div><b>0,91%</b>
+<div>Struttura visibile</div><b>Rimbalzo dopo discesa, poi recupero verso 98,70</b>
+<div>Resistenza visiva prossima</div><b>100–101 circa</b>
+<div>Decisione attuale sullo screenshot</div><b>ATTENDERE · NO TRADE</b>
+</div>
+<div class="signal gold">NON ENTRARE ADESSO · 3565 CALL</div>
+<p class="note">Il premio è risalito ma non mostra una rottura confermata dell'area 100–101. Non abbiamo una chiusura M15 successiva, né i dati contrattuali specifici del 3565 per convertire un movimento del premio in rischio monetario. Non è possibile impostare uno SL/TP numerico affidabile da questa sola immagine.</p>
+<h3>Regole semplici per la prossima candela</h3>
+<ul>
+<li>CALL da rivalutare solo dopo chiusura M15 sopra 101 e retest che tenga l'area 100–101.</li>
+<li>Se il premio torna sotto 97, annullare lo scenario di recupero e attendere.</li>
+<li>Non aprire una posizione contraria automaticamente: un calo del Call non dimostra da solo un setup Put.</li>
+<li>Prima di dimensionare la posizione, acquisire la scheda Informazioni specifica del 3565 Call.</li>
+</ul>
+<div class="signal gold">SL / TP MONETARI BLOCCATI · SPECIFICHE 3565 MANCANTI</div>
+<p class="note">I livelli 101 e 97 sono riferimenti tecnici visivi indicativi sul premio, non ordini da inserire. Non usare le condizioni del 3560 Call per il 3565 Call.</p>
 </div>
 <div class="card" id="libertexSnapshotAdmiral" style="margin-top:14px;border-color:#c49a45">
 <h3>AMMIRAGLIO VISION · LIBERTEX M15</h3>
@@ -87,7 +132,7 @@
 <h3>AMMIRAGLIO · LIBERTEX DECISION DESK</h3>
 <p class="note">Analisi prudente dei due screenshot Libertex del 31/12/2026. Il grafico mostra il premio del 3560 Call, non il prezzo spot XAUUSD. La decisione qui sotto separa il giudizio visivo dai livelli operativi realmente calcolabili.</p>
 <div class="kv">
-<div>Strumento riconosciuto</div><b>XAUUSD_C_3560 · Call</b>
+<div>Strumento riconosciuto</div><b>XAUUSD_C_3565 · Call</b>
 <div>Premio Bid / Ask nello screenshot</div><b>102,00 / 102,90</b>
 <div>Spread osservato</div><b>0,90 (circa 0,88% del Bid)</b>
 <div>Struttura visiva recente</div><b>Rimbalzo dal minimo e successiva congestione</b>
@@ -394,7 +439,7 @@ function runAdmiralLocal(){
  const screenshotText=$('screenResult')?.textContent||'';
  if(screenshotText.includes('PREVALENZA VISIVA') && document.getElementById('libertexModeCard')){
   out.className='empty';
-  out.innerHTML='<div class="signal gold">NO TRADE · LIBERTEX CALL/PUT</div><p>Il grafico caricato è il derivato Libertex 3560 Call (XAUUSD_C_3560), non una quotazione spot XAUUSD verificata. Il motore MT5 CFD è disabilitato per questo screenshot per evitare l’uso errato del moltiplicatore 100 XAU/lotto.</p><p>Prima di calcolare livelli e quantità servono: quotazione XAUUSD sottostante aggiornata, moltiplicatore/valore per punto del contratto, bid/ask del premio e regole di stop della specifica Call.</p>';
+  out.innerHTML='<div class="signal gold">NO TRADE · LIBERTEX CALL/PUT</div><p>Il grafico caricato è il derivato Libertex 3560 Call (XAUUSD_C_3565), non una quotazione spot XAUUSD verificata. Il motore MT5 CFD è disabilitato per questo screenshot per evitare l’uso errato del moltiplicatore 100 XAU/lotto.</p><p>Prima di calcolare livelli e quantità servono: quotazione XAUUSD sottostante aggiornata, moltiplicatore/valore per punto del contratto, bid/ask del premio e regole di stop della specifica Call.</p>';
   return;
  }
  const n=id=>Number($(id).value);
@@ -486,4 +531,25 @@ function runVisionDecision(){
  out.className='empty';out.innerHTML='<div class="signal gold">ATTENDERE · NESSUNA CONFERMA</div><p>La chiusura M15 non conferma una rottura sopra resistenza né una perdita sotto supporto. Non anticipare il mercato.</p>';
 }
 $('runVisionDecision').addEventListener('click',runVisionDecision);
+
+function evaluateSignalPro(){
+ const g=id=>Number($(id).value),v=['spBid','spAsk','spClose1','spClose2','spResistance','spSupport','spAtr','spRisk','spStake','spEuroPoint'].map(g);
+ const [bid,ask,c1,c2,res,sup,atr,risk,stake,eur]=v, out=$('spOutput');
+ const required=[bid,ask,c1,c2,res,sup,atr,risk,stake];
+ if(required.some(x=>!Number.isFinite(x)||x<=0)||ask<bid||res<=sup||atr<=0){out.className='empty';out.textContent='WAIT · Dati mancanti o non validi. Servono prezzi live e due candele M15 CHIUSE, supporto, resistenza e ATR.';return;}
+ const mid=(bid+ask)/2,spread=ask-bid,spPct=spread/mid*100;
+ if(spPct>1){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · SPREAD ECCESSIVO</div><p>Spread '+spread.toFixed(2)+' ('+spPct.toFixed(2)+'%). Non entrare: il costo iniziale è troppo elevato rispetto al premio.</p>';return;}
+ const breakout=c1>res && c2>res && c1>c2;
+ const breakdown=c1<sup && c2<sup && c1<c2;
+ if(breakdown){out.className='empty';out.innerHTML='<div class="signal red">SELL / CLOSE CALL · INVALIDAZIONE</div><p>Due chiusure M15 sotto il supporto con progressione ribassista. Se hai già il Call, valuta l’uscita secondo il tuo piano. Non è un segnale per aprire una Put.</p><div class="kv"><div>Ultima chiusura</div><b>'+c1.toFixed(2)+'</b><div>Supporto perso</div><b>'+sup.toFixed(2)+'</b><div>Bid live</div><b>'+bid.toFixed(2)+'</b></div>';return;}
+ if(!breakout){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · NESSUN INGRESSO</div><p>Il breakout non è confermato da due chiusure M15 sopra la resistenza. Non anticipare il movimento e non trasformare un rimbalzo in un segnale.</p><div class="kv"><div>Bid / Ask</div><b>'+bid.toFixed(2)+' / '+ask.toFixed(2)+'</b><div>Spread</div><b>'+spread.toFixed(2)+' ('+spPct.toFixed(2)+'%)</b><div>Ultime chiusure M15</div><b>'+c2.toFixed(2)+' → '+c1.toFixed(2)+'</b><div>Resistenza</div><b>'+res.toFixed(2)+'</b></div>';return;}
+ const entry=ask,sl=sup-0.2*atr,dist=entry-sl,tp=entry+2*dist;
+ if(dist<=0){out.className='empty';out.textContent='WAIT · Stop tecnico non valido rispetto all’ingresso.';return;}
+ if(!Number.isFinite(eur)||eur<=0){out.className='empty';out.innerHTML='<div class="signal gold">BUY SETUP · CALCOLO € BLOCCATO</div><p>Breakout M15 rilevato. Livelli premio: ingresso indicativo '+entry.toFixed(2)+', SL '+sl.toFixed(2)+', TP '+tp.toFixed(2)+'. Inserisci il coefficiente ufficiale € P/L per ogni movimento 1,00 del premio alla dimensione scelta prima di valutare il rischio monetario.</p>';return;}
+ const loss=dist*eur,profit=(tp-entry)*eur;
+ if(loss>risk){out.className='empty';out.innerHTML='<div class="signal gold">WAIT · RISCHIO SUPERIORE AL LIMITE</div><p>Perdita teorica stimata €'+loss.toFixed(2)+' contro limite €'+risk.toFixed(2)+'. Riduci la dimensione o salta l’operazione; non allargare lo stop.</p>';return;}
+ out.className='';out.innerHTML='<div class="signal green">BUY CALL · SETUP CONFERMATO (DEMO)</div><div class="kv" style="margin-top:12px"><div>Ingresso indicativo (Ask)</div><b>'+entry.toFixed(2)+'</b><div>Stop Loss premio</div><b>'+sl.toFixed(2)+'</b><div>Take Profit premio · 2R</div><b>'+tp.toFixed(2)+'</b><div>Rischio teorico</div><b>€'+loss.toFixed(2)+'</b><div>Profitto teorico</div><b>€'+profit.toFixed(2)+'</b><div>Rapporto R/R</div><b>1 : 2</b><div>Importo impostato</div><b>€'+stake.toFixed(2)+'</b></div><p class="note">Segnale condizionale, non ordine. Verifica che il coefficiente € P/L sia corretto per il 3565 e per l’importo selezionato. Spread variabile, slippage, scadenza e liquidazione possono cambiare il risultato.</p>';
+}
+$('spEvaluate').addEventListener('click',evaluateSignalPro);
+$('spClear').addEventListener('click',()=>{['spBid','spAsk','spClose1','spClose2','spResistance','spSupport','spAtr','spEuroPoint'].forEach(id=>$(id).value='');$('spOutput').className='empty';$('spOutput').textContent='IN ATTESA · Inserisci quotazioni e ultime candele M15 chiuse del 3565 Call.';});
 </script></body></html>
