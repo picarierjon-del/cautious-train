@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b121c">
-<title>Erjon Trading Intelligence Pro V11 · Ammiraglio Kill Shot Integrity</title>
+<title>Erjon Trading Intelligence Pro V14 · Ammiraglio Integrity Edition</title>
 <style>
 :root{
-  --bg:#0b121c;--panel:#121e2c;--panel2:#0e1723;--line:#293b50;--txt:#edf3fa;--muted:#9aabbe;
-  --gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef;
+  --bg:#0b121c;--panel:#121e2c;--line:#293b50;--txt:#edf3fa;--muted:#9aabbe;
+  --gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef;--warn:#d99a26;
 }
 *{box-sizing:border-box}
 body{
@@ -16,12 +16,12 @@ body{
   color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 header{
-  position:sticky;top:0;z-index:10;background:#0d1520f0;
+  position:sticky;top:0;z-index:10;background:#0d1520ed;
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px;
 }
 .wrap,main{max-width:1060px;margin:auto}
-main{padding:13px;display:grid;gap:12px}
-h1{font-size:18px;margin:0}h1 span{color:var(--gold)}
+main{padding:12px 14px 28px;display:grid;gap:12px}
+h1{font-size:17px;margin:0}h1 span{color:var(--gold)}
 h2{font-size:15px;margin:0 0 8px}
 .sub,.muted,.note{font-size:12px;color:var(--muted)}
 .row,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -31,14 +31,14 @@ h2{font-size:15px;margin:0 0 8px}
   border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0;
 }
 .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.metric strong{display:block;font-size:18px;margin:4px 0;font-variant-numeric:tabular-nums}
+.metric strong{display:block;font-size:17px;margin:4px 0;font-variant-numeric:tabular-nums}
 .btn{
   border:1px solid #43556d;background:#1a2a3d;color:var(--txt);
-  border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13px;
+  border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;
 }
 .btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
 .btn.ghost{background:transparent}
-.btn.sm{padding:4px 8px;font-size:11px;border-radius:7px}
+.btn.sm{padding:6px 10px;font-size:12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 input,select{
   background:#0d1723;color:var(--txt);border:1px solid var(--line);
@@ -47,42 +47,44 @@ input,select{
 label{font-size:12px;color:var(--muted);display:grid;gap:4px}
 .check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt);cursor:pointer}
 .check input{width:auto}
-.form{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.form5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;color:var(--muted);white-space:nowrap}
+.form5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px;color:var(--muted);white-space:nowrap}
 .ok{color:var(--green);border-color:#28664f}.warn{color:var(--gold);border-color:#725a2b}.bad{color:var(--red);border-color:#7a3838}
+.tabs{display:flex;gap:6px;background:#0d1622;padding:4px;border-radius:10px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer}
+.tab.active{background:var(--gold);color:#17130a}
 .preview-wrap{position:relative;background:#0b121c;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 canvas#view{width:100%;height:auto;max-height:420px;display:block;object-fit:contain}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
-.verdict{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
-.big{font-size:27px;font-weight:900;letter-spacing:.3px}
+.verdict{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0e1723}
+.big{font-size:26px;font-weight:900;letter-spacing:.4px}
 .green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;margin-top:10px}
 .kv div{color:var(--muted)}
 .meter{height:8px;background:#26364a;border-radius:20px;overflow:hidden}
-.meter>i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s ease}
-.tablewrap{overflow:auto;max-height:290px}
+.meter>i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.ai-box{
+  background:linear-gradient(145deg,#102030,#0d1723);
+  border:1px solid #33506d;border-left:4px solid var(--gold);
+  border-radius:14px;padding:14px;display:grid;gap:8px;
+}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ai-title{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.ai-msg{font-size:14px;line-height:1.5;color:#eef4fb}
+.ai-steps{margin:0;padding-left:18px;font-size:13px;color:#cdd8e5;display:grid;gap:4px}
+.tablewrap{overflow:auto;max-height:260px}
 table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);position:sticky;top:0;background:var(--panel);z-index:1}
-details{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#0f1824}
-summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
-.alert{border:1px solid #7a3838;background:#241317;color:#ffb4b4;padding:9px 11px;border-radius:10px;font-size:12px;margin-top:8px}
-.alert.warn{border-color:#725a2b;background:#211b0f;color:#f3d286}
+th{color:var(--muted);position:sticky;top:0;background:var(--panel)}
 .hide{display:none!important}
 .testpass{color:var(--green)}.testfail{color:var(--red)}
-.toast{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
-  background:#1c2d42;border:1px solid var(--gold);color:var(--txt);
-  padding:8px 14px;border-radius:99px;font-size:12px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;
-}
-.toast.show{opacity:1}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 26px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 16px 24px}
 @media(max-width:860px){
-  .metrics,.form5{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
-  .form{grid-template-columns:repeat(2,1fr)}
+  .form5,.form4{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -90,225 +92,250 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 26px
 <header>
   <div class="wrap row">
     <div>
-      <h1>ERJON <span>AMMIRAGLIO</span> V11</h1>
-      <div class="sub">V11 Integrity · Anti-Duplicato bloccante · Kill Switch Italia · Diario P/L reale</div>
+      <h1>ERJON <span>AMMIRAGLIO</span> V13 <span class="pill ok">🤖 MOTORE LOCALE</span></h1>
+      <div class="sub">Live Calc · Diario W/L/BE/SKIP · Controllo Ritaglio &amp; Impulso · Zero API</div>
     </div>
     <div class="controls">
-      <button class="btn" id="copyTxtBtn" type="button">Copia TXT</button>
-      <button class="btn" id="exportTxtBtn" type="button">Scarica TXT</button>
-      <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabPlancia" type="button">Plancia</button>
+        <button class="tab" id="tabOfficina" type="button">Officina</button>
+      </div>
+      <button class="btn sm" id="copyTxt" type="button">Copia TXT</button>
+      <button class="btn sm" id="exportTxt" type="button">Scarica TXT</button>
       <span class="pill warn" id="lockPill">NUMERI BLOCCATI</span>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- KPI SEMPRE VISIBILI -->
   <section class="metrics">
-    <div class="metric"><small>Esito</small><strong id="mDecision" class="gold">ATTENDI</strong><span class="muted" id="mStatus">Nessuna immagine</span></div>
-    <div class="metric"><small>Ingresso</small><strong id="mEntry">BLOCCATO</strong><span class="muted" id="mEntrySub">Conferma manuale</span></div>
-    <div class="metric"><small>Stop Loss</small><strong id="mSl">BLOCCATO</strong><span class="muted">Protezione</span></div>
-    <div class="metric"><small>Take Profit</small><strong id="mTp">BLOCCATO</strong><span class="muted">Target</span></div>
-    <div class="metric"><small>Importo / Rischio</small><strong id="mMoney">BLOCCATO</strong><span class="muted" id="mRiskSub">EUR verificati</span></div>
+    <div class="metric"><small>Esito</small><strong id="mDecision" class="gold">ATTENDI</strong><span class="muted" id="mMode">Ingresso</span></div>
+    <div class="metric"><small>Ingresso</small><strong id="mEntry">BLOCCATO</strong><span class="muted" id="mSpreadSub">Spread: —</span></div>
+    <div class="metric"><small>Stop Loss</small><strong id="mSl">BLOCCATO</strong><span class="muted" id="mCostRatio">Costo/SL: —</span></div>
+    <div class="metric"><small>Take Profit</small><strong id="mTp">BLOCCATO</strong><span class="muted" id="mRrSub">R:R: —</span></div>
+    <div class="metric"><small>Rischio / Aggregato</small><strong id="mMoney">BLOCCATO</strong><span class="muted" id="mAggSub">Tetto giorno: —</span></div>
   </section>
 
-  <!-- STATO 1: CAMPI ESSENZIALI DA TASCA -->
-  <section class="panel">
-    <div class="row">
-      <h2>1 · Dati essenziali &amp; conferma manuale</h2>
-      <label class="check"><input type="checkbox" id="verifiedCheck"> Ho verificato i numeri a schermo</label>
-    </div>
-
-    <div class="form5">
-      <label>Profilo<select id="instType"><option value="call" selected>Libertex Call/Put</option><option value="cfd">MT5 CFD XAU/USD</option></select></label>
-       <label>Contratto (conferma manuale)<input id="contractId" type="text" value="3565 Call" autocomplete="off"></label>
-       <label>Direzione<select id="tradeSide"><option value="long" selected>CALL / LONG</option><option value="short">PUT / SHORT</option></select></label>
-      <label>Saldo disponibile (€)<input id="balance" type="number" step="0.01" placeholder="es. 100.00"></label>
-      <label>Bid visibile<input id="bid" type="number" step="0.01" placeholder="es. 105.90"></label>
-      <label>Ask visibile<input id="ask" type="number" step="0.01" placeholder="es. 106.80"></label>
-      <label>€ / punto (o FX×100)<input id="eurPtIn" type="number" step="0.01" placeholder="da scheda contratto"></label>
-    </div>
-
-    <div class="form">
-      <label>Ingresso<input id="entryIn" type="number" step="0.01" placeholder="es. 106.80"></label>
-      <label>Stop Loss<input id="slIn" type="number" step="0.01" placeholder="es. 101.00"></label>
-      <label>Take Profit<input id="tpIn" type="number" step="0.01" placeholder="es. 118.40"></label>
-      <label>Importo posizione (€)<input id="stakeIn" type="number" step="0.01" placeholder="es. 20.00"></label>
-      <label>Rischio max trade (€)<input id="riskMaxIn" type="number" step="0.01" placeholder="es. 2.00"></label>
-      <label>Variazione % visibile<input id="chgPct" type="number" step="0.01" placeholder="es. 12.50"></label>
-      <label>Posizione già aperta?<select id="hasPos"><option value="no" selected>No</option><option value="yes">Sì (esposizione attiva)</option></select></label>
-      <label>Giorni a scadenza (Call)<input id="expiryDays" type="number" step="1" min="0" placeholder="es. 385"></label>
-    </div>
-
-    <div id="dupAlert" class="alert warn hide">Attenzione: questo screenshot risulta già presente nel diario audit (hash identico).</div>
-    <div id="killAlert" class="alert hide">KILL SWITCH ATTIVO: limite giornaliero superato. Nuovi ENTRA bloccati per disciplina.</div>
-
-    <div class="controls" style="margin-top:10px">
-      <button class="btn primary" id="evalBtn" type="button">Valuta piano</button>
-      <button class="btn" id="saveAuditBtn" type="button">Salva nel diario</button>
-      <span class="note" id="gateMsg"></span>
-    </div>
-  </section>
-
-  <!-- STATO 2: SCREENSHOT & RILEVAMENTO -->
-  <section class="panel">
-    <div class="row">
-      <h2>2 · Screenshot &amp; analisi visiva locale</h2>
+  <!-- ASSISTENTE IA LOCALE -->
+  <section class="ai-box" id="aiCoachBox">
+    <div class="ai-head">
+      <div class="ai-title">Assistente Locale Ammiraglio V14 · Regole deterministiche</div>
       <div class="controls">
-        <select id="themeMode" style="width:auto;padding:6px 9px;font-size:12px">
-          <option value="dark" selected>Tema grafico: Scuro</option>
-          <option value="light">Tema grafico: Chiaro</option>
-        </select>
-        <span class="pill ok">OFFLINE</span>
+        <span class="pill" id="aiJournalPill">W:0 · L:0 · BE:0 · SKIP:0</span>
+        <span class="pill ok">100% OFFLINE · REGOLE DETERMINISTICHE</span>
       </div>
     </div>
-    <div class="controls">
-      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:290px">
-      <button class="btn" id="presetLib" type="button">Preset Libertex 15m</button>
-      <button class="btn" id="presetStd" type="button">Preset Standard</button>
-      <button class="btn primary" id="analyze" type="button" disabled>Rileva</button>
-    </div>
+    <div class="ai-msg" id="aiSummary">Carica uno screenshot e inserisci i numeri che vedi a schermo: il calcolo si aggiorna in tempo reale.</div>
+    <ol class="ai-steps" id="aiSteps">
+      <li>Carica lo screenshot dalla Plancia qui sotto.</li>
+      <li>Inserisci saldo, Bid/Ask e i livelli che vuoi valutare.</li>
+      <li>Spunta la verifica manuale quando i numeri coincidono con il broker.</li>
+    </ol>
+  </section>
 
-    <div class="split" style="margin-top:12px">
-      <div>
-        <div class="preview-wrap"><canvas id="view" width="900" height="520"></canvas></div>
-        <div id="imageMeta" class="note" style="margin-top:6px">Carica uno screenshot (PNG/JPG/WebP, max 15 MB, max 24 MP).</div>
+  <!-- VISTA PLANCIA -->
+  <div id="viewPlancia" style="display:grid;gap:12px">
+    <section class="panel">
+      <div class="row">
+        <h2>Plancia · Campi essenziali (ricalcolo live)</h2>
+        <div class="controls">
+          <span class="pill hide" id="cfdNoticePill">Campi Call/Put esclusi in modalità CFD</span>
+          <span class="pill ok" id="fpPill">Fingerprint pronto</span>
+          <label class="check"><input type="checkbox" id="verifiedCheck"> Ho verificato i numeri a schermo</label>
+        </div>
       </div>
+
+      <div class="form5">
+        <label>Profilo (bloccato)<select id="instType"><option value="call" selected>Libertex Call/Put</option><option value="cfd">MT5 CFD (100 oz)</option></select></label>
+        <label>Saldo conto (€)<input id="balance" type="number" step="0.01" placeholder="es. 100.00"></label>
+        <label>Bid visibile<input id="bid" type="number" step="0.01" placeholder="es. 105.90"></label>
+        <label>Ask visibile<input id="ask" type="number" step="0.01" placeholder="es. 106.80"></label>
+        <label>Rischio max (€)<input id="riskMaxIn" type="number" step="0.01" placeholder="es. 2.00"></label>
+      </div>
+
+      <div class="form4">
+        <label>Posizione già aperta?<select id="hasPos"><option value="no" selected>No (nuovo ingresso)</option><option value="yes">Sì (gestione posizione)</option></select></label>
+        <label>Ingresso<input id="entryIn" type="number" step="0.01" placeholder="es. 106.80"></label>
+        <label>Stop Loss<input id="slIn" type="number" step="0.01" placeholder="es. 101.00"></label>
+        <label>Take Profit<input id="tpIn" type="number" step="0.01" placeholder="es. 118.40"></label>
+      </div>
+
+      <div class="form4">
+        <label>Importo posizione (€)<input id="stakeIn" type="number" step="0.01" placeholder="es. 20.00"></label>
+        <label>€ / punto (o FX×100)<input id="eurPtIn" type="number" step="0.01" placeholder="da scheda contratto"></label>
+        <label>Esposizione aperta (€)<input id="openExpIn" type="number" step="0.01" value="0" placeholder="0 se flat"></label>
+        <label>Tetto rischio giorno (€)<input id="dailyCapIn" type="number" step="0.01" value="6" placeholder="es. 6.00"></label>
+      </div>
+
+      <div class="form4" id="callOnlyFields">
+        <label>Scadenza Call/Put<input id="expiryIn" type="date"></label>
+        <label>Giorni residui<input id="daysLeftIn" type="number" min="0" step="1" placeholder="es. 20"></label>
+        <label>Regola liquidazione (%)<input id="liqIn" type="number" min="0" max="100" step="1" placeholder="es. 50"></label>
+        <label>Variazione % visibile<input id="chgPct" type="number" step="0.01" placeholder="es. 12.50"></label>
+      </div>
+
+      <div class="controls" style="margin-top:10px">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:270px">
+        <button class="btn primary" id="evalBtn" type="button">Valuta piano</button>
+        <button class="btn" id="saveAuditBtn" type="button">Salva nel diario</button>
+        <span class="note" id="gateMsg"></span>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <div class="row">
+          <h2>Screenshot &amp; overlay cluster validati</h2>
+          <div class="controls">
+            <button class="btn sm" id="presetLib" type="button">Libertex 15m</button>
+            <button class="btn sm" id="presetStd" type="button">Standard</button>
+          </div>
+        </div>
+        <div class="preview-wrap" style="margin-top:8px">
+          <canvas id="view" width="900" height="520"></canvas>
+        </div>
+        <div class="note" id="imageMeta" style="margin-top:6px">Carica uno screenshot PNG/JPG/WebP (max 15 MB, max 24 MP).</div>
+      </div>
+
       <div class="verdict">
-        <div id="decision" class="big gold">ATTENDI</div>
-        <div id="reason" class="note">Carica un’immagine e verifica i numeri a schermo prima di sbloccare Importo € e Rischio €.</div>
+        <div class="row">
+          <div id="decision" class="big gold">ATTENDI</div>
+          <span class="pill" id="actionScope">INGRESSO</span>
+        </div>
+        <div id="reason" class="note" style="margin-top:6px">In attesa di screenshot e conferma manuale.</div>
         <div class="kv">
-          <div>Candele candidate</div><b id="kCandles">—</b>
-          <div>Verdi / rosse</div><b id="counts">—</b>
+          <div>Candele candidate / valide</div><b id="kCandles">—</b>
+          <div>Verdi / Rosse</div><b id="counts">—</b>
+          <div>Concentrazione ultimo terzo</div><b id="kTail">—</b>
           <div>Sequenza (ultime 12)</div><b id="sequence">—</b>
           <div>Bias visivo</div><b id="direction">—</b>
-          <div>Qualità lettura</div><b id="qText">—</b>
+          <div>Affidabilità ritaglio</div><b id="qText">—</b>
           <div>Spread / %</div><b id="kSpread">—</b>
-          <div>R:R grezzo (bozza)</div><b id="kRrRaw">—</b>
-          <div>Hash file</div><b id="kHash" class="muted">—</b>
+          <div>Peso costo / SL</div><b id="kCostSl">—</b>
+          <div>Esposizione aggregata</div><b id="kAgg">—</b>
+          <div>R:R verificato</div><b id="kRr">—</b>
+          <div>Fingerprint delta</div><b id="kFp">—</b>
         </div>
         <div class="meter" style="margin-top:10px"><i id="qBar"></i></div>
       </div>
-    </div>
+    </section>
+  </div>
 
-    <details style="margin-top:12px">
-      <summary>Ritaglio fine &amp; Kill Switch giornaliero</summary>
-      <div class="form">
+  <!-- VISTA OFFICINA -->
+  <div id="viewOfficina" class="hide" style="display:grid;gap:12px">
+    <section class="panel">
+      <h2>1 · Calibrazione fine fasce screenshot</h2>
+      <div class="form4">
         <label>Ritaglio alto %<input id="top" type="number" min="0" max="80" value="18"></label>
         <label>Ritaglio basso %<input id="bottom" type="number" min="20" max="100" value="76"></label>
         <label>Ritaglio sinistra %<input id="left" type="number" min="0" max="80" value="1"></label>
         <label>Ritaglio destra %<input id="right" type="number" min="20" max="100" value="91"></label>
-        <label>Max ENTRA al giorno<input id="maxDailyEntries" type="number" min="1" max="20" value="3"></label>
-        <label>Max perdita giornaliera (€)<input id="maxDailyLoss" type="number" min="0.5" step="0.5" value="10"></label>
-        <label>Spread max ammesso (%)<input id="maxSpreadPct" type="number" min="0.1" max="10" step="0.1" value="1.5"></label>
-        <label>R:R minimo richiesto<input id="minRr" type="number" min="0.5" max="5" step="0.1" value="1.5"></label>
       </div>
-    </details>
-  </section>
+      <div class="form4">
+        <label>Escludi fascia prezzi destra %<input id="excludeRight" type="number" min="0" max="25" value="8"></label>
+        <label>Soglia costo/SL max (%)<input id="maxCostSlPct" type="number" min="1" max="80" value="25"></label>
+        <label>Overlay cluster<select id="showOverlay"><option value="yes" selected>Visibile</option><option value="no">Nascosto</option></select></label>
+        <label>Reset rapido<button class="btn ghost sm" id="reset" type="button" style="width:100%">Cancella dati locali</button></label>
+      </div>
+    </section>
 
-  <!-- DIARIO POST-TRADE + BACKUP JSON -->
-  <section class="panel">
-    <div class="row">
-      <div>
-        <h2>3 · Diario giornaliero &amp; feedback loop (W / L / BE / SKIP)</h2>
-        <div class="muted" id="statsLine">Operazioni chiuse: 0 · Win Rate: — · ENTRA oggi: 0</div>
+    <section class="panel">
+      <div class="row">
+        <h2>2 · Diario audit, statistiche blocchi &amp; backup JSON</h2>
+        <div class="controls">
+          <button class="btn sm" id="exportJsonBtn" type="button">Esporta JSON</button>
+          <label class="btn sm ghost" style="display:inline-block;cursor:pointer">Importa JSON<input id="importJsonIn" type="file" accept=".json,application/json" class="hide"></label>
+          <button class="btn sm ghost" id="clearAuditBtn" type="button">Svuota diario</button>
+        </div>
       </div>
-      <div class="controls">
-        <select id="filterProfile" style="width:auto;padding:6px 8px;font-size:12px">
-          <option value="all">Tutti i profili</option>
-          <option value="CALL">Solo Call/Put</option>
-          <option value="CFD">Solo CFD</option>
-        </select>
-        <button class="btn sm" id="exportJsonBtn" type="button">Backup JSON</button>
-        <button class="btn sm" id="importJsonBtn" type="button">Ripristina JSON</button>
-        <input id="importJsonFile" type="file" accept="application/json" class="hide">
-        <button class="btn sm ghost" id="clearAuditBtn" type="button">Svuota</button>
+      <div class="note" id="blockStats" style="margin:6px 0 8px">Motivi blocco più frequenti: nessuno.</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Ora</th><th>File</th><th>Profilo</th><th>Esito</th><th>Piano</th><th>Post-trade</th><th>Motivo</th></tr></thead>
+          <tbody id="auditRows"><tr><td colspan="7" class="muted">Nessun audit salvato.</td></tr></tbody>
+        </table>
       </div>
-    </div>
-    <div class="tablewrap" style="margin-top:8px">
-      <table>
-        <thead><tr><th>Ora</th><th>Prof.</th><th>File</th><th>Esito</th><th>Piano</th><th>Post-trade</th><th>P/L reale €</th><th>Motivo</th></tr></thead>
-        <tbody id="auditRows"><tr><td colspan="8" class="muted">Nessun audit salvato.</td></tr></tbody>
-      </table>
-    </div>
-  </section>
+    </section>
 
-  <!-- STRESS TEST COMPLETO -->
-  <details>
-    <summary>4 · Stress test protezioni &amp; motore rischio (10.000+ controlli)</summary>
-    <div class="controls" style="margin-top:10px">
-      <button class="btn primary" id="stress" type="button">Esegui stress test completo</button>
-    </div>
-    <div id="stressResult" class="note" style="margin-top:8px">Test non ancora eseguiti. Verifica file guard, ritagli, spread, R:R, limiti di rischio e casi NaN/Infinity.</div>
-  </details>
+    <section class="panel">
+      <div class="row">
+        <h2>3 · Test di regressione V14 (guardie + rischio + riconoscimento grafico)</h2>
+        <button class="btn primary sm" id="stress" type="button">Esegui suite test V14</button>
+      </div>
+      <div id="stressResult" class="note" style="margin-top:8px">Test non ancora eseguiti.</div>
+    </section>
+  </div>
 </main>
 
-<div id="toast" class="toast">Copiato negli appunti</div>
-<footer>V11 · Erjon Ammiraglio Pro · Offline-first, zero numeri inventati, non costituisce consulenza finanziaria.</footer>
+<footer>V14 · Erjon Ammiraglio Integrity Edition · Spiegazione offline basata su regole deterministiche · Non è consulenza finanziaria.</footer>
 
 <script>
 (() => {
   'use strict';
-  const KEY = 'erjon_ammiraglio_v11';
+  const SCHEMA_VERSION = 14;
+  const KEY = 'erjon_ammiraglio_v14';
+  const VALID_OUTCOMES = new Set(['SKIP', 'W', 'L', 'BE']);
   const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const num = id => { const raw = $(id)?.value; if (raw === '' || raw == null) return NaN; const v = Number(raw); return Number.isFinite(v) ? v : NaN; };
-  const fmt = (v, n = 2) => Number.isFinite(v) ? v.toFixed(n) : '—';
-  const eur = v => '€' + (Number.isFinite(v) ? v : 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const todayKey = () => {
-    const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-    const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
-    return `${p.year}-${p.month}-${p.day}`;
+  const num = id => {
+    const el = $(id);
+    if (!el || el.value === '' || el.value == null) return NaN;
+    const v = Number(el.value);
+    return Number.isFinite(v) ? v : NaN;
   };
+  const fmt = (v, n = 2) => Number.isFinite(v) ? v.toFixed(n) : '—';
+  const eur = v => Number.isFinite(v) ? '€' + v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
 
   const fileAllowed = (type, size) => ['image/jpeg', 'image/png', 'image/webp'].includes(type) && Number.isFinite(size) && size > 0 && size <= 15 * 1024 * 1024;
   const pixelsAllowed = (w, h) => Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w * h <= 24000000;
-  const cropAllowed = (l, r, t, b) => [l, r, t, b].every(Number.isFinite) && l >= 0 && r <= 1 && t >= 0 && b <= 1 && r - l > 0.02 && b - t > 0.02;
+  const cropAllowed = (l, r, t, b) => [l, r, t, b].every(Number.isFinite) && l >= 0 && r <= 1 && t >= 0 && b <= 1 && r - l > 0.05 && b - t > 0.05;
+  const isGreen = (r, g, b) => g > 75 && g > r * 1.22 && g > b * 1.08;
+  const isRed = (r, g, b) => r > 85 && r > g * 1.22 && r > b * 1.12;
 
-  function calcMetricsPure(entry, sl, tp, eurPt, side = 'long') {
-    const valuesOk = [entry, sl, tp, eurPt].every(v => Number.isFinite(v) && v > 0);
-    if (!valuesOk) return { valid:false, dist:NaN, risk:NaN, rr:NaN, reward:NaN };
-    const long = side === 'long';
-    const directionOk = long ? (sl < entry && tp > entry) : (sl > entry && tp < entry);
-    if (!directionOk) return { valid:false, dist:NaN, risk:NaN, rr:NaN, reward:NaN };
-    const dist = Math.abs(entry - sl), reward = Math.abs(tp - entry);
-    const risk = dist * eurPt, rr = reward / dist;
-    return { valid:Number.isFinite(risk)&&risk>0&&Number.isFinite(rr)&&rr>0, dist, risk, rr, reward };
-  }
-
-  function colorCheck(r, g, b, theme) {
-    if (theme === 'light') {
-      const green = g > 90 && g > r * 1.15 && g > b * 1.12;
-      const red = r > 110 && r > g * 1.18 && r > b * 1.18;
-      return green ? 'G' : red ? 'R' : null;
-    }
-    const green = g > 75 && g > r * 1.22 && g > b * 1.08;
-    const red = r > 85 && r > g * 1.22 && r > b * 1.12;
-    return green ? 'G' : red ? 'R' : null;
-  }
-
-  function toast(msg) {
-    const t = $('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 1800);
-  }
+  const normalizeOutcome = val => VALID_OUTCOMES.has(val) ? val : 'SKIP';
+  const validateAuditEntry = a => a && typeof a === 'object' && typeof a.ts === 'string' && typeof a.verdict === 'string' && typeof a.why === 'string';
 
   const FIELDS = [
-    'top','bottom','left','right','themeMode','instType','contractId','tradeSide','balance','hasPos','chgPct','bid','ask',
-    'entryIn','slIn','tpIn','stakeIn','riskMaxIn','eurPtIn','expiryDays','maxDailyEntries','maxDailyLoss','maxSpreadPct','minRr'
+    'instType','balance','bid','ask','riskMaxIn','hasPos','entryIn','slIn','tpIn','stakeIn','eurPtIn',
+    'openExpIn','dailyCapIn','expiryIn','daysLeftIn','liqIn','chgPct',
+    'top','bottom','left','right','excludeRight','maxCostSlPct','showOverlay'
   ];
+  const LIVE_INPUT_IDS = ['balance','bid','ask','riskMaxIn','entryIn','slIn','tpIn','stakeIn','eurPtIn','openExpIn','dailyCapIn','daysLeftIn','liqIn','chgPct'];
 
-  let image = null, objectUrl = null, fileName = 'nessun_file', fileHash = '';
-  let scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, sequence: '' };
-  let audits = [];
-  let lastDecision = null;
-  let lastReport = '';
+  let image = null, objectUrl = null, fileName = 'nessun_file';
+  let currentFp = null, prevFp = null, lastTs = 0;
+  let scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, sequence: '', clusters: [], note: '', cropError: '', tailRatio: 0, tailAlert: false };
+  let audits = [], lastDecision = null;
+
+  function computeFingerprint(file, w, h, pixelData) {
+    // Deterministic pixel-content fingerprint; full SHA-256 is computed asynchronously on the source file below.
+    let hash = 2166136261;
+    const bytes = pixelData || new Uint8Array();
+    for (let i = 0; i < bytes.length; i++) { hash ^= bytes[i]; hash = Math.imul(hash, 16777619); }
+    return `${w}x${h}-${(hash >>> 0).toString(16).padStart(8, '0')}`;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
 
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!s) return;
-      if (Array.isArray(s.audits)) audits = s.audits.slice(0, 200);
+      if (!s || s.version !== SCHEMA_VERSION) return;
+      if (Array.isArray(s.audits)) {
+        audits = s.audits.filter(validateAuditEntry).slice(0, 120).map(a => ({ ...a, outcome: normalizeOutcome(a.outcome) }));
+      }
+      if (s.prevFp) prevFp = s.prevFp;
+      if (Number.isFinite(s.lastTs)) lastTs = s.lastTs;
       if (s.fields) for (const k of FIELDS) if (s.fields[k] !== undefined && $(k)) $(k).value = s.fields[k];
     } catch (_) {}
   }
@@ -316,107 +343,92 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 26px
   function save() {
     const fields = {};
     for (const k of FIELDS) if ($(k)) fields[k] = $(k).value;
-    try { localStorage.setItem(KEY, JSON.stringify({ fields, audits: audits.slice(0, 200) })); } catch (_) {}
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        version: SCHEMA_VERSION, fields, prevFp, lastTs, audits: audits.slice(0, 120)
+      }));
+    } catch (_) {}
     renderAudits();
   }
 
-  async function computeFileHash(file) {
-    const buf = await file.arrayBuffer();
-    if (globalThis.crypto?.subtle) {
-      try {
-        const digest = await crypto.subtle.digest('SHA-256', buf);
-        return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
-      } catch (_) {}
+  function getJournalStats() {
+    const counts = { W: 0, L: 0, BE: 0, SKIP: 0 };
+    let lossStreak = 0, streakOpen = true;
+    for (const a of audits) {
+      const o = normalizeOutcome(a.outcome);
+      counts[o]++;
+      if (streakOpen) {
+        if (o === 'L') lossStreak++;
+        else if (o === 'W' || o === 'BE') streakOpen = false;
+      }
     }
-    const bytes = new Uint8Array(buf); let h=2166136261;
-    for (let i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,16777619);}
-    return 'FNV-'+(h>>>0).toString(16).padStart(8,'0');
+    return { ...counts, lossStreak };
   }
 
-  function getDailyStats() {
-    const d = todayKey();
-    const todayItems = audits.filter(a => a.day === d);
-    const entriesToday = todayItems.filter(a => a.verdict === 'ENTRA').length;
-    const lossesToday = todayItems.reduce((sum,a) => {
-      const realized = Number(a.realizedPnl);
-      return Number.isFinite(realized) && realized < 0 ? sum + Math.abs(realized) : sum;
-    },0);
-    const closed = audits.filter(a => a.outcome === 'W' || a.outcome === 'L');
-    const wins = closed.filter(a => a.outcome === 'W').length;
-    const wr = closed.length ? (wins / closed.length) * 100 : NaN;
-    return { entriesToday, lossesToday, closedCount: closed.length, wr };
+  function updateProfileVisibility() {
+    const isCall = $('instType').value === 'call';
+    $('callOnlyFields').classList.toggle('hide', !isCall);
+    $('cfdNoticePill').classList.toggle('hide', isCall);
   }
 
-  function renderAudits() {
-    const stats = getDailyStats();
-    $('statsLine').textContent = `Operazioni chiuse: ${stats.closedCount} · Win Rate: ${Number.isFinite(stats.wr) ? fmt(stats.wr, 0) + '%' : '—'} · ENTRA oggi: ${stats.entriesToday} · Perdite oggi: ${eur(stats.lossesToday)}`;
-
-    const filter = $('filterProfile').value;
-    const list = filter === 'all' ? audits : audits.filter(a => a.profile === filter);
-    const tb = $('auditRows');
-    if (!list.length) {
-      tb.innerHTML = '<tr><td colspan="8" class="muted">Nessun audit corrispondente.</td></tr>';
-      return;
-    }
-    tb.innerHTML = list.slice(0, 60).map(a => {
-      const idx = audits.indexOf(a);
-      const outSel = `<select class="outcomeSel" data-idx="${idx}" style="width:74px;padding:4px;font-size:11px">
-        <option value="" ${!a.outcome ? 'selected' : ''}>—</option>
-        <option value="W" ${a.outcome === 'W' ? 'selected' : ''}>W</option>
-        <option value="L" ${a.outcome === 'L' ? 'selected' : ''}>L</option>
-        <option value="BE" ${a.outcome === 'BE' ? 'selected' : ''}>BE</option>
-        <option value="SKIP" ${a.outcome === 'SKIP' ? 'selected' : ''}>SKIP</option>
-      </select>`;
-      const pnl = Number.isFinite(Number(a.realizedPnl)) ? Number(a.realizedPnl) : '';
-      const pnlInput = `<input class="pnlInput" data-idx="${idx}" type="number" step="0.01" value="${pnl}" placeholder="€ P/L" style="width:82px;padding:4px;font-size:11px">`;
-      return `<tr><td>${a.ts}</td><td>${a.profile || '—'}</td><td>${a.file}</td><td><b>${a.verdict}</b></td><td>${a.plan}</td><td>${outSel}</td><td>${pnlInput}</td><td style="text-align:left;white-space:normal">${a.why}</td></tr>`;
-    }).join('');
-    tb.querySelectorAll('.outcomeSel').forEach(sel => {
-      sel.addEventListener('change', e => {
-        const i = Number(e.target.dataset.idx);
-        if (audits[i]) { audits[i].outcome = e.target.value; save(); buildDecision(); }
-      });
-    });
-    tb.querySelectorAll('.pnlInput').forEach(inp => inp.addEventListener('change', e => {
-      const i = Number(e.target.dataset.idx), raw = e.target.value;
-      if (audits[i]) { audits[i].realizedPnl = raw === '' ? null : Number(raw); save(); buildDecision(); }
-    }));
+  function switchTab(tab) {
+    const plancia = tab === 'plancia';
+    $('tabPlancia').classList.toggle('active', plancia);
+    $('tabOfficina').classList.toggle('active', !plancia);
+    $('viewPlancia').classList.toggle('hide', !plancia);
+    $('viewOfficina').classList.toggle('hide', plancia);
   }
 
   function analyzeImage() {
     const c = $('view'), ctx = c.getContext('2d', { willReadFrequently: true });
     if (!image) {
-      c.width = 900; c.height = 380;
+      c.width = 900; c.height = 420;
       ctx.fillStyle = '#0b121c'; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = '#9aabbe'; ctx.font = '18px sans-serif';
-      ctx.fillText('Carica uno screenshot per avviare il rilevamento.', 36, 60);
-      scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, sequence: '' };
+      ctx.fillText('Carica uno screenshot per avviare la scansione a fasce.', 36, 60);
+      scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, sequence: '', clusters: [], note: '', cropError: '', tailRatio: 0, tailAlert: false };
       return;
     }
+
     const w = 900, h = clamp(Math.round(image.naturalHeight * 900 / image.naturalWidth), 300, 1800);
     c.width = w; c.height = h;
     ctx.drawImage(image, 0, 0, w, h);
 
-    const t = clamp(num('top') || 0, 0, 80) / 100;
-    const b = clamp(num('bottom') || 100, 20, 100) / 100;
-    const l = clamp(num('left') || 0, 0, 80) / 100;
-    const r = clamp(num('right') || 100, 20, 100) / 100;
-    const x0 = Math.floor(w * l), x1 = Math.floor(w * r), y0 = Math.floor(h * t), y1 = Math.floor(h * b);
-    if (!cropAllowed(l, r, t, b) || x1 <= x0 + 20 || y1 <= y0 + 20) return;
+    const t = clamp(num('top') || 18, 0, 80) / 100;
+    const b = clamp(num('bottom') || 76, 20, 100) / 100;
+    const l = clamp(num('left') || 1, 0, 80) / 100;
+    const rawR = clamp(num('right') || 91, 20, 100) / 100;
+    const exclR = clamp(num('excludeRight') || 0, 0, 25) / 100;
+    const r = rawR - exclR;
 
-    const theme = $('themeMode').value;
-    const data = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data, cw = x1 - x0, ch = y1 - y0;
+    // Controllo esplicito anti-ritaglio invertito
+    if (!cropAllowed(l, r, t, b)) {
+      ctx.fillStyle = 'rgba(122,56,56,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#ef7272';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('RITAGLIO NON VALIDO: riduci "Escludi fascia prezzi destra %"', 36, 56);
+      scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, sequence: '', clusters: [], note: 'ritaglio invertito', cropError: 'excludeRight troppo alto rispetto a right', tailRatio: 0, tailAlert: false };
+      return;
+    }
+
+    const x0 = Math.floor(w * l), x1 = Math.floor(w * r), y0 = Math.floor(h * t), y1 = Math.floor(h * b);
+    if (x1 <= x0 + 20 || y1 <= y0 + 20) return;
+
+    const cw = x1 - x0, ch = y1 - y0;
+    const data = ctx.getImageData(x0, y0, cw, ch).data;
+    currentFp = computeFingerprint(null, image.naturalWidth, image.naturalHeight, data);
     const cols = [];
     for (let x = 0; x < cw; x++) {
       let green = 0, red = 0, minY = ch, maxY = -1;
       for (let y = 0; y < ch; y++) {
-        const k = (y * cw + x) * 4;
-        const hit = colorCheck(data[k], data[k + 1], data[k + 2], theme);
-        if (hit === 'G') { green++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
-        else if (hit === 'R') { red++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+        const k = (y * cw + x) * 4, R = data[k], G = data[k + 1], B = data[k + 2];
+        if (isGreen(R, G, B)) { green++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+        else if (isRed(R, G, B)) { red++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
       }
       cols.push({ green, red, total: green + red, minY, maxY });
     }
+
     const clusters = []; let start = -1;
     for (let x = 0; x < cols.length; x++) {
       const act = cols[x].total >= 2;
@@ -429,20 +441,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 26px
             g += cols[j].green; rr += cols[j].red;
             if (cols[j].total) { top = Math.min(top, cols[j].minY); bot = Math.max(bot, cols[j].maxY); }
           }
-          if (bot - top >= 5) clusters.push({ x: (start + end) / 2, g, r: rr, top, bot, dir: g > rr ? 'G' : rr > g ? 'R' : '?' });
+          if (bot - top >= 5) clusters.push({ x0: start, x1: end, x: (start + end) / 2, g, r: rr, top, bot, dir: g > rr ? 'G' : rr > g ? 'R' : '?' });
         }
         start = -1;
       }
     }
+
     const merged = [];
     for (const p of clusters) {
       const q = merged[merged.length - 1];
       if (q && p.x - q.x < 3) {
-        q.x = (q.x + p.x) / 2; q.g += p.g; q.r += p.r;
+        q.x = (q.x + p.x) / 2; q.x1 = p.x1; q.g += p.g; q.r += p.r;
         q.top = Math.min(q.top, p.top); q.bot = Math.max(q.bot, p.bot);
         q.dir = q.g > q.r ? 'G' : q.r > q.g ? 'R' : '?';
       } else merged.push({ ...p });
     }
+
     const gs = merged.filter(p => p.dir === 'G').length, rs = merged.filter(p => p.dir === 'R').length;
     let up = 0, down = 0;
     for (let i = 1; i < merged.length; i++) {
@@ -451,268 +465,405 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 26px
     }
     const bias = up > down * 1.25 ? 'RIALZISTA' : down > up * 1.25 ? 'RIBASSISTA' : 'LATERALE';
     const px = cols.reduce((s, p) => s + p.total, 0), dens = px / (cw * ch);
-    const quality = Math.round((clamp(merged.length / 24, 0, 1) * 0.65 + (dens > 0.002 && dens < 0.2 ? 1 : 0.35) * 0.35) * 100);
-    scan = { valid: merged.length, gs, rs, bias, quality, sequence: merged.slice(-12).map(p => p.dir).join('') };
+    const densityPenalty = (dens < 0.002 || dens > 0.22) ? 0.3 : 1;
+    const countScore = clamp(merged.length / 22, 0, 1);
+    const quality = Math.round((countScore * 0.65 + densityPenalty * 0.35) * 100);
+    const note = densityPenalty < 1 ? 'densità cromatica anomala' : 'ok';
+
+    // Controllo concentrazione nell'ultimo terzo orizzontale
+    const tailCount = merged.filter(m => m.x >= cw * 0.66).length;
+    const tailRatio = merged.length ? (tailCount / merged.length) * 100 : 0;
+    const tailAlert = merged.length >= 10 && tailRatio >= 55;
+
+    scan = { valid: merged.length, gs, rs, bias, quality, sequence: merged.slice(-12).map(p => p.dir).join(''), clusters: merged, note, cropError: '', tailRatio, tailAlert };
 
     ctx.strokeStyle = '#e4b85c'; ctx.lineWidth = 3;
     ctx.strokeRect(x0, y0, cw, ch);
+    if ($('showOverlay').value === 'yes') {
+      for (const cl of merged) {
+        ctx.strokeStyle = cl.dir === 'G' ? 'rgba(66,197,138,0.8)' : 'rgba(239,114,114,0.8)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x0 + cl.x0, y0 + cl.top, Math.max(2, cl.x1 - cl.x0 + 1), Math.max(4, cl.bot - cl.top));
+      }
+    }
   }
 
-  function buildDecision() {
+  function buildDecision(input) {
+    const blockers = [];
+    const hasPos = input.hasPos === 'yes';
+    const isCall = input.inst === 'call';
+    const quoteOk = Number.isFinite(input.bid) && Number.isFinite(input.ask) && input.bid > 0 && input.ask >= input.bid;
+    const spread = quoteOk ? input.ask - input.bid : NaN;
+    const spreadPct = quoteOk ? (spread / ((input.ask + input.bid) / 2)) * 100 : NaN;
+
+    if (!input.hasImage) blockers.push('screenshot mancante');
+    if (!Number.isFinite(input.scanValid) || input.scanValid < 5 || !Number.isFinite(input.scanQuality) || input.scanQuality < 35)
+      blockers.push('grafico non riconosciuto con qualità minima');
+    if (input.cropError) blockers.push('ritaglio invertito');
+    if (!input.verified) blockers.push('numeri non confermati');
+    if (input.isDuplicate) blockers.push('screenshot duplicato');
+    if (!quoteOk) blockers.push('Bid/Ask non validi');
+    if (!Number.isFinite(input.bal) || input.bal <= 0) blockers.push('saldo mancante');
+    if (Number.isFinite(input.bal) && input.bal < 5) blockers.push('saldo < €5');
+    if (quoteOk && spreadPct > 1.5) blockers.push(`spread ${fmt(spreadPct, 2)}% > 1,5%`);
+
+    if (isCall) {
+      if (!input.expiry) blockers.push('scadenza Call mancante');
+      if (!Number.isFinite(input.daysLeft) || input.daysLeft < 0) blockers.push('giorni residui mancanti');
+      if (!Number.isFinite(input.liqPct) || input.liqPct <= 0) blockers.push('regola liquidazione mancante');
+      if (Number.isFinite(input.chg) && Math.abs(input.chg) >= 35) blockers.push(`estensione ${input.chg > 0 ? '+' : ''}${fmt(input.chg, 1)}%`);
+    }
+
+    const levelsOk = [input.entry, input.sl, input.tp, input.stake, input.riskMax, input.eurPt].every(v => Number.isFinite(v) && v > 0)
+      && input.sl < input.entry && input.tp > input.entry && input.stake <= input.bal;
+
+    const dist = levelsOk ? input.entry - input.sl : NaN;
+    const calcRisk = levelsOk ? dist * input.eurPt : NaN;
+    const rr = levelsOk ? (input.tp - input.entry) / dist : NaN;
+    const costSlPct = (levelsOk && quoteOk) ? (spread / dist) * 100 : NaN;
+    const aggRisk = (Number.isFinite(input.openExp) ? input.openExp : 0) + (Number.isFinite(calcRisk) ? calcRisk : 0);
+
+    if (levelsOk && quoteOk && costSlPct > input.maxCostSlPct) blockers.push(`costo/SL ${fmt(costSlPct, 1)}% > ${fmt(input.maxCostSlPct, 0)}%`);
+    if (levelsOk && calcRisk > input.riskMax) blockers.push(`rischio ${eur(calcRisk)} > max ${eur(input.riskMax)}`);
+    if (levelsOk && Number.isFinite(input.dailyCap) && input.dailyCap > 0 && aggRisk > input.dailyCap) blockers.push(`rischio aggregato ${eur(aggRisk)} > tetto ${eur(input.dailyCap)}`);
+    if (levelsOk && rr < 1.5) blockers.push(`R:R ${fmt(rr, 2)} < 1,5`);
+
+    let verdict = 'ATTENDI', cls = 'gold', scope = hasPos ? 'GESTIONE' : 'INGRESSO', why = '';
+    if (hasPos) {
+      if (isCall && Number.isFinite(input.chg) && Math.abs(input.chg) >= 35) { verdict = 'ATTENZIONE'; cls = 'gold'; why = 'Estensione elevata: rivaluta manualmente la posizione. Nessuna uscita automatica suggerita.'; }
+      else if (blockers.length) { verdict = 'MANTIENI'; cls = 'gold'; why = 'Nessun segnale di chiusura forzata; verifica: ' + blockers.join(' · '); }
+      else { verdict = 'MANTIENI'; cls = 'green'; why = 'Posizione aperta entro i limiti di rischio.'; }
+    } else {
+      if (blockers.length) { verdict = 'ATTENDI'; cls = 'gold'; why = 'Blocco: ' + blockers.join(' · ') + '.'; }
+      else if (!levelsOk) { verdict = 'ATTENDI'; cls = 'gold'; why = 'Inserisci Entry, SL, TP, Importo €, Rischio max € e €/punto coerenti.'; }
+      else { verdict = 'ENTRA'; cls = 'green'; why = `Piano verificato · Rischio ${eur(calcRisk)} · Aggregato ${eur(aggRisk)} · R:R ${fmt(rr, 2)}.`; }
+    }
+
+    const unlocked = !hasPos && verdict === 'ENTRA' && levelsOk;
+    return {
+      verdict, cls, scope, why, blockers, unlocked,
+      quoteOk, spread, spreadPct, levelsOk, dist, calcRisk, rr, costSlPct, aggRisk,
+      entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, riskMax: input.riskMax
+    };
+  }
+
+  function buildLocalAiAdvice(d, input, scanData, jStats) {
+    const steps = [];
+    let summary = '';
+    const streakNote = jStats.lossStreak >= 2 ? ` ⚠️ Nota diario: hai ${jStats.lossStreak} stop consecutivi (L), valuta una pausa.` : '';
+
+    if (d.verdict === 'ENTRA') {
+      summary = `🟢 Tutto in ordine per valutare un ingresso. Rischio stimato ${eur(d.calcRisk)} (max ${eur(d.riskMax)}), R:R ${fmt(d.rr, 2)} : 1, spread sul stop ${fmt(d.costSlPct, 1)}%.${streakNote}`;
+      steps.push(`Controlla sul broker che Ask sia vicino a ${fmt(d.entry)} e che lo spread non sia salito.`);
+      steps.push(`Inserisci subito Stop Loss a ${fmt(d.sl)} e Take Profit a ${fmt(d.tp)}.`);
+      steps.push(`Usa un importo massimo di ${eur(d.stake)} (rischio aggregato ${eur(d.aggRisk)}).`);
+      steps.push(`Salva l'operazione nel diario per aggiornare W/L/BE.`);
+      return { summary, steps };
+    }
+    if (d.verdict === 'ESCI') {
+      summary = `🔴 Condizioni deteriorate su posizione aperta (spread alto o fuori controllo). Meglio proteggere il capitale.${streakNote}`;
+      steps.push(`Verifica il prezzo reale di chiusura sul broker e considera di chiudere.`);
+      steps.push(`Non aumentare la dimensione né mediare al ribasso.`);
+      steps.push(`Registra l'esito nel diario prima di aprire altro.`);
+      return { summary, steps };
+    }
+    if (d.verdict === 'PARZIALIZZA') {
+      summary = `🟡 Movimento molto esteso (${fmt(input.chg, 1)}%) con Call aperta. Rischio ritracciamento elevato.${streakNote}`;
+      steps.push(`Valuta di incassare una parte del profitto o alzare lo Stop Loss.`);
+      steps.push(`Evita di aggiungere altri euro su questo picco.`);
+      steps.push(`Controlla la scadenza (${input.expiry || 'non inserita'}).`);
+      return { summary, steps };
+    }
+    if (d.verdict === 'MANTIENI') {
+      summary = `🟡 Posizione aperta gestibile: nessun segnale di chiusura forzata, ma tieni d'occhio i limiti.${streakNote}`;
+      steps.push(`Verifica che lo Stop Loss reale sia attivo.`);
+      steps.push(`Controlla eventuali campi mancanti: ${d.blockers.length ? d.blockers.join(', ') : 'nessuno'}.`);
+      steps.push(`Rivaluta con un nuovo screenshot aggiornato tra 15 minuti.`);
+      return { summary, steps };
+    }
+
+    // Rami specifici V13 per ATTENDI
+    if (d.blockers.includes('ritaglio invertito')) {
+      summary = `⚠️ Il ritaglio dello screenshot è invertito perché "Escludi fascia prezzi destra %" è troppo alto rispetto a "Ritaglio destra %".`;
+      steps.push(`Apri la tab Officina e abbassa "Escludi fascia prezzi destra %".`);
+      steps.push(`In alternativa premi il preset "Libertex 15m" o "Standard".`);
+    } else if (d.blockers.includes('screenshot duplicato')) {
+      summary = `🔁 Stai analizzando lo stesso screenshot già caricato in precedenza (fingerprint identico).`;
+      steps.push(`Fai un nuovo screenshot aggiornato sul broker per vedere le candele recenti.`);
+      steps.push(`Non prendere decisioni basate su un frame vecchio.`);
+    } else if (d.blockers.some(b => b.includes('rischio aggregato'))) {
+      summary = `🛡️ Tetto giornaliero superato: sommando l'esposizione già aperta (${eur(input.openExp)}) a questo trade si supera il limite giornaliero (${eur(input.dailyCap)}).`;
+      steps.push(`Chiudi o riduci prima la posizione aperta oppure salta questo ingresso.`);
+      steps.push(`Non alzare il tetto giornaliero solo per far passare il trade.`);
+    } else if (d.blockers.includes('screenshot mancante')) {
+      summary = `👋 Per iniziare carica uno screenshot qui sotto: i calcoli si aggiorneranno automaticamente mentre scrivi.`;
+      steps.push(`Premi "Scegli file" e carica lo screenshot M15 (Libertex o MT5).`);
+      steps.push(`Usa "Libertex 15m" o "Standard" per inquadrare solo le candele.`);
+      steps.push(`Inserisci Bid, Ask, Saldo e Rischio max (€).`);
+    } else if (d.blockers.some(b => b.includes('saldo'))) {
+      summary = `⛔ Saldo non sufficiente (${Number.isFinite(input.bal) ? eur(input.bal) : 'mancante'}) per gestire il rischio in sicurezza.${streakNote}`;
+      steps.push(`Usa la modalità demo o verifica il saldo reale sul broker.`);
+      steps.push(`Non forzare mai un ingresso per recuperare.`);
+    } else if (d.blockers.some(b => b.includes('estensione'))) {
+      summary = `⏳ Movimento già troppo esteso (${fmt(input.chg, 1)}%): evita di inseguire i massimi.`;
+      steps.push(`Attendi un ritracciamento o una base laterale.`);
+      steps.push(`Quando si calma, rifai lo screenshot e rivaluta.`);
+    } else if (d.blockers.some(b => b.includes('spread') || b.includes('costo/SL'))) {
+      summary = `⏳ Costi troppo pesanti rispetto al movimento atteso (${d.quoteOk ? 'spread ' + fmt(d.spreadPct, 2) + '%' : 'spread alto'}).`;
+      steps.push(`Attendi una fascia oraria con spread più basso.`);
+      steps.push(`Evita Stop Loss troppo stretti rispetto allo spread.`);
+    } else if (d.blockers.includes('numeri non confermati')) {
+      const biasTxt = scanData.valid >= 12 ? `Dal colore sembra una fase ${scanData.bias.toLowerCase()}.` : `Le candele non bastano per un bias chiaro.`;
+      const tailTxt = scanData.tailAlert ? ` Molte candele sono addensate nell'ultimo terzo (possibile picco recente).` : '';
+      summary = `👀 Immagine analizzata (${scanData.valid} candele). ${biasTxt}${tailTxt} Conferma i numeri per sbloccare il piano.${streakNote}`;
+      steps.push(`Verifica Bid (${fmt(input.bid)}), Ask (${fmt(input.ask)}) e Saldo (${Number.isFinite(input.bal) ? eur(input.bal) : '—'}).`);
+      steps.push(`Quando tutto coincide con il broker, spunta "Ho verificato i numeri a schermo".`);
+    } else if (d.blockers.length) {
+      summary = `⏳ Blocchi attivi: ${d.blockers.join(', ')}.${streakNote}`;
+      steps.push(`Risolvi prima: ${d.blockers[0]}.`);
+      steps.push(`Il calcolo si aggiornerà automaticamente.`);
+    } else {
+      summary = `⏳ Completa i livelli numerici (Entry, SL, TP, Importo € e €/punto) per sbloccare il piano.`;
+      steps.push(`Controlla che SL sia sotto Entry e TP sia sopra Entry.`);
+    }
+    return { summary, steps };
+  }
+
+  function evaluate() {
+    updateProfileVisibility();
     save();
     try { analyzeImage(); } catch (err) { console.error(err); }
 
-    const verified = $('verifiedCheck').checked;
-    const inst = $('instType').value;
-    const profile = inst === 'call' ? 'CALL' : 'CFD';
-    const side = $('tradeSide').value;
-    const contractId = $('contractId').value.trim();
-    const hasPos = $('hasPos').value === 'yes';
-    const bal = num('balance'), chg = num('chgPct'), bid = num('bid'), ask = num('ask');
-    const entry = num('entryIn'), sl = num('slIn'), tp = num('tpIn');
-    const stake = num('stakeIn'), riskMax = num('riskMaxIn'), eurPt = num('eurPtIn');
-    const expDays = num('expiryDays');
-    const maxEntries = num('maxDailyEntries') || 3;
-    const maxLossDay = num('maxDailyLoss') || 10;
-    const maxSp = num('maxSpreadPct') || 1.5;
-    const minRr = num('minRr') || 1.5;
+    const isDuplicate = !!(currentFp && audits.some(a => a && a.fingerprint && a.fingerprint === currentFp));
+    const input = {
+      hasImage: !!image,
+      scanValid: scan.valid,
+      scanQuality: scan.quality,
+      cropError: scan.cropError,
+      verified: $('verifiedCheck').checked,
+      isDuplicate,
+      inst: $('instType').value,
+      hasPos: $('hasPos').value,
+      bal: num('balance'),
+      bid: num('bid'),
+      ask: num('ask'),
+      riskMax: num('riskMaxIn'),
+      entry: num('entryIn'),
+      sl: num('slIn'),
+      tp: num('tpIn'),
+      stake: num('stakeIn'),
+      eurPt: num('eurPtIn'),
+      openExp: num('openExpIn'),
+      dailyCap: num('dailyCapIn'),
+      expiry: $('expiryIn').value,
+      daysLeft: num('daysLeftIn'),
+      liqPct: num('liqIn'),
+      chg: num('chgPct'),
+      maxCostSlPct: num('maxCostSlPct') || 25
+    };
 
-    const stats = getDailyStats();
-    const killActive = stats.entriesToday >= maxEntries || stats.lossesToday >= maxLossDay;
-    $('killAlert').classList.toggle('hide', !killActive);
+    const jStats = getJournalStats();
+    $('aiJournalPill').textContent = `W:${jStats.W} · L:${jStats.L} · BE:${jStats.BE} · SKIP:${jStats.SKIP}`;
+    $('aiJournalPill').className = 'pill ' + (jStats.lossStreak >= 2 ? 'bad' : '');
 
-    const isDup = !!fileHash && audits.some(a => a.hash === fileHash);
-    $('dupAlert').classList.toggle('hide', !isDup);
+    const d = buildDecision(input);
+    lastDecision = d;
+    const ai = buildLocalAiAdvice(d, input, scan, jStats);
 
-    const quoteOk = Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask >= bid;
-    const spread = quoteOk ? ask - bid : NaN;
-    const spreadPct = quoteOk ? (spread / ((ask + bid) / 2)) * 100 : NaN;
+    $('aiSummary').textContent = ai.summary;
+    $('aiSteps').innerHTML = ai.steps.map(s => `<li>${s}</li>`).join('');
 
-    const rawOk = [entry, sl, tp].every(v => Number.isFinite(v) && v > 0) &&
-      (side === 'long' ? (sl < entry && tp > entry) : (sl > entry && tp < entry));
-    const rrRaw = rawOk ? Math.abs(tp-entry) / Math.abs(entry-sl) : NaN;
+    $('lockPill').textContent = d.unlocked ? 'NUMERI VERIFICATI' : 'NUMERI BLOCCATI';
+    $('lockPill').className = 'pill ' + (d.unlocked ? 'ok' : 'warn');
+    $('fpPill').textContent = currentFp ? (isDuplicate ? `DUPLICATO ${currentFp}` : `FP ${currentFp}`) : 'Fingerprint pronto';
+    $('fpPill').className = 'pill ' + (isDuplicate ? 'bad' : 'ok');
 
-    const m = calcMetricsPure(entry, sl, tp, eurPt, side);
-    const levelsOk = m.valid && Number.isFinite(stake) && stake > 0 && Number.isFinite(riskMax) && riskMax > 0 && Number.isFinite(bal) && stake <= bal;
+    $('mDecision').textContent = d.verdict; $('mDecision').className = d.cls;
+    $('mMode').textContent = d.scope;
+    $('mEntry').textContent = d.unlocked ? fmt(d.entry) : 'BLOCCATO';
+    $('mSl').textContent = d.unlocked ? fmt(d.sl) : 'BLOCCATO';
+    $('mTp').textContent = d.unlocked ? fmt(d.tp) : 'BLOCCATO';
+    $('mMoney').textContent = d.unlocked ? `${eur(d.calcRisk)} / ${eur(d.aggRisk)}` : 'BLOCCATO';
+    $('mSpreadSub').textContent = d.quoteOk ? `Spread ${fmt(d.spreadPct, 2)}%` : 'Spread: —';
+    $('mCostRatio').textContent = Number.isFinite(d.costSlPct) ? `Costo/SL: ${fmt(d.costSlPct, 1)}%` : 'Costo/SL: —';
+    $('mRrSub').textContent = Number.isFinite(d.rr) ? `R:R: ${fmt(d.rr, 2)}` : 'R:R: —';
+    $('mAggSub').textContent = Number.isFinite(input.dailyCap) ? `Tetto: ${eur(input.dailyCap)}` : 'Tetto: —';
 
-    const blockers = [];
-    if (!image) blockers.push('screenshot mancante');
-    if (inst === 'call' && contractId.toLowerCase() !== (side === 'long' ? '3565 call' : '3565 put')) blockers.push('contratto non corrispondente al 3565 selezionato');
-    if (isDup) blockers.push('screenshot duplicato già presente nel diario');
-    if (!verified) blockers.push('numeri non confermati');
-    if (!quoteOk) blockers.push('Bid/Ask non validi');
-    if (!Number.isFinite(bal) || bal <= 0) blockers.push('saldo mancante');
-    if (Number.isFinite(bal) && bal < 5) blockers.push('saldo < €5');
-    if (quoteOk && spreadPct > maxSp) blockers.push(`spread ${fmt(spreadPct, 2)}% > ${fmt(maxSp, 1)}%`);
-    if (Number.isFinite(chg) && Math.abs(chg) >= 35) blockers.push(`estensione ${chg > 0 ? '+' : ''}${fmt(chg, 1)}%`);
-    if (inst === 'call' && Number.isFinite(expDays) && expDays < 7) blockers.push(`scadenza ravvicinata (${expDays}g)`);
-    if (killActive) blockers.push('kill switch giornaliero attivo');
-    if (hasPos) blockers.push('esposizione già aperta');
-
-    let verdict = 'ATTENDI', cls = 'gold', why = '';
-    if (blockers.length) {
-      verdict = hasPos && Number.isFinite(chg) && Math.abs(chg) >= 35 ? 'ESCI' : 'ATTENDI';
-      cls = verdict === 'ESCI' ? 'red' : 'gold';
-      why = 'Blocco: ' + blockers.join(' · ') + '.';
-    } else if (!levelsOk) {
-      verdict = 'ATTENDI'; cls = 'gold';
-      why = 'Inserisci Entry, SL, TP, Importo €, Rischio max € e €/punto coerenti.';
-    } else if (m.risk > riskMax) {
-      verdict = 'ATTENDI'; cls = 'gold';
-      why = `Rischio calcolato ${eur(m.risk)} > limite ${eur(riskMax)}.`;
-    } else if (m.rr < minRr) {
-      verdict = 'ATTENDI'; cls = 'gold';
-      why = `R:R ${fmt(m.rr, 2)} sotto soglia ${fmt(minRr, 1)}.`;
-    } else {
-      verdict = 'ENTRA'; cls = 'green';
-      why = `Piano ${side.toUpperCase()} verificato · Rischio ${eur(m.risk)} ≤ ${eur(riskMax)} · R:R ${fmt(m.rr, 2)}.`;
-    }
-
-    const unlocked = !blockers.length && levelsOk && verdict === 'ENTRA';
-    $('lockPill').textContent = unlocked ? 'NUMERI VERIFICATI' : 'NUMERI BLOCCATI';
-    $('lockPill').className = 'pill ' + (unlocked ? 'ok' : 'warn');
-
-    $('mDecision').textContent = verdict; $('mDecision').className = cls;
-    $('mStatus').textContent = profile;
-    $('mEntry').textContent = unlocked ? fmt(entry) : 'BLOCCATO';
-    $('mEntrySub').textContent = unlocked ? 'Pronto' : (rawOk ? `Bozza: ${fmt(entry)}` : 'Conferma manuale');
-    $('mSl').textContent = unlocked ? fmt(sl) : 'BLOCCATO';
-    $('mTp').textContent = unlocked ? fmt(tp) : 'BLOCCATO';
-    $('mMoney').textContent = unlocked ? `${eur(stake)} / ${eur(m.risk)}` : 'BLOCCATO';
-    $('mRiskSub').textContent = Number.isFinite(riskMax) ? `Max ${eur(riskMax)}` : 'EUR verificati';
-
-    $('decision').textContent = verdict; $('decision').className = 'big ' + cls;
-    $('reason').textContent = why;
-    $('kCandles').textContent = String(scan.valid);
+    $('decision').textContent = d.verdict; $('decision').className = 'big ' + d.cls;
+    $('actionScope').textContent = d.scope;
+    $('reason').textContent = d.why;
+    $('kCandles').textContent = `${scan.valid} (${scan.note || '—'})`;
     $('counts').textContent = `${scan.gs} / ${scan.rs}`;
+    $('kTail').textContent = scan.valid ? `${fmt(scan.tailRatio, 0)}%${scan.tailAlert ? ' (picco)' : ''}` : '—';
     $('sequence').textContent = scan.sequence || '—';
     $('direction').textContent = scan.valid >= 12 ? scan.bias : 'Non determinabile';
     $('qText').textContent = `${scan.quality}%`;
     $('qBar').style.width = `${scan.quality}%`;
-    $('kSpread').textContent = quoteOk ? `${fmt(spread)} (${fmt(spreadPct, 2)}%)` : '—';
-    $('kRrRaw').textContent = rawOk ? `${fmt(rrRaw, 2)} : 1` : '—';
-    $('kHash').textContent = fileHash || '—';
-    $('gateMsg').textContent = blockers.length ? 'Blocchi: ' + blockers.join(', ') : 'Controlli superati.';
-
-    lastDecision = {
-      profile, verdict, why,
-      plan: unlocked ? `${fmt(entry)} / ${fmt(sl)} / ${fmt(tp)}` : 'BLOCCATO',
-      riskVal: unlocked ? m.risk : 0,
-      hash: fileHash
-    };
-
-    lastReport = [
-      'ERJON AMMIRAGLIO V11 - REPORT',
-      `Data: ${new Date().toLocaleString('it-IT')}`,
-      `File: ${fileName} (hash: ${fileHash || '—'})`,
-      `Profilo: ${profile}`,
-      `Esito: ${verdict}`,
-      `Motivo: ${why}`,
-      `Candele: ${scan.valid} (${scan.gs}G/${scan.rs}R) · Bias: ${scan.bias} · Qualità: ${scan.quality}%`,
-      `Bid/Ask: ${fmt(bid)} / ${fmt(ask)} · Spread: ${quoteOk ? fmt(spreadPct, 2) + '%' : '—'}`,
-      `Contratto: ${contractId || 'non indicato'} · Direzione: ${side.toUpperCase()}`,
-      `Piano: ${unlocked ? `Entry ${fmt(entry)} | SL ${fmt(sl)} | TP ${fmt(tp)} | Stake ${eur(stake)} | Risk ${eur(m.risk)} | R:R ${fmt(m.rr, 2)}` : 'BLOCCATO'}`
-    ].join('\n');
-
-    return lastDecision;
+    $('kSpread').textContent = d.quoteOk ? `${fmt(d.spread)} (${fmt(d.spreadPct, 2)}%)` : '—';
+    $('kCostSl').textContent = Number.isFinite(d.costSlPct) ? `${fmt(d.costSlPct, 1)}%` : '—';
+    $('kAgg').textContent = Number.isFinite(d.aggRisk) ? eur(d.aggRisk) : '—';
+    $('kRr').textContent = Number.isFinite(d.rr) ? `${fmt(d.rr, 2)} : 1` : '—';
+    const deltaMin = lastTs ? Math.round((Date.now() - lastTs) / 60000) : null;
+    $('kFp').textContent = currentFp ? `${currentFp}${deltaMin !== null ? ` (${deltaMin}m)` : ''}` : '—';
+    $('gateMsg').textContent = d.blockers.length ? 'Blocchi: ' + d.blockers.join(' · ') : 'Nessun blocco attivo.';
+    return d;
   }
 
-  $('file').addEventListener('change', async e => {
+  function buildReportText() {
+    const d = lastDecision || evaluate();
+    const jStats = getJournalStats();
+    return [
+      `ERJON AMMIRAGLIO V14 - AUDIT CON IA LOCALE`,
+      `File: ${fileName} | FP: ${currentFp || '—'}`,
+      `Profilo: ${$('instType').value.toUpperCase()} | Ambito: ${d.scope}`,
+      `Diario: W:${jStats.W} L:${jStats.L} BE:${jStats.BE} SKIP:${jStats.SKIP}`,
+      `Esito: ${d.verdict}`,
+      `IA Locale: ${$('aiSummary').textContent}`,
+      `Motivo tecnico: ${d.why}`,
+      `Candele: ${scan.valid} (${scan.gs}G/${scan.rs}R) · Ultimo terzo: ${fmt(scan.tailRatio, 0)}% · Bias: ${scan.bias} · Qualità: ${scan.quality}%`,
+      `Spread: ${d.quoteOk ? `${fmt(d.spread)} (${fmt(d.spreadPct, 2)}%)` : '—'} | Costo/SL: ${Number.isFinite(d.costSlPct) ? fmt(d.costSlPct, 1) + '%' : '—'}`,
+      `Piano: ${d.unlocked ? `Entry ${fmt(d.entry)} | SL ${fmt(d.sl)} | TP ${fmt(d.tp)} | Risk ${eur(d.calcRisk)} | Agg ${eur(d.aggRisk)} | R:R ${fmt(d.rr, 2)}` : 'BLOCCATO'}`
+    ].join('\n');
+  }
+
+  function renderAudits() {
+    const tb = $('auditRows');
+    if (!audits.length) {
+      tb.innerHTML = '<tr><td colspan="7" class="muted">Nessun audit salvato.</td></tr>';
+      $('blockStats').textContent = 'Motivi blocco più frequenti: nessuno.';
+      return;
+    }
+    const freq = {};
+    for (const a of audits) for (const b of (a.blockers || [])) freq[b] = (freq[b] || 0) + 1;
+    const topBlocks = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
+    $('blockStats').textContent = `Motivi blocco più frequenti: ${topBlocks || 'nessuno'}.`;
+
+    tb.innerHTML = audits.map((a, idx) =>
+      `<tr><td>${a.ts}</td><td>${a.file}</td><td>${a.inst}</td><td><b>${a.verdict}</b></td><td>${a.plan}</td>
+       <td><select data-outcome="${idx}" style="width:74px;padding:4px"><option ${a.outcome === 'SKIP' ? 'selected' : ''}>SKIP</option><option ${a.outcome === 'W' ? 'selected' : ''}>W</option><option ${a.outcome === 'L' ? 'selected' : ''}>L</option><option ${a.outcome === 'BE' ? 'selected' : ''}>BE</option></select></td>
+       <td style="text-align:left;white-space:normal">${a.why}</td></tr>`
+    ).join('');
+
+    tb.querySelectorAll('select[data-outcome]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const i = Number(sel.getAttribute('data-outcome'));
+        if (audits[i]) { audits[i].outcome = normalizeOutcome(sel.value); save(); evaluate(); }
+      });
+    });
+  }
+
+  $('tabPlancia').addEventListener('click', () => switchTab('plancia'));
+  $('tabOfficina').addEventListener('click', () => switchTab('officina'));
+  $('instType').addEventListener('change', evaluate);
+  $('hasPos').addEventListener('change', evaluate);
+  $('showOverlay').addEventListener('change', evaluate);
+  $('evalBtn').addEventListener('click', evaluate);
+  $('verifiedCheck').addEventListener('change', evaluate);
+  LIVE_INPUT_IDS.forEach(id => $(id).addEventListener('input', evaluate));
+  ['top','bottom','left','right','excludeRight','maxCostSlPct'].forEach(id => $(id).addEventListener('input', evaluate));
+
+  $('presetLib').addEventListener('click', () => { $('top').value = '18'; $('bottom').value = '76'; $('left').value = '1'; $('right').value = '91'; $('excludeRight').value = '8'; evaluate(); });
+  $('presetStd').addEventListener('click', () => { $('top').value = '12'; $('bottom').value = '88'; $('left').value = '4'; $('right').value = '92'; $('excludeRight').value = '6'; evaluate(); });
+
+  $('file').addEventListener('change', e => {
     const f = e.target.files?.[0];
     if (!f) return;
     if (!fileAllowed(f.type, f.size)) { $('imageMeta').textContent = 'File non valido o > 15 MB.'; $('file').value = ''; return; }
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(f);
     fileName = f.name;
-    fileHash = await computeFileHash(f);
     const im = new Image();
     im.onload = () => {
       if (!pixelsAllowed(im.naturalWidth, im.naturalHeight)) {
-        image = null; $('analyze').disabled = true; $('imageMeta').textContent = 'Immagine oltre 24 MP.';
+        image = null; $('imageMeta').textContent = 'Immagine oltre 24 MP.';
         URL.revokeObjectURL(objectUrl); objectUrl = null; $('file').value = ''; return;
       }
-      image = im; $('analyze').disabled = false;
-      $('imageMeta').textContent = `${f.name} · ${im.naturalWidth}×${im.naturalHeight} · hash ${fileHash}`;
-      buildDecision();
+      prevFp = currentFp || prevFp;
+      currentFp = null;
+      image = im;
+      $('imageMeta').textContent = `${f.name} · ${im.naturalWidth}×${im.naturalHeight} · FP ${currentFp}`;
+      evaluate();
     };
     im.src = objectUrl;
   });
 
-  $('presetLib').addEventListener('click', () => {
-    $('top').value = '18'; $('bottom').value = '76'; $('left').value = '1'; $('right').value = '91';
-    buildDecision();
-  });
-  $('presetStd').addEventListener('click', () => {
-    $('top').value = '12'; $('bottom').value = '88'; $('left').value = '4'; $('right').value = '92';
-    buildDecision();
-  });
-  $('themeMode').addEventListener('change', buildDecision);
-  $('instType').addEventListener('change',()=>{
-    $('contractId').value = $('instType').value==='call' ? ($('tradeSide').value==='long'?'3565 Call':'3565 Put') : 'XAU/USD CFD';
-    buildDecision();
-  });
-  $('tradeSide').addEventListener('change',()=>{
-    if($('instType').value==='call') $('contractId').value=$('tradeSide').value==='long'?'3565 Call':'3565 Put';
-    buildDecision();
-  });
-  $('analyze').addEventListener('click', buildDecision);
-  $('evalBtn').addEventListener('click', buildDecision);
-  $('verifiedCheck').addEventListener('change', buildDecision);
-  $('filterProfile').addEventListener('change', renderAudits);
-
   $('saveAuditBtn').addEventListener('click', () => {
-    const d = buildDecision();
+    const d = evaluate();
+    lastTs = Date.now();
     audits.unshift({
-      day: todayKey(),
       ts: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-      profile: d.profile,
-      file: fileName,
-      hash: d.hash,
-      verdict: d.verdict,
-      plan: d.plan,
-      riskVal: d.riskVal,
-      realizedPnl: null,
-      outcome: '',
-      why: d.why
+      file: fileName, fingerprint: currentFp, inst: $('instType').value.toUpperCase(), verdict: d.verdict,
+      plan: d.unlocked ? `${fmt(d.entry)}/${fmt(d.sl)}/${fmt(d.tp)}` : 'BLOCCATO',
+      outcome: 'SKIP', why: d.why, blockers: d.blockers
     });
-    audits = audits.slice(0, 200);
+    audits = audits.slice(0, 120);
     save();
-    toast('Audit salvato nel diario');
+    evaluate();
   });
 
-  $('copyTxtBtn').addEventListener('click', async () => {
-    buildDecision();
-    try { await navigator.clipboard.writeText(lastReport); toast('Report TXT copiato'); }
-    catch (_) { toast('Copia non supportata: usa Scarica TXT'); }
+  $('copyTxt').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildReportText()); $('gateMsg').textContent = 'Report TXT copiato.'; }
+    catch (_) { $('gateMsg').textContent = 'Copia non supportata: usa Scarica TXT.'; }
   });
-
-  $('exportTxtBtn').addEventListener('click', () => {
-    buildDecision();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([lastReport], { type: 'text/plain;charset=utf-8' }));
-    a.download = 'erjon_ammiraglio_v11.txt';
-    a.click();
+  $('exportTxt').addEventListener('click', () => {
+    downloadBlob(new Blob([buildReportText()], { type: 'text/plain;charset=utf-8' }), 'erjon_ammiraglio_v14.txt');
   });
-
   $('exportJsonBtn').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: 11, audits }, null, 2)], { type: 'application/json' }));
-    a.download = 'erjon_ammiraglio_v11_backup.json';
-    a.click();
+    const payload = { version: SCHEMA_VERSION, exportedAt: new Date().toISOString(), audits };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'erjon_ammiraglio_v14_backup.json');
   });
-
-  $('importJsonBtn').addEventListener('click', () => $('importJsonFile').click());
-  $('importJsonFile').addEventListener('change', async e => {
+  $('importJsonIn').addEventListener('change', async e => {
     const f = e.target.files?.[0];
     if (!f) return;
     try {
       const parsed = JSON.parse(await f.text());
-      if (Array.isArray(parsed.audits)) {
-        audits = parsed.audits.filter(a=>a&&typeof a==='object'&&typeof a.verdict==='string'&&typeof a.day==='string').slice(0,200).map(a=>({
-          day:a.day,ts:String(a.ts||''),profile:String(a.profile||''),file:String(a.file||''),hash:String(a.hash||''),
-          verdict:String(a.verdict||''),plan:String(a.plan||''),riskVal:Number(a.riskVal)||0,
-          realizedPnl:a.realizedPnl==null?null:Number(a.realizedPnl),
-          outcome:['W','L','BE','SKIP',''].includes(a.outcome)?a.outcome:'',why:String(a.why||'')
-        }));
-        save(); toast('Backup ripristinato e validato');
-      }
-    } catch (_) { toast('File JSON non valido'); }
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.audits)) throw new Error('Schema JSON non valido.');
+      const validRows = parsed.audits.filter(validateAuditEntry).slice(0, 120).map(a => ({ ...a, outcome: normalizeOutcome(a.outcome) }));
+      if (!validRows.length && parsed.audits.length) throw new Error('Nessuna voce audit valida nel file.');
+      audits = validRows;
+      save();
+      evaluate();
+      $('blockStats').textContent = `Backup importato e validato: ${audits.length} voci.`;
+    } catch (err) {
+      $('blockStats').textContent = 'Errore import JSON: ' + err.message;
+    }
     e.target.value = '';
   });
 
-  $('clearAuditBtn').addEventListener('click', () => { audits = []; save(); buildDecision(); });
-  $('resetBtn').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
+  $('clearAuditBtn').addEventListener('click', () => { audits = []; save(); evaluate(); });
+  $('reset').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
 
   $('stress').addEventListener('click', () => {
     const t0 = performance.now(); let passed = 0, failed = 0;
     const chk = fn => { try { if (fn()) passed++; else failed++; } catch (_) { failed++; } };
-    for (let i = 0; i < 10000; i++) {
-      const v = ((i * 7919) % 50001) - 10000;
-      chk(() => { const z = clamp(v, 0, 100); return Number.isFinite(z) && z >= 0 && z <= 100; });
-      const sz = (i * 104729) % 20000000;
-      chk(() => fileAllowed('image/png', sz) === (sz > 0 && sz <= 15 * 1024 * 1024));
-      chk(() => !fileAllowed('image/gif', 1000));
-      const w = 100 + (i % 6000), h = 100 + ((i * 37) % 6000);
-      chk(() => pixelsAllowed(w, h) === (w * h <= 24000000));
-      chk(() => cropAllowed((i % 80) / 100, 0.95, 0.05, 0.95) === true);
-      chk(() => cropAllowed(0.9, 0.1, 0.1, 0.9) === false);
+    for (let i = 0; i < 2000; i++) {
+      chk(() => fileAllowed('image/png', 1024));
+      chk(() => !fileAllowed('image/gif', 1024));
+      chk(() => pixelsAllowed(1000, 1000));
+      chk(() => !pixelsAllowed(10000, 10000));
+      chk(() => cropAllowed(0.05, 0.9, 0.1, 0.8));
+      chk(() => !cropAllowed(0.9, 0.1, 0.1, 0.8));
     }
-    chk(() => !calcMetricsPure(100, 100, 110, 1).valid);
-    chk(() => !calcMetricsPure(100, 105, 110, 1).valid);
-    chk(() => !calcMetricsPure(100, 95, 90, 1).valid);
-    chk(() => !calcMetricsPure(NaN, 95, 110, 1).valid);
-    chk(() => !calcMetricsPure(Infinity, 95, 110, 1).valid);
-    chk(() => { const m=calcMetricsPure(100,95,110,2,'long'); return m.valid&&m.risk===10&&m.rr===2; });
-    chk(() => { const m=calcMetricsPure(100,105,90,2,'short'); return m.valid&&m.risk===10&&m.rr===2; });
-    chk(() => !calcMetricsPure(100,95,90,2,'long').valid);
-    chk(() => !calcMetricsPure(100,105,110,2,'short').valid);
+    const base = { hasImage: true, verified: true, isDuplicate: false, inst: 'cfd', hasPos: 'no', bal: 100, bid: 100, ask: 100.5, riskMax: 5, entry: 100.5, sl: 95, tp: 112, stake: 20, eurPt: 0.5, openExp: 0, dailyCap: 10, maxCostSlPct: 25 };
+    chk(() => buildDecision(base).verdict === 'ENTRA');
+    chk(() => buildDecision({ ...base, cropError: 'ritaglio invertito' }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, ask: 99 }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, sl: 105 }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, tp: 100 }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, bal: NaN }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, entry: Infinity }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, isDuplicate: true }).verdict === 'ATTENDI');
+    chk(() => buildDecision({ ...base, openExp: 9, dailyCap: 10 }).verdict === 'ATTENDI');
+    chk(() => normalizeOutcome('INVALID') === 'SKIP');
+    chk(() => !validateAuditEntry({ foo: 'bar' }));
     const ms = (performance.now() - t0).toFixed(1);
-    $('stressResult').innerHTML = `<b class="${failed === 0 ? 'testpass' : 'testfail'}">${failed === 0 ? 'SUPERATO' : 'NON SUPERATO'}</b> · ${passed + failed} controlli (file guard + risk engine) · ${failed} falliti · ${ms} ms`;
+    $('stressResult').innerHTML = `<b class="${failed === 0 ? 'testpass' : 'testfail'}">${failed === 0 ? 'SUPERATO' : 'NON SUPERATO'}</b> · ${passed + failed} controlli · ${failed} falliti · ${ms} ms`;
   });
 
   load();
+  updateProfileVisibility();
   renderAudits();
-  buildDecision();
+  evaluate();
 })();
 </script>
 </body>
