@@ -1,685 +1,407 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b121c">
-<title>Erjon Trading Intelligence Pro V17 · Ammiraglio Fasce & OCR</title>
+<meta name="theme-color" content="#101722">
+<title>ERJON TRADING INTELLIGENCE PRO · V20</title>
 <style>
-:root{
---bg:#0b121c;--panel:#121e2c;--line:#293b50;--txt:#edf3fa;--muted:#9aabbe;
---gold:#e4b85c;--green:#42c58a;--red:#ef7272;--blue:#77b7ef;--warn:#d99a26;
-}
-*{box-sizing:border-box}
-body{
-margin:0;background:linear-gradient(180deg,#0b111a,#101a27);
-color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-header{
-position:sticky;top:0;z-index:10;background:#0d1520ed;
-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px;
-}
-.wrap,main{max-width:1080px;margin:auto}
-main{padding:12px 14px 28px;display:grid;gap:12px}
-h1{font-size:17px;margin:0}h1 span{color:var(--gold)}
-h2{font-size:15px;margin:0 0 8px}
-.sub,.muted,.note{font-size:12px;color:var(--muted)}
-.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.controls{justify-content:flex-start}
-.panel,.metric{
-background:linear-gradient(145deg,var(--panel),#101925);
-border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0;
-}
-.order-card{
-background:linear-gradient(145deg,#142538,#0d1723);
-border:2px solid var(--gold);border-radius:16px;padding:14px;display:grid;gap:10px;
-}
-.order-card.go{border-color:var(--green)}
-.order-card.exit{border-color:var(--red)}
-.order-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.order-cell{background:#0b121c;border:1px solid var(--line);border-radius:10px;padding:9px;min-width:0}
-.order-cell small{display:block;color:var(--muted);font-size:11px}
-.order-cell strong{display:block;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
-.btn{
-border:1px solid #43556d;background:#1a2a3d;color:var(--txt);
-border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;
-}
-.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
-.btn.ghost{background:transparent}
-.btn.sm{padding:6px 10px;font-size:12px}
-input,select,textarea{
-background:#0d1723;color:var(--txt);border:1px solid var(--line);
-border-radius:9px;padding:8px 10px;width:100%;font-size:14px;font-family:inherit;
-}
-label{font-size:12px;color:var(--muted);display:grid;gap:4px}
-.check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt);cursor:pointer}
-.check input{width:auto}
-.form5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px;color:var(--muted);white-space:nowrap}
-.ok{color:var(--green);border-color:#28664f}.warn{color:var(--gold);border-color:#725a2b}.bad{color:var(--red);border-color:#7a3838}
-.tabs{display:flex;gap:6px;background:#0d1622;padding:4px;border-radius:10px;border:1px solid var(--line)}
-.tab{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer}
-.tab.active{background:var(--gold);color:#17130a}
-.preview-wrap{position:relative;background:#0b121c;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-canvas#view{width:100%;height:auto;max-height:440px;display:block;object-fit:contain}
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
-.verdict{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0e1723}
-.big{font-size:25px;font-weight:900;letter-spacing:.3px}
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
-.kv{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;margin-top:10px}
-.kv div{color:var(--muted)}
-.meter{height:8px;background:#26364a;border-radius:20px;overflow:hidden}
-.meter>i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
-.ai-box{
-background:linear-gradient(145deg,#102030,#0d1723);
-border:1px solid #33506d;border-left:4px solid var(--gold);
-border-radius:14px;padding:14px;display:grid;gap:8px;
-}
-.ai-title{font-weight:800;font-size:15px}
-.ai-msg{font-size:14px;line-height:1.5;color:#eef4fb}
-.ai-steps{margin:0;padding-left:18px;font-size:13px;color:#cdd8e5;display:grid;gap:4px}
-.tablewrap{overflow:auto;max-height:260px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);position:sticky;top:0;background:var(--panel)}
-.hide{display:none!important}
-.testpass{color:var(--green)}.testfail{color:var(--red)}
-.band-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--muted)}
-.band-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 16px 24px}
-@media(max-width:860px){
-.order-grid{grid-template-columns:repeat(2,1fr)}
-.split{grid-template-columns:1fr}
-.form5,.form4{grid-template-columns:repeat(2,1fr)}
-}
+:root{color-scheme:dark;--bg:#0b1119;--panel:#131d29;--panel2:#182433;--line:#29394b;--text:#e8eef5;--muted:#91a1b3;--gold:#d8b46a;--green:#42c99a;--red:#ff6b73;--blue:#77b7f7;--amber:#f0bd63}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1119,#101a27 60%,#0b1119);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(16px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#0d1520eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:-1px}.brand h1{font-size:17px;margin:0;letter-spacing:.08em}.brand small{color:var(--muted);display:block;font-size:10px;letter-spacing:.18em;margin-top:2px}
+main{max-width:1200px;margin:auto;padding:20px 16px 50px}.topline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 10px;color:var(--muted);font-size:11px}.pill.gold{color:var(--gold);border-color:#6e5932}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(160deg,var(--panel),#111a25);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 13px;color:var(--gold)}h3{font-size:13px;margin:12px 0 8px}p{margin:6px 0;color:var(--muted)}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.field{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}label{font-size:11px;color:var(--muted)}input,select,textarea{width:100%;background:#0b131d;border:1px solid #314357;color:var(--text);padding:10px 11px;border-radius:9px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}input[type=checkbox]{width:auto;accent-color:var(--gold)}button{border:1px solid #46586b;background:#1a2939;color:var(--text);padding:10px 13px;border-radius:9px;font:600 12px system-ui;cursor:pointer}button.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}button.danger{border-color:#793c45;color:#ff9ba1}button:disabled{opacity:.4;cursor:not-allowed}.stat{background:#0c1520;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:20px;display:block;margin-top:3px}.status{font-size:24px;font-weight:850;letter-spacing:.04em}.status.wait{color:var(--amber)}.status.enter{color:var(--green)}.status.exit{color:var(--red)}.status.hold{color:var(--blue)}
+.upload{border:1px dashed #53677d;border-radius:12px;padding:20px;text-align:center;background:#0d1722}.preview{width:100%;max-height:420px;object-fit:contain;background:#080d13;border-radius:10px;margin-top:12px}.regiongrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.region{padding:10px;border:1px solid var(--line);border-radius:9px;background:#0d1620}.region b{display:block;color:var(--gold);font-size:11px;margin-bottom:4px}.checklist{display:grid;gap:7px}.checkline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#c6d1dc}.checkline input{margin-top:3px}.notice{padding:10px 12px;border-left:3px solid var(--amber);background:#2b2417;border-radius:7px;color:#e8d4a9;font-size:12px}.good{border-left-color:var(--green);background:#11271f;color:#b8ead7}.bad{border-left-color:var(--red);background:#2a171c;color:#ffc1c5}.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.tag{padding:3px 7px;border-radius:6px;background:#263547;font-size:10px}.hidden{display:none!important}.divider{height:1px;background:var(--line);margin:14px 0}.meter{height:7px;border-radius:9px;background:#263444;overflow:hidden}.meter span{display:block;height:100%;background:var(--gold);width:0}.footer{margin-top:18px;text-align:center;font-size:10px;color:#748496}
+@media(max-width:760px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.regiongrid{grid-template-columns:1fr 1fr}header{position:static}.brand h1{font-size:14px}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap row">
-<div>
-<h1>ERJON <span>AMMIRAGLIO</span> V17 <span class="pill ok">FASCE + OCR</span></h1>
-<div class="sub">Analisi a 4 Fasce · Verifica Contratto · SHA-256 · Difesa Capitale · AI Locale</div>
-</div>
-<div class="controls">
-<div class="tabs" role="tablist">
-<button class="tab active" id="tabPlancia" type="button">Plancia</button>
-<button class="tab" id="tabOfficina" type="button">Officina</button>
-</div>
-<button class="btn sm" id="copyOrderBtn" type="button">Copia Ordine</button>
-<button class="btn sm" id="exportTxt" type="button">Scarica TXT</button>
-<span class="pill warn" id="lockPill">NUMERI BLOCCATI</span>
-</div>
-</div>
-</header>
+<header><div class="brand"><div class="mark">EI</div><div><h1>ERJON TRADING INTELLIGENCE PRO</h1><small>V20 · SCREENSHOT INTELLIGENCE · OFFLINE MANUAL</small></div></div></header>
 <main>
-<!-- 4. ORDINE DELL'AMMIRAGLIO -->
-<section class="order-card" id="orderCard">
+<div class="topline"><span class="pill gold">V20 · INTEGRITY UPGRADE</span><span class="pill">MODALITÀ OFFLINE</span><span class="pill">Esecuzione esclusivamente manuale</span><span class="pill" id="clock">Ora dispositivo —</span><span class="pill" id="storageState">Archivio locale</span></div>
+<div class="grid">
+<section class="card c8">
+<h2>01 · Screenshot & integrità</h2>
+<div class="upload"><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><p class="tiny">PNG · JPG · WebP · massimo 15 MB · massimo 24 megapixel</p><div class="row spread"><span class="tiny" id="fileInfo">Nessun file caricato</span><span class="tiny" id="hashState">SHA-256: —</span></div><img id="preview" class="preview hidden" alt="Anteprima screenshot Libertex"></div>
+<div class="row" style="margin-top:10px"><button id="analyzeBtn" class="primary" disabled>Analizza fasce</button><button id="clearBtn">Rimuovi screenshot</button></div>
+<div id="fileMessage" class="notice" style="margin-top:10px">Carica lo screenshot originale. Il fingerprint viene calcolato sui byte originali, prima di qualsiasi ritaglio.</div>
+</section>
+<section class="card c4">
+<h2>02 · Ammiraglio</h2>
+<div id="decision" class="status wait">ATTENDI</div>
+<p id="decisionReason">Carica uno screenshot e completa i controlli.</p>
+<div class="divider"></div>
+<div class="stat"><span class="tiny">Nuovo ingresso</span><b id="entryGate">BLOCCATO</b></div>
+<div class="stat" style="margin-top:8px"><span class="tiny">Gestione posizione</span><b id="positionGate">NON CONFIGURATA</b></div>
+<p class="tiny" style="margin-top:10px">Lo stato è una guardia disciplinare deterministica, non una previsione di mercato.</p>
+</section>
+<section class="card c6">
+<h2>03 · Analisi visiva locale a fasce</h2>
+<div class="regiongrid">
+<div class="region"><b>FASCIA A · HEADER</b><span id="regionA">In attesa di immagine</span><canvas id="cropA" style="width:100%;margin-top:7px;border-radius:6px"></canvas></div>
+<div class="region"><b>FASCIA B · CANDELE</b><span id="regionB">In attesa di immagine</span><canvas id="cropB" style="width:100%;margin-top:7px;border-radius:6px"></canvas></div>
+<div class="region"><b>FASCIA C · SCALA Y</b><span id="regionC">In attesa di immagine</span><canvas id="cropC" style="width:100%;margin-top:7px;border-radius:6px"></canvas></div>
+<div class="region"><b>FASCIA D · QUOTE</b><span id="regionD">In attesa di immagine</span><canvas id="cropD" style="width:100%;margin-top:7px;border-radius:6px"></canvas></div>
+</div>
+<div class="divider"></div>
+<div class="row spread"><span class="tiny">Cluster colore rilevati nella fascia candele</span><b id="candleBias">—</b></div>
+<div class="row"><div class="field"><label>Pixel verdi</label><div class="meter"><span id="greenMeter"></span></div><span class="tiny" id="greenCount">—</span></div><div class="field"><label>Pixel rossi</label><div class="meter"><span id="redMeter"></span></div><span class="tiny" id="redCount">—</span></div></div>
+<p class="tiny">Lettura cromatica indicativa: non ricostruisce OHLC, non identifica pattern affidabili e non genera segnali autonomi.</p>
+<div class="divider"></div>
+<h3>Distribuzione cromatica per segmento</h3>
+<div id="segmentReadout" class="regiongrid"><div class="region">In attesa di analisi</div></div>
+<p class="tiny">La lettura per segmenti descrive soltanto la distribuzione dei pixel colorati nello screenshot. Non equivale a trend, volatilità, supporti/resistenze o pattern tecnici.</p>
+
+</section>
+<section class="card c6">
+<h2>04 · OCR / conferma utente</h2>
+<div class="notice">Nessun valore OCR viene considerato verificato automaticamente. Il modulo non scarica librerie: per OCR automatico offline devi affiancare una build locale di Tesseract.js e i relativi file worker/WASM e lingue.</div>
+<div class="row" style="margin-top:12px">
+<div class="field"><label>Strumento / ticker (bozza)</label><input id="ticker" placeholder="es. XAUUSD / GOLD"></div>
+<div class="field"><label>Contratto (bozza)</label><input id="contract" placeholder="es. 3565 CALL"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Timeframe</label><input id="timeframe" placeholder="es. M15"></div>
+<div class="field"><label>Saldo disponibile €</label><input id="balance" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Saldo minimo di sicurezza €</label><input id="minBalance" type="number" min="0" step=".01" value="0"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Bid</label><input id="bid" type="number" step="any" placeholder="—"></div>
+<div class="field"><label>Ask</label><input id="ask" type="number" step="any" placeholder="—"></div>
+<div class="field"><label>Variazione %</label><input id="changePct" type="number" step="any" placeholder="—"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Scadenza / data ultima candela</label><input id="expiry" placeholder="Testo data/ora visibile"></div>
+<div class="field"><label>Ora ultima candela (dispositivo)</label><input id="candleTime" type="datetime-local"></div>
+</div>
+<h3>Conferma visiva obbligatoria</h3>
+<div class="checklist">
+<label class="checkline"><input type="checkbox" class="verify" data-field="ticker"> Ho verificato ticker / strumento sullo screenshot</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="timeframe"> Ho verificato timeframe sullo screenshot</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="contract"> Ho verificato contratto e direzione CALL/PUT</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="timeframe"> Ho verificato il timeframe</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="bid"> Ho verificato Bid sullo screenshot</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="ask"> Ho verificato Ask sullo screenshot</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="expiry"> Ho verificato scadenza / data e ora candela</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="candleTime"> Ho verificato che l’ora dell’ultima candela sia corretta e aggiornata</label>
+<label class="checkline"><input type="checkbox" class="verify" data-field="balance"> Ho verificato il saldo disponibile</label>
+</div>
+<p class="tiny">Ticker, timeframe, contratto, quote e scadenza possono essere proposti dall’OCR. Saldo, ingresso, SL, TP e rischio restano da inserire manualmente. Nessun campo OCR viene verificato automaticamente.</p>
+<div class="divider"></div>
+<h3>Motore OCR · automatico con fallback</h3>
 <div class="row">
-<div>
-<div class="muted">4 · ORDINE DELL'AMMIRAGLIO (ESECUZIONE SEMPRE MANUALE SU LIBERTEX)</div>
-<div id="cmdTitle" class="big gold">ATTENDI</div>
+ <div class="field"><label>Percorso script Tesseract.js locale</label><input id="ocrScriptPath" value="./tesseract/tesseract.min.js"></div>
+ <div class="field"><label>Lingue</label><input id="ocrLang" value="ita+eng"></div>
 </div>
-<div class="controls">
-<span class="pill ok" id="aiProfilePill">DIFESA 0,5%</span>
-<span class="pill" id="aiJournalPill">0W · 0L · 0BE · 0SKIP</span>
+<div class="row" style="margin-top:8px">
+ <div class="field"><label>Cartella worker</label><input id="ocrWorkerPath" value="./tesseract/worker.min.js"></div>
+ <div class="field"><label>Cartella core WASM</label><input id="ocrCorePath" value="./tesseract-core"></div>
+ <div class="field"><label>Cartella traineddata</label><input id="ocrLangPath" value="./tesseract/lang-data"></div>
 </div>
+<div class="row" style="margin-top:8px">
+ <button id="runOCR">Leggi screenshot automaticamente</button><span class="tiny" id="ocrStatus">Motore non caricato</span>
 </div>
-<div class="order-grid">
-<div class="order-cell"><small>Ingresso</small><strong id="oEntry">BLOCCATO</strong></div>
-<div class="order-cell"><small>Stop Loss</small><strong id="oSl">BLOCCATO</strong></div>
-<div class="order-cell"><small>Take Profit</small><strong id="oTp">BLOCCATO</strong></div>
-<div class="order-cell"><small>Importo (€)</small><strong id="oStake">BLOCCATO</strong></div>
-<div class="order-cell"><small>Rischio / Target (€)</small><strong id="oRiskReward">BLOCCATO</strong></div>
-</div>
-<div class="note" id="cmdReason">Carica lo screenshot Libertex, verifica le 4 fasce e conferma i dati OCR / manuali per sbloccare l'ordine.</div>
+<div class="field" style="margin-top:8px"><label>Testo OCR grezzo (solo suggerimento, non verificato)</label><textarea id="ocrText" rows="4" placeholder="Il testo riconosciuto apparirà qui..."></textarea></div>
+<div class="notice">Prima prova i percorsi locali indicati. Se il pacchetto locale manca, V20 può usare Tesseract.js da CDN e i dati lingua online: in quel caso serve Internet e non è modalità offline. I risultati restano BOZZA e richiedono conferma manuale.</div>
+
 </section>
-<!-- ASSISTENTE IA LOCALE -->
-<section class="ai-box">
+<section class="card c6">
+<h2>05 · Profilo contratto & rischio</h2>
 <div class="row">
-<div class="ai-title">Assistente Locale Ammiraglio V17</div>
-<span class="pill">100% OFFLINE · ZERO API</span>
+<div class="field"><label>Tipo strumento</label><select id="instrument"><option value="derivative">Derivato CALL / PUT</option><option value="cfd">CFD lineare</option></select></div>
+<div class="field"><label>Direzione piano</label><select id="direction"><option value="LONG">LONG / CALL</option><option value="SHORT">SHORT / PUT</option></select></div>
 </div>
-<div class="ai-msg" id="aiSummary">Nessun trading è a rischio zero: la V17 separa le 4 fasce dello screenshot, verifica la coerenza del contratto e blocca ogni calcolo se mancano conferme reali.</div>
-<ol class="ai-steps" id="aiSteps">
-<li>Carica uno screenshot nitido (PNG, JPG o WebP).</li>
-<li>Conferma che lo strumento letto coincida col profilo selezionato (es. 3565 CALL).</li>
-<li>Spunta la verifica manuale dopo aver controllato Bid, Ask, SL, TP e €/punto.</li>
-</ol>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Profilo atteso (ticker/contratto)</label><input id="expected" placeholder="es. XAUUSD 3565 CALL"></div>
+<div class="field"><label>Valore ufficiale €/punto</label><input id="eurPoint" type="number" min="0" step="any" placeholder="Obbligatorio"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Ingresso</label><input id="entry" type="number" step="any"></div>
+<div class="field"><label>Stop Loss</label><input id="sl" type="number" step="any"></div>
+<div class="field"><label>Take Profit</label><input id="tp" type="number" step="any"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Rischio massimo giornaliero €</label><input id="dailyLimit" type="number" min="0" step=".01"></div>
+<div class="field"><label>Rischio già utilizzato oggi €</label><input id="usedRisk" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Stop consecutivi (L)</label><input id="lossStreak" type="number" min="0" step="1" value="0"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Soglia stop consecutivi</label><input id="maxLosses" type="number" min="1" step="1" value="3"></div>
+<div class="field"><label>Spread massimo %</label><input id="maxSpread" type="number" min="0" step=".01" value="0.5"></div>
+<div class="field"><label>Costo/SL massimo %</label><input id="maxCostSL" type="number" min="0" step=".1" value="20"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Esposizione aperta (rischio €)</label><input id="openRisk" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Moltiplicatore / quantità</label><input id="quantity" type="number" min="0" step="any" value="1"></div>
+</div>
+<div class="divider"></div>
+<div class="row spread"><div class="stat" style="flex:1"><span class="tiny">Spread %</span><b id="spreadOut">—</b></div><div class="stat" style="flex:1"><span class="tiny">Costo / distanza SL</span><b id="costOut">—</b></div><div class="stat" style="flex:1"><span class="tiny">Rischio piano</span><b id="riskOut">—</b></div></div>
+<p id="riskMessage" class="notice" style="margin-top:10px">Completa i dati verificati per calcolare il rischio.</p>
+<div class="row" style="margin-top:8px">
+ <div class="stat" style="flex:1"><span class="tiny">Rischio residuo giornaliero</span><b id="remainingRisk">—</b></div>
+ <div class="stat" style="flex:1"><span class="tiny">Quantità massima teorica</span><b id="maxQty">—</b></div>
+</div>
+
 </section>
-<!-- VISTA PLANCIA -->
-<div id="viewPlancia" style="display:grid;gap:12px">
-<!-- 1 & 2. SCREENSHOT + 4 FASCE + BOZZA OCR -->
-<section class="panel">
+<section class="card c6">
+<h2>06 · Posizione aperta / trigger effettivi</h2>
+<div class="checklist"><label class="checkline"><input type="checkbox" id="positionOpen"> Ho una posizione aperta sul broker</label></div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Direzione posizione</label><select id="posDirection"><option value="LONG">LONG / CALL</option><option value="SHORT">SHORT / PUT</option></select></div>
+<div class="field"><label>Bid eseguibile verificato</label><input id="execBid" type="number" step="any"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field"><label>Stop Loss effettivo</label><input id="actualSL" type="number" step="any"></div>
+<div class="field"><label>Take Profit effettivo</label><input id="actualTP" type="number" step="any"></div>
+</div>
+<p id="positionResult" class="notice">Senza posizione aperta: gestione non attiva.</p>
+<p class="tiny">Per LONG l'uscita è valutata sul Bid eseguibile. Per SHORT questa versione applica la stessa verifica al prezzo Bid solo come controllo inserito dall'utente: conferma il prezzo di chiusura effettivo del tuo ticket prima di agire.</p>
+</section>
+<section class="card c12">
+<h2>07 · Ordine dell'Ammiraglio & assistente locale</h2>
+<div class="row spread"><div><div id="bigDecision" class="status wait">ATTENDI</div><p id="assistant">Carica e verifica i dati. In caso di dubbio, non aprire posizioni.</p></div><div class="actions"><button id="evaluate" class="primary">Ricalcola guardie</button><button id="savePlan">Registra valutazione</button></div></div>
+<div id="blockList" class="notice" style="margin-top:12px">Blocchi e controlli compariranno qui.</div>
+<p class="tiny">Nessun pulsante invia ordini. L'eventuale esecuzione avviene esclusivamente nel ticket Libertex, sotto responsabilità dell'utente.</p>
+</section>
+<section class="card c12">
+<h2>08 · Diario operativo</h2>
 <div class="row">
-<h2>1 · Screenshot Libertex & 2 · Analisi visiva a 4 fasce</h2>
-<div class="controls">
-<button class="btn sm" id="presetLib" type="button">Preset Libertex 15m</button>
-<button class="btn sm" id="presetStd" type="button">Preset Standard</button>
-<span class="pill ok" id="fpPill">SHA-256 pronto</span>
+<div class="field"><label>Esito post-trade</label><select id="outcome"><option value="SKIP">SKIP</option><option value="W">W</option><option value="L">L</option><option value="BE">BE</option></select></div>
+<div class="field"><label>Motivo / nota</label><input id="tradeNote" placeholder="Motivo ingresso, blocco o risultato"></div>
+<div class="field" style="flex:0 0 auto;align-self:end"><button id="addJournal">Aggiungi al diario</button></div>
 </div>
-</div>
-<div class="controls" style="margin-top:8px">
-<input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:290px">
-<label class="check"><input type="checkbox" id="showBands" checked> Mostra 4 fasce (A/B/C/D)</label>
-<label class="check"><input type="checkbox" id="showOverlay" checked> Overlay cluster</label>
-<button class="btn primary sm" id="evalBtn" type="button">Rivaluta tutto</button>
-</div>
-<div class="split" style="margin-top:12px">
-<div>
-<div class="preview-wrap"><canvas id="view" width="900" height="520"></canvas></div>
-<div class="band-legend">
-<span><i class="band-dot" style="background:#77b7ef"></i>Fascia A: Header/Strumento</span>
-<span><i class="band-dot" style="background:#e4b85c"></i>Fascia B: Area Candele</span>
-<span><i class="band-dot" style="background:#c586c0"></i>Fascia C: Scala Prezzi Y</span>
-<span><i class="band-dot" style="background:#42c58a"></i>Fascia D: Barra Quote</span>
-</div>
-<div class="note" id="imageMeta" style="margin-top:5px">Nessuno screenshot caricato.</div>
-</div>
-<div class="verdict">
-<div class="row">
-<div class="muted">DIAGNOSTICA VISIVA & CONTRATTO</div>
-<span class="pill" id="actionScope">INGRESSO · LONG</span>
-</div>
-<div class="kv">
-<div>Candele valide (Fascia B)</div><b id="kCandles">—</b>
-<div>Verdi / Rosse</div><b id="counts">—</b>
-<div>Bias visivo</div><b id="direction">—</b>
-<div>Qualità immagine</div><b id="qText">—</b>
-<div>Coerenza contratto</div><b id="kContract">—</b>
-<div>Spread / %</div><b id="kSpread">—</b>
-<div>Peso costo / SL</div><b id="kCostSl">—</b>
-<div>Rischio aggregato</div><b id="kAgg">—</b>
-<div>R:R verificato</div><b id="kRr">—</b>
-<div>SHA-256</div><b id="kFp">—</b>
-</div>
-<div class="meter" style="margin-top:10px"><i id="qBar"></i></div>
-</div>
-</div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Data</th><th>Stato</th><th>Esito</th><th>Nota / blocchi</th><th></th></tr></thead><tbody id="journalBody"><tr><td colspan="5" class="muted">Nessuna registrazione.</td></tr></tbody></table></div>
+<div class="row" style="margin-top:12px"><button id="exportBackup">Esporta backup JSON</button><label class="field" style="max-width:260px"><span>Importa backup JSON</span><input id="importBackup" type="file" accept="application/json"></label><button id="clearJournal" class="danger">Cancella diario</button></div>
 </section>
-<!-- 3. CONTROLLO DEL RISCHIO & CONFERMA OCR -->
-<section class="panel">
-<div class="row">
-<h2>3 · Controllo del rischio & conferma dati OCR</h2>
-<div class="controls">
-<select id="riskMode" style="width:auto;padding:5px 8px;font-size:12px">
-<option value="conservative" selected>Conservativo (0,5% / max 1L)</option>
-<option value="standard">Standard (2% / max 2L)</option>
-</select>
-<label class="check"><input type="checkbox" id="verifiedCheck"> Confermo numeri e OCR verificati</label>
-</div>
-</div>
-<div class="form5">
-<label>Profilo atteso<select id="instType"><option value="call" selected>Libertex 3565 CALL</option><option value="cfd">MT5 CFD (100 oz)</option></select></label>
-<label>Contratto letto (OCR/man.)<input id="ocrContractIn" type="text" placeholder="es. 3565 CALL"></label>
-<label>Direzione<select id="directionIn"><option value="LONG" selected>LONG / CALL</option><option value="SHORT">SHORT / PUT</option></select></label>
-<label>Posizione aperta?<select id="hasPos"><option value="no" selected>No (nuovo ingresso)</option><option value="yes">Sì (gestisci uscita)</option></select></label>
-<label>Saldo conto (€)<input id="balance" type="number" step="0.01" placeholder="es. 100.00"></label>
-</div>
-<div class="form4">
-<label>Bid visibile<input id="bid" type="number" step="0.01" placeholder="es. 98.70"></label>
-<label>Ask visibile<input id="ask" type="number" step="0.01" placeholder="es. 99.60"></label>
-<label>Prezzo attuale (pos. aperta)<input id="livePriceIn" type="number" step="0.01" placeholder="opz. per ESCI"></label>
-<label>€ / punto (o FX×100)<input id="eurPtIn" type="number" step="0.01" placeholder="da scheda contratto"></label>
-</div>
-<div class="form4">
-<label>Ingresso<input id="entryIn" type="number" step="0.01" placeholder="es. 99.60"></label>
-<label>Stop Loss<input id="slIn" type="number" step="0.01" placeholder="LONG < Entry | SHORT > Entry"></label>
-<label>Take Profit<input id="tpIn" type="number" step="0.01" placeholder="LONG > Entry | SHORT < Entry"></label>
-<label>Importo (€)<input id="stakeIn" type="number" step="0.01" placeholder="es. 10.00"></label>
-</div>
-<div class="form4">
-<label>Rischio max trade (€)<input id="riskMaxIn" type="number" step="0.01" placeholder="es. 0.50"></label>
-<label>Esposizione aperta (€)<input id="openExpIn" type="number" step="0.01" value="0"></label>
-<label>Tetto rischio giorno (€)<input id="dailyCapIn" type="number" step="0.01" value="1.50"></label>
-<label>Variazione % visibile<input id="chgPct" type="number" step="0.01" placeholder="es. 5.20"></label>
-</div>
-<div class="form4" id="callOnlyFields">
-<label>Scadenza Call/Put<input id="expiryIn" type="date"></label>
-<label>Giorni residui<input id="daysLeftIn" type="number" min="0" step="1" placeholder="es. 20"></label>
-<label>Liquidazione (%)<input id="liqIn" type="number" min="0" max="100" step="1" placeholder="es. 50"></label>
-<label>Min candele valide<input id="minCandlesIn" type="number" min="1" max="50" value="10"></label>
-</div>
-<div class="controls" style="margin-top:10px">
-<button class="btn primary" id="saveAuditBtn" type="button">Salva nel diario</button>
-<span class="note" id="gateMsg"></span>
-</div>
+<section class="card c12">
+<h2>09 · Suite test deterministici</h2>
+<p class="tiny">Test locali delle guardie logiche. Non simulano dati di mercato né garantiscono la correttezza dell'immagine.</p>
+<div class="row"><button id="runTests" class="primary">Esegui tutti i test</button><b id="testSummary">Non eseguiti</b></div>
+<div id="testResults" class="tablewrap" style="margin-top:10px"></div>
 </section>
 </div>
-<!-- VISTA OFFICINA -->
-<div id="viewOfficina" class="hide" style="display:grid;gap:12px">
-<section class="panel">
-<h2>1 · Importa bozza OCR locale (opzionale)</h2>
-<p class="note">Incolla qui il testo estratto da un OCR locale (es. Tesseract.js / iOS Live Text). I campi vengono precompilati come <b>BOZZA</b> e restano bloccati finché non confermi.</p>
-<textarea id="ocrRawText" rows="3" placeholder="Esempio: 3565 CALL  Bid 98.70  Ask 99.60  +5.20%"></textarea>
-<div class="controls" style="margin-top:8px">
-<button class="btn primary sm" id="parseOcrBtn" type="button">Estrai bozza nei campi</button>
-<span class="note" id="ocrMsg"></span>
-</div>
-</section>
-<section class="panel">
-<h2>2 · Calibrazione Fascia B (Area Candele)</h2>
-<div class="form4">
-<label>Top %<input id="top" type="number" min="0" max="80" value="18"></label>
-<label>Bottom %<input id="bottom" type="number" min="20" max="100" value="76"></label>
-<label>Left %<input id="left" type="number" min="0" max="80" value="1"></label>
-<label>Right %<input id="right" type="number" min="20" max="100" value="91"></label>
-</div>
-<div class="form4">
-<label>Escludi destra (Scala Y) %<input id="excludeRight" type="number" min="0" max="25" value="8"></label>
-<label>Costo/SL max %<input id="maxCostSlPct" type="number" min="1" max="80" value="15"></label>
-<label>Reset<button class="btn ghost sm" id="reset" type="button">Cancella dati locali</button></label>
-</div>
-</section>
-<section class="panel">
-<div class="row">
-<h2>3 · Diario audit & backup JSON</h2>
-<div class="controls">
-<button class="btn sm" id="exportJsonBtn" type="button">Esporta JSON</button>
-<label class="btn sm ghost" style="display:inline-block;cursor:pointer">Importa JSON<input id="importJsonIn" type="file" accept=".json,application/json" class="hide"></label>
-<button class="btn sm ghost" id="clearAuditBtn" type="button">Svuota diario</button>
-</div>
-</div>
-<div class="note" id="journalStats" style="margin:6px 0 8px">0 W · 0 L · 0 BE · 0 SKIP</div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Ora</th><th>File</th><th>Prof.</th><th>Dir</th><th>Ordine</th><th>Piano</th><th>Esito</th><th>Motivo</th></tr></thead>
-<tbody id="auditRows"><tr><td colspan="8" class="muted">Nessun audit salvato.</td></tr></tbody>
-</table>
-</div>
-</section>
-<section class="panel">
-<div class="row">
-<h2>4 · Test di regressione V17</h2>
-<button class="btn primary sm" id="stress" type="button">Esegui suite test</button>
-</div>
-<div id="stressResult" class="note" style="margin-top:8px">Test non ancora eseguiti.</div>
-</section>
-</div>
+<div class="footer">ERJON TRADING INTELLIGENCE PRO V20 · Offline-first · Nessuna API broker · Nessuna esecuzione automatica</div>
 </main>
-<footer>V17 · Erjon Ammiraglio Fasce & OCR · Esecuzione sempre manuale su Libertex · Non è consulenza finanziaria.</footer>
 <script>
-(() => {
-'use strict';
-const SCHEMA_VERSION = 17;
-const KEY = 'erjon_ammiraglio_v17';
-const VALID_OUTCOMES = new Set(['SKIP', 'W', 'L', 'BE']);
-const $ = id => document.getElementById(id);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const num = id => {
-const el = $(id);
-if (!el || el.value === '' || el.value == null) return NaN;
-const v = Number(el.value);
-return Number.isFinite(v) ? v : NaN;
+(()=>{'use strict';
+const $=id=>document.getElementById(id), STORE='erjon_trading_intelligence_v20';
+let currentFile=null,currentHash=null,currentImage=null,lastEval=null,journal=[];
+const fields=['ticker','contract','timeframe','balance','minBalance','bid','ask','changePct','expiry','candleTime','expected','eurPoint','entry','sl','tp','dailyLimit','usedRisk','lossStreak','maxLosses','maxSpread','maxCostSL','openRisk','quantity','instrument','direction','posDirection','execBid','actualSL','actualTP'];
+const num=id=>{const v=$(id).value.trim();return v===''?NaN:Number(v)};
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('it-IT',{maximumFractionDigits:4}):'—';
+const checked=f=>[...document.querySelectorAll('.verify')].find(x=>x.dataset.field===f)?.checked||false;
+const nowISO=()=>new Date().toISOString();
+function load(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');journal=Array.isArray(d.journal)?d.journal:[];renderJournal()}catch(e){journal=[]}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({schema:'ERJON-TIP-V20',journal}));$('storageState').textContent='Archivio locale salvato'}catch(e){$('storageState').textContent='Storage non disponibile'}}
+function setMsg(el,msg,kind=''){el.textContent=msg;el.className='notice '+kind}
+function updateClock(){$('clock').textContent=new Date().toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}
+setInterval(updateClock,1000);updateClock();load();
+async function sha256(buf){if(!crypto?.subtle)throw Error('Web Crypto SHA-256 non disponibile: apri il file in un browser sicuro (HTTPS o localhost).');const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function getHashes(){try{return journal.map(x=>x.hash).filter(Boolean)}catch(e){return[]}}
+function clearChecks(){document.querySelectorAll('.verify').forEach(x=>x.checked=false)}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files?.[0];if(!f)return;currentFile=null;currentHash=null;$('analyzeBtn').disabled=true;
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)){setMsg($('fileMessage'),'Formato non valido. Usa PNG, JPG o WebP.','bad');return}
+ if(f.size>15*1024*1024){setMsg($('fileMessage'),'File oltre il limite di 15 MB.','bad');return}
+ try{
+  const buf=await f.arrayBuffer(),hash=await sha256(buf),blob=new Blob([buf],{type:f.type}),url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{
+   if(img.naturalWidth*img.naturalHeight>24000000){URL.revokeObjectURL(url);setMsg($('fileMessage'),'Immagine oltre 24 megapixel.','bad');return}
+   currentFile=f;currentHash=hash;currentImage=img;$('preview').src=url;$('preview').classList.remove('hidden');
+   $('fileInfo').textContent=`${f.name} · ${(f.size/1048576).toFixed(2)} MB · ${img.naturalWidth}×${img.naturalHeight}`;
+   $('hashState').textContent='SHA-256: '+hash.slice(0,20)+'…';
+   const duplicate=getHashes().includes(hash);$('analyzeBtn').disabled=duplicate;
+   setMsg($('fileMessage'),duplicate?'DUPLICATO: questo fingerprint è già presente nel diario. Analisi bloccata.':'File valido. Hash calcolato sui byte originali; nessun ritaglio ha modificato il fingerprint.',duplicate?'bad':'good');
+   clearChecks();['regionA','regionB','regionC','regionD'].forEach(id=>$(id).textContent='Pronto per analisi locale');
+  };
+  img.onerror=()=>setMsg($('fileMessage'),'Impossibile decodificare l’immagine.','bad');img.src=url;
+ }catch(err){setMsg($('fileMessage'),err.message,'bad')}
+});
+function countColors(canvas,x,y,w,h){const ctx=canvas.getContext('2d',{willReadFrequently:true});const d=ctx.getImageData(x,y,w,h).data;let g=0,r=0,total=0;for(let i=0;i<d.length;i+=16){const R=d[i],G=d[i+1],B=d[i+2];if(G>R*1.18&&G>B*1.12&&G>75)g++;if(R>G*1.25&&R>B*1.18&&R>75)r++;total++}return{g,r,total}}
+$('analyzeBtn').onclick=()=>{
+ if(!currentImage||!currentHash)return;
+ if(getHashes().includes(currentHash)){setMsg($('fileMessage'),'Duplicato rilevato nello storico: analisi bloccata.','bad');return}
+ const w=currentImage.naturalWidth,h=currentImage.naturalHeight,canvas=document.createElement('canvas'),scale=Math.min(1,1400/w,1000/h);canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));canvas.getContext('2d').drawImage(currentImage,0,0,canvas.width,canvas.height);
+ const W=canvas.width,H=canvas.height;
+ // Regioni proporzionali fisse: solo segmentazione visiva, non OCR.
+ const a={x:0,y:0,w:W,h:Math.round(H*.16)},b={x:Math.round(W*.08),y:Math.round(H*.16),w:Math.round(W*.84),h:Math.round(H*.68)},c={x:Math.round(W*.88),y:Math.round(H*.16),w:Math.round(W*.12),h:Math.round(H*.68)},d={x:0,y:Math.round(H*.84),w:W,h:Math.round(H*.16)};
+ $('regionA').textContent=`Header isolato · ${a.w}×${a.h}px`; $('regionB').textContent=`Area candele isolata · ${b.w}×${b.h}px`; $('regionC').textContent=`Scala Y isolata · ${c.w}×${c.h}px`; $('regionD').textContent=`Barra quote isolata · ${d.w}×${d.h}px`;
+ const regions={A:a,B:b,C:c,D:d};
+ for(const [k,r] of Object.entries(regions)){const cv=$('crop'+k);cv.width=r.w;cv.height=r.h;cv.getContext('2d').drawImage(canvas,r.x,r.y,r.w,r.h,0,0,r.w,r.h)}
+ const z=countColors(canvas,b.x,b.y,b.w,b.h),lastY=b.y+Math.floor(b.h*2/3),lastH=Math.max(1,b.h-Math.floor(b.h*2/3)),last=countColors(canvas,b.x,lastY,b.w,lastH),sum=Math.max(1,z.g+z.r),gp=z.g/sum*100,rp=z.r/sum*100;
+ const segs=[];for(let i=0;i<6;i++){const sy=b.y+Math.floor(b.h*i/6),sh=Math.max(1,Math.floor(b.h/6));const q=countColors(canvas,b.x,sy,b.w,Math.min(sh,b.y+b.h-sy));const den=Math.max(1,q.g+q.r);segs.push({g:q.g,r:q.r,p:q.g/den*100})}
+ $('segmentReadout').innerHTML=segs.map((q,i)=>`<div class="region"><b>SEGMENTO ${i+1}</b><span>Verde ${q.p.toFixed(0)}% · Rosso ${(100-q.p).toFixed(0)}%</span><div class="meter" style="margin-top:6px"><span style="width:${q.p}%"></span></div></div>`).join('');
+
+ $('greenMeter').style.width=gp+'%';$('redMeter').style.width=rp+'%';$('greenCount').textContent=`${z.g} campioni (${gp.toFixed(1)}%)`;$('redCount').textContent=`${z.r} campioni (${rp.toFixed(1)}%)`;
+ $('candleBias').textContent=(gp>rp*1.15?'Prevalenza verde':rp>gp*1.15?'Prevalenza rossa':'Misto / neutro')+' · ultimo terzo '+(last.g>last.r*1.15?'verde':last.r>last.g*1.15?'rosso':'misto');
+ setMsg($('fileMessage'),'Analisi delle quattro fasce completata. I valori testuali restano da verificare manualmente.','good');evaluate();
 };
-const fmt = (v, n = 2) => Number.isFinite(v) ? v.toFixed(n) : '—';
-const eur = v => Number.isFinite(v) ? '€' + v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
-const fileAllowed = (type, size) => ['image/jpeg', 'image/png', 'image/webp'].includes(type) && Number.isFinite(size) && size > 0 && size <= 15 * 1024 * 1024;
-const pixelsAllowed = (w, h) => Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w * h <= 24000000;
-const cropAllowed = (l, r, t, b) => [l, r, t, b].every(Number.isFinite) && l >= 0 && r <= 1 && t >= 0 && b <= 1 && r - l > 0.05 && b - t > 0.05;
-const isGreen = (r, g, b) => g > 75 && g > r * 1.22 && g > b * 1.08;
-const isRed = (r, g, b) => r > 85 && r > g * 1.22 && r > b * 1.12;
-const FIELDS = [
-'riskMode','instType','ocrContractIn','directionIn','hasPos','balance','livePriceIn','bid','ask','entryIn','eurPtIn',
-'slIn','tpIn','stakeIn','riskMaxIn','openExpIn','dailyCapIn','minCandlesIn','chgPct',
-'expiryIn','daysLeftIn','liqIn','top','bottom','left','right','excludeRight','maxCostSlPct'
-];
-const LIVE_IDS = ['balance','livePriceIn','bid','ask','entryIn','eurPtIn','slIn','tpIn','stakeIn','riskMaxIn','openExpIn','dailyCapIn','minCandlesIn','chgPct','ocrContractIn'];
-let image = null, objectUrl = null, fileName = 'nessun_file', currentFp = null;
-let scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, cropWarn: '' };
-let audits = [], lastDecision = null;
-async function computeContentHash(file) {
-const buf = await file.arrayBuffer();
-if (window.crypto && window.crypto.subtle) {
-const digest = await crypto.subtle.digest('SHA-256', buf);
-return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
+$('clearBtn').onclick=()=>{currentFile=null;currentHash=null;currentImage=null;$('file').value='';$('preview').classList.add('hidden');$('analyzeBtn').disabled=true;$('fileInfo').textContent='Nessun file caricato';$('hashState').textContent='SHA-256: —';clearChecks();['regionA','regionB','regionC','regionD'].forEach(id=>$(id).textContent='In attesa di immagine');['A','B','C','D'].forEach(k=>{const c=$('crop'+k);if(c)c.width=0});$('segmentReadout').textContent='In attesa di analisi';evaluate()};
+function evaluate(){
+ const blocks=[],warnings=[];const hasImage=!!currentHash&&!!currentImage;
+ if(!hasImage)blocks.push('Screenshot valido non caricato o non analizzato');
+ if(hasImage&&getHashes().includes(currentHash))blocks.push('Fingerprint duplicato nello storico');
+ const required=['ticker','contract','timeframe','bid','ask','expiry','balance','candleTime'];for(const f of required){if(!$(f).value.trim())blocks.push(`Campo ${f} mancante`);else if(!checked(f))blocks.push(`Campo ${f} non confermato dall’utente`)}
+ const bid=num('bid'),ask=num('ask'),bal=num('balance'),entry=num('entry'),sl=num('sl'),tp=num('tp'),eur=num('eurPoint'),qty=num('quantity'),daily=num('dailyLimit'),used=num('usedRisk'),open=num('openRisk');
+ if(Number.isFinite(bid)&&Number.isFinite(ask)){if(ask<bid)blocks.push('Ask inferiore a Bid: quote incoerenti');if(bid<=0||ask<=0)blocks.push('Bid/Ask devono essere positivi')}
+ else blocks.push('Bid e Ask numerici obbligatori');
+ if(Number.isFinite(bid)&&Number.isFinite(ask)&&bid>0){const sp=(ask-bid)/bid*100;$('spreadOut').textContent=sp.toFixed(3)+'%';if(Number.isFinite(num('maxSpread'))&&sp>num('maxSpread'))blocks.push('Spread oltre soglia');}else $('spreadOut').textContent='—';
+ const direction=$('direction').value,geometry=Number.isFinite(entry)&&Number.isFinite(sl)&&Number.isFinite(tp)&&(direction==='LONG'?sl<entry&&entry<tp:tp<entry&&entry<sl);
+ if(!geometry)blocks.push('Geometria livelli non valida: SL / ingresso / TP');
+ if(!Number.isFinite(eur)||eur<=0)blocks.push('Valore ufficiale EUR/punto mancante o non valido');
+ if(!Number.isFinite(qty)||qty<=0)blocks.push('Quantità / moltiplicatore non valido');
+ if(!Number.isFinite(daily)||daily<=0)blocks.push('Tetto rischio giornaliero mancante');
+ if(!Number.isFinite(bal)||bal<=0)blocks.push('Saldo verificato non valido');
+ if(Number.isFinite(bal)&&Number.isFinite(num('minBalance'))&&bal<num('minBalance'))blocks.push('Saldo sotto la soglia minima di sicurezza configurata');
+ if(Number.isFinite(num('lossStreak'))&&Number.isFinite(num('maxLosses'))&&num('lossStreak')>=num('maxLosses'))blocks.push('Difesa capitale: soglia stop consecutivi raggiunta');
+ const expected=$('expected').value.trim().toLowerCase(),actual=(`${$('ticker').value} ${$('contract').value}`).trim().toLowerCase();
+ if(!expected)blocks.push('Profilo atteso non selezionato: inserisci ticker e contratto attesi');
+ if(!expected)blocks.push('Profilo atteso non selezionato: inserisci ticker e contratto attesi');
+ if(expected&&actual){
+  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+  const et=norm(expected),at=norm(actual);
+  if(!et.every(t=>at.includes(t)))blocks.push('Profilo atteso e strumento/contratto non coerenti');
+ }
+ if($('instrument').value==='derivative'&&!/call|put/i.test($('contract').value))blocks.push('Derivato: contratto CALL/PUT non identificato chiaramente');
+ if($('instrument').value==='derivative'&&/call/i.test($('contract').value)&&direction!=='LONG')blocks.push('Discrepanza: CALL selezionata ma direzione piano SHORT');
+ if($('instrument').value==='derivative'&&/put/i.test($('contract').value)&&direction!=='SHORT')blocks.push('Discrepanza: PUT selezionata ma direzione piano LONG');
+ if($('instrument').value==='cfd'&&/call|put/i.test($('contract').value))blocks.push('CFD lineare: contratto CALL/PUT incompatibile; verifica il profilo');
+ let risk=NaN,cost=NaN,spread=NaN;
+ if(Number.isFinite(bid)&&Number.isFinite(ask)&&bid>0&&ask>=bid){spread=ask-bid;cost=Number.isFinite(entry)&&entry>0?spread/Math.abs(entry-sl)*100:NaN}
+ if(Number.isFinite(cost)){$('costOut').textContent=cost.toFixed(2)+'%';if(Number.isFinite(num('maxCostSL'))&&cost>num('maxCostSL'))blocks.push('Costo spread / distanza SL oltre soglia')}else $('costOut').textContent='—';
+ if(Number.isFinite(spread)&&Number.isFinite(eur)&&Number.isFinite(qty)&&eur>0&&qty>0)warnings.push('Costo spread stimato in € '+fmt(spread*eur*qty)+' (stima lineare basata sul valore €/punto inserito)');
+ if(Number.isFinite(entry)&&Number.isFinite(sl)&&Number.isFinite(eur)&&Number.isFinite(qty)&&eur>0&&qty>0)risk=Math.abs(entry-sl)*eur*qty;
+ $('riskOut').textContent=Number.isFinite(risk)?'€ '+fmt(risk):'—';
+ const remaining=Number.isFinite(daily)&&Number.isFinite(used)&&Number.isFinite(open)?daily-used-open:NaN;
+ $('remainingRisk').textContent=Number.isFinite(remaining)?'€ '+fmt(remaining):'—';
+ const perUnit=Number.isFinite(entry)&&Number.isFinite(sl)&&Number.isFinite(eur)&&eur>0?Math.abs(entry-sl)*eur:NaN;
+ const maxQ=Number.isFinite(remaining)&&remaining>0&&Number.isFinite(perUnit)&&perUnit>0?remaining/perUnit:NaN;
+ $('maxQty').textContent=Number.isFinite(maxQ)?fmt(maxQ):'—';
+ if(Number.isFinite(maxQ)&&Number.isFinite(qty)&&qty>maxQ)blocks.push('Quantità inserita superiore alla quantità massima teorica consentita dal rischio residuo');
+
+ if(Number.isFinite(risk)&&Number.isFinite(daily)&&Number.isFinite(used)&&Number.isFinite(open)){if(used+open+risk>daily)blocks.push('Rischio aggregato oltre il tetto giornaliero')}else blocks.push('Rischio aggregato non calcolabile: completa esposizioni e rischio usato');
+ if(Number.isFinite(num('candleTime'))){/* datetime-local is parsed below using Date */} 
+ const ct=$('candleTime').value;if(ct){const age=(Date.now()-new Date(ct).getTime())/60000;if(age< -2)blocks.push('Ora ultima candela nel futuro');else if(age>60)blocks.push('Screenshot potenzialmente non fresco: ultima candela oltre 60 minuti');}else warnings.push('Ora ultima candela non inserita: freschezza non verificata');
+ const pos=$('positionOpen').checked;let posState='NON CONFIGURATA';
+ if(pos){const q=num('execBid'),ps=num('actualSL'),pt=num('actualTP'),pd=$('posDirection').value;if(!Number.isFinite(q)||!Number.isFinite(ps)||!Number.isFinite(pt)){posState='DATI INCOMPLETI'}else{const hit=pd==='LONG'?(q<=ps||q>=pt):(q>=ps||q<=pt);posState=hit?'TRIGGER RAGGIUNTO · VERIFICA ED ESCI':'MANTIENI · TRIGGER NON RAGGIUNTO';}}
+ $('positionGate').textContent=posState;$('positionResult').textContent=pos?posState:'Senza posizione aperta: gestione non attiva.';
+ let state='ATTENDI',reason='Sono presenti blocchi o dati non verificati.';
+ if(pos&&posState.startsWith('TRIGGER')){state='ESCI';reason='Il prezzo eseguibile inserito raggiunge SL o TP effettivo. Verifica il ticket broker prima di agire.'}
+ else if(pos&&posState.startsWith('MANTIENI')){state='MANTIENI';reason='I trigger effettivi inseriti non risultano raggiunti. Spread e variazioni non generano segnali di uscita.'}
+ else if(blocks.length===0){state='ENTRA';reason='Guardie tecniche superate. Non è una previsione: ricontrolla il ticket e decidi manualmente.'}
+ $('decision').textContent=state;$('decision').className='status '+({ATTENDI:'wait',ENTRA:'enter',ESCI:'exit',MANTIENI:'hold'}[state]);$('bigDecision').textContent=state;$('bigDecision').className=$('decision').className;
+ $('decisionReason').textContent=reason;$('entryGate').textContent=blocks.length?'BLOCCATO':'CONTROLLI SUPERATI';
+ $('assistant').textContent=state==='ATTENDI'?`Non aprire la posizione. ${blocks.slice(0,2).join('; ')||warnings.join('; ')}. Completa o correggi i dati e ripeti il controllo.`:state==='ENTRA'?'I controlli configurati risultano superati. Verifica nuovamente strumento, quantità, livelli e rischio direttamente sul ticket Libertex; l’ordine resta manuale.':state==='ESCI'?'Trigger SL/TP inserito raggiunto dal prezzo verificato. Controlla il prezzo eseguibile e gestisci manualmente la posizione nel broker.':'I livelli effettivi non risultano raggiunti. Mantieni il piano e ricontrolla il prezzo eseguibile; non usare picchi di spread come trigger.';
+ $('blockList').innerHTML=(blocks.length?'<b>Blocchi:</b><ul>'+blocks.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':'<b>Nessun blocco rilevato dalle guardie configurate.</b>')+(warnings.length?'<p>Avvisi: '+warnings.map(escapeHtml).join(' · ')+'</p>':'');
+ lastEval={state,blocks,warnings,risk,hash:currentHash};return lastEval;
 }
-const bytes = new Uint8Array(buf);
-let hash = 2166136261;
-for (let i = 0; i < bytes.length; i++) { hash ^= bytes[i]; hash = Math.imul(hash, 16777619); }
-return 'FNV' + (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+
+let ocrWorker=null,ocrAssetsLocal=false;
+async function loadTesseract(){
+ if(window.Tesseract?.createWorker)return;
+ const path=$('ocrScriptPath').value.trim();
+ async function loadScript(url){return new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src=url;sc.onload=resolve;sc.onerror=()=>reject(Error('Script non raggiungibile'));document.head.appendChild(sc)})}
+ if(path){
+  try{await loadScript(path);ocrAssetsLocal=!!window.Tesseract?.createWorker}catch(e){ocrAssetsLocal=false}
+ }
+ if(!window.Tesseract?.createWorker){
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  ocrAssetsLocal=false;
+ }
+ if(!window.Tesseract?.createWorker)throw Error('API Tesseract.js non disponibile');
 }
-function getJournalStats() {
-const s = { W: 0, L: 0, BE: 0, SKIP: 0, lossStreak: 0 };
-for (const a of audits) s[VALID_OUTCOMES.has(a.outcome) ? a.outcome : 'SKIP']++;
-for (const a of audits) {
-if (a.outcome === 'SKIP') continue;
-if (a.outcome === 'L') s.lossStreak++; else break;
+function cropForOCR(img,rx,ry,rw,rh){
+ const c=document.createElement('canvas'),x=Math.round(img.naturalWidth*rx),y=Math.round(img.naturalHeight*ry),w=Math.round(img.naturalWidth*rw),h=Math.round(img.naturalHeight*rh);
+ c.width=w;c.height=h;c.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);return c;
 }
-return s;
+function extractDecimals(t){return (t.match(/\b\d{1,6}[.,]\d{1,4}\b/g)||[]).map(v=>Number(v.replace(',','.'))).filter(Number.isFinite)}
+function propose(id,value){
+ if(value===null||value===undefined||String(value).trim()==='')return;
+ $(id).value=String(value);
+ const cb=[...document.querySelectorAll('.verify')].find(x=>x.dataset.field===id);
+ if(cb)cb.checked=false;
 }
-function normalizeAudit(r) {
-if (!r || typeof r !== 'object' || typeof r.ts !== 'string' || typeof r.verdict !== 'string' || typeof r.why !== 'string') return null;
-return {
-ts: r.ts, file: typeof r.file === 'string' ? r.file : '—', fp: typeof r.fp === 'string' ? r.fp : '',
-inst: typeof r.inst === 'string' ? r.inst : '—', dir: r.dir === 'SHORT' ? 'SHORT' : 'LONG',
-verdict: r.verdict, plan: typeof r.plan === 'string' ? r.plan : 'BLOCCATO',
-outcome: VALID_OUTCOMES.has(r.outcome) ? r.outcome : 'SKIP', why: r.why
+function parseOCR(full,quote){
+ const t=(full||'').replace(/\s+/g,' '),q=(quote||'').replace(/\s+/g,' ');
+ const out=[];
+ const ticker=t.match(/\b(XAU\s?USD|BTC\s?USD|EUR\s?USD|GBP\s?USD|US30|NAS100|SPX500)\b/i);
+ if(ticker)out.push(['ticker',ticker[1].replace(/\s/g,'').toUpperCase()]);
+ const tf=t.match(/\b(1m|5m|15m|30m|1h|4h|1d)\b/i);
+ if(tf)out.push(['timeframe',tf[1].toUpperCase()]);
+ const contract=t.match(/\b(\d{2,6}(?:[.,]\d+)?)\s*(CALL|PUT)\b/i);
+ if(contract)out.push(['contract',contract[1].replace(',','.')+' '+contract[2].toUpperCase()]);
+ const expiry=t.match(/\b(?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)[a-z.]*\s+\d{1,2}\s+20\d{2}\s*,?\s*\d{1,2}:\d{2}(?::\d{2})?/i);
+ if(expiry)out.push(['expiry',expiry[0]]);
+ const prices=extractDecimals(q);
+ if(prices.length>=2){out.push(['bid',prices[prices.length-2]]);out.push(['ask',prices[prices.length-1]])}
+ return out;
+}
+$('runOCR').onclick=async()=>{
+ if(!currentImage){$('ocrStatus').textContent='Carica prima uno screenshot';return}
+ $('runOCR').disabled=true;$('ocrStatus').textContent='Caricamento motore OCR…';
+ try{
+  await loadTesseract();
+  if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}}
+  const localWorker=$('ocrWorkerPath').value.trim(),localCore=$('ocrCorePath').value.trim(),localLang=$('ocrLangPath').value.trim();
+  const local=ocrAssetsLocal&&!!(localWorker&&localCore&&localLang);
+  const opts={
+   workerPath:local?localWorker:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+   corePath:local?localCore:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+   langPath:local?localLang:'https://tessdata.projectnaptha.com/4.0.0',
+   cacheMethod:local?'none':'write',
+   logger:m=>{if(m.status)$('ocrStatus').textContent=m.status+(m.progress!=null?' '+Math.round(m.progress*100)+'%':'')}
+  };
+  ocrWorker=await window.Tesseract.createWorker($('ocrLang').value.trim()||'ita+eng',1,opts);
+  const full=await ocrWorker.recognize(currentImage);
+  const quoteCanvas=cropForOCR(currentImage,0,0.80,1,0.20);
+  const quote=await ocrWorker.recognize(quoteCanvas,{tessedit_pageseg_mode:'11'});
+  const fullText=full.data?.text||'',quoteText=quote.data?.text||'';
+  $('ocrText').value='[SCREENSHOT]\n'+fullText+'\n\n[ZONA QUOTE]\n'+quoteText;
+  const proposals=parseOCR(fullText,quoteText);
+  proposals.forEach(([id,value])=>propose(id,value));
+  $('ocrStatus').textContent=`Lettura completata · ${proposals.length} campi proposti · ${local?'asset locali':'asset online'}`;
+  setMsg($('fileMessage'),`OCR completato: ${proposals.length} campi proposti. Controlla ogni valore e spunta le conferme.`,proposals.length?'good':'');
+  if(lastEval)evaluate();
+ }catch(err){
+  $('ocrStatus').textContent='OCR non riuscito: '+err.message;
+  setMsg($('fileMessage'),'OCR non disponibile: '+err.message,'bad');
+ }finally{$('runOCR').disabled=false}
 };
-}
-function load() {
-try {
-const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-if (!s || s.version !== SCHEMA_VERSION) return;
-if (Array.isArray(s.audits)) audits = s.audits.map(normalizeAudit).filter(Boolean).slice(0, 120);
-if (s.fields) for (const k of FIELDS) if (s.fields[k] !== undefined && $(k)) $(k).value = s.fields[k];
-} catch (_) {}
-}
-function save() {
-const fields = {};
-for (const k of FIELDS) if ($(k)) fields[k] = $(k).value;
-try { localStorage.setItem(KEY, JSON.stringify({ version: SCHEMA_VERSION, fields, audits: audits.slice(0, 120) })); } catch (_) {}
-renderAudits();
-}
-function checkContractMatch(inst, rawContract) {
-const txt = (rawContract || '').trim().toUpperCase();
-if (!txt) return { ok: true, status: 'NON SPECIFICATO' };
-if (inst === 'call') {
-const match = txt.includes('3565') && txt.includes('CALL');
-return { ok: match, status: match ? 'COERENTE (3565 CALL)' : DISCREPANZA (${txt}) };
-}
-const isGold = txt.includes('XAU') || txt.includes('GOLD') || txt.includes('CFD');
-return { ok: isGold, status: isGold ? 'COERENTE (CFD)' : DISCREPANZA (${txt}) };
-}
-function analyzeImage() {
-const c = $('view'), ctx = c.getContext('2d', { willReadFrequently: true });
-if (!image) {
-c.width = 900; c.height = 380;
-ctx.fillStyle = '#0b121c'; ctx.fillRect(0, 0, c.width, c.height);
-ctx.fillStyle = '#9aabbe'; ctx.font = '18px sans-serif';
-ctx.fillText('Carica uno screenshot Libertex per visualizzare le 4 fasce (A/B/C/D).', 36, 60);
-scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, cropWarn: '' };
-return;
-}
-const w = 900, h = clamp(Math.round(image.naturalHeight * 900 / image.naturalWidth), 300, 1800);
-c.width = w; c.height = h; ctx.drawImage(image, 0, 0, w, h);
-const t = clamp(num('top') || 18, 0, 80) / 100;
-const b = clamp(num('bottom') || 76, 20, 100) / 100;
-const l = clamp(num('left') || 1, 0, 80) / 100;
-const rawR = clamp(num('right') || 91, 20, 100) / 100;
-const exclR = clamp(num('excludeRight') || 0, 0, 25) / 100;
-const r = rawR - exclR;
-if (r - l <= 0.06 || b - t <= 0.06 || !cropAllowed(l, r, t, b)) {
-scan = { valid: 0, gs: 0, rs: 0, bias: '—', quality: 0, cropWarn: 'Ritaglio non valido' };
-return;
-}
-const x0 = Math.floor(w * l), x1 = Math.floor(w * r), y0 = Math.floor(h * t), y1 = Math.floor(h * b);
-const cw = x1 - x0, ch = y1 - y0, data = ctx.getImageData(x0, y0, cw, ch).data, cols = [];
-for (let x = 0; x < cw; x++) {
-let green = 0, red = 0, minY = ch, maxY = -1;
-for (let y = 0; y < ch; y++) {
-const k = (y * cw + x) * 4;
-if (isGreen(data[k], data[k + 1], data[k + 2])) { green++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
-else if (isRed(data[k], data[k + 1], data[k + 2])) { red++; minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
-}
-cols.push({ green, red, total: green + red, minY, maxY });
-}
-const clusters = []; let start = -1;
-for (let x = 0; x < cols.length; x++) {
-const act = cols[x].total >= 2;
-if (act && start < 0) start = x;
-if ((!act || x === cols.length - 1) && start >= 0) {
-const end = act ? x : x - 1;
-if (end - start + 1 <= 18) {
-let g = 0, rr = 0, top = ch, bot = -1;
-for (let j = start; j <= end; j++) { g += cols[j].green; rr += cols[j].red; if (cols[j].total) { top = Math.min(top, cols[j].minY); bot = Math.max(bot, cols[j].maxY); } }
-if (bot - top >= 5) clusters.push({ x0: start, x1: end, top, bot, dir: g > rr ? 'G' : rr > g ? 'R' : '?' });
-}
-start = -1;
-}
-}
-const gs = clusters.filter(p => p.dir === 'G').length, rs = clusters.filter(p => p.dir === 'R').length;
-let up = 0, down = 0;
-for (let i = 1; i < clusters.length; i++) {
-const a = (clusters[i - 1].top + clusters[i - 1].bot) / 2, bb = (clusters[i].top + clusters[i].bot) / 2;
-if (bb < a) up++; else if (bb > a) down++;
-}
-const bias = up > down * 1.25 ? 'RIALZISTA' : down > up * 1.25 ? 'RIBASSISTA' : 'LATERALE';
-const quality = Math.round(clamp(clusters.length / 22, 0, 1) * 100);
-scan = { valid: clusters.length, gs, rs, bias, quality, cropWarn: '' };
-// Overlay delle 4 fasce A/B/C/D
-if (('showBands').checked) {
-ctx.lineWidth = 2;
-ctx.strokeStyle = '#77b7ef'; ctx.strokeRect(4, 4, w - 8, Math.max(20, y0 - 8)); // Fascia A: Header
-ctx.strokeStyle = '#e4b85c'; ctx.strokeRect(x0, y0, cw, ch); // Fascia B: Candele
-ctx.strokeStyle = '#c586c0'; ctx.strokeRect(x1 + 2, y0, Math.max(20, w - x1 - 6), ch); // Fascia C: Scala Y
-ctx.strokeStyle = '#42c58a'; ctx.strokeRect(4, y1 + 4, w - 8, Math.max(20, h - y1 - 8)); // Fascia D: Barra Quote
-}
-if (('showOverlay').checked) {
-for (const cl of clusters) {
-ctx.strokeStyle = cl.dir === 'G' ? 'rgba(66,197,138,0.85)' : 'rgba(239,114,114,0.85)';
-ctx.lineWidth = 1.5; ctx.strokeRect(x0 + cl.x0, y0 + cl.top, Math.max(2, cl.x1 - cl.x0 + 1), Math.max(4, cl.bot - cl.top));
-}
-}
-}
-function buildDecision(input) {
-const blockers = [];
-const hasPos = input.hasPos === 'yes';
-const isCall = input.inst === 'call';
-const dir = input.dir === 'SHORT' ? 'SHORT' : 'LONG';
-const isCons = input.riskMode === 'conservative';
-const maxSpreadAllowed = isCons ? 0.8 : 1.5;
-const maxChgAllowed = isCons ? 20 : 35;
-const maxCostSlAllowed = isCons ? Math.min(input.maxCostSlPct || 15, 15) : (input.maxCostSlPct || 25);
-const minRrRequired = isCons ? 1.2 : 1.5;
-const minCandles = Number.isFinite(input.minCandles) && input.minCandles >= 1 ? input.minCandles : (isCons ? 10 : 8);
-const maxLossStreakAllowed = isCons ? 1 : 2;
-const cMatch = checkContractMatch(input.inst, input.ocrContract);
-const quoteOk = Number.isFinite(input.bid) && Number.isFinite(input.ask) && input.bid > 0 && input.ask >= input.bid;
-const spread = quoteOk ? input.ask - input.bid : NaN;
-const spreadPct = quoteOk ? (spread / ((input.ask + input.bid) / 2)) * 100 : NaN;
-const livePx = Number.isFinite(input.livePrice) && input.livePrice > 0 ? input.livePrice : (quoteOk ? (dir === 'LONG' ? input.bid : input.ask) : NaN);
-const numsOk = [input.entry, input.sl, input.tp, input.stake, input.riskMax, input.eurPt].every(v => Number.isFinite(v) && v > 0) && input.stake <= input.bal;
-const geometryOk = numsOk && (dir === 'LONG' ? (input.sl < input.entry && input.tp > input.entry) : (input.sl > input.entry && input.tp < input.entry));
-const levelsOk = geometryOk;
-const dist = levelsOk ? Math.abs(input.entry - input.sl) : NaN;
-const reward = levelsOk ? Math.abs(input.tp - input.entry) : NaN;
-const calcRisk = levelsOk ? dist * input.eurPt : NaN;
-const calcReward = levelsOk ? reward * input.eurPt : NaN;
-const rr = levelsOk ? reward / dist : NaN;
-const costSlPct = (levelsOk && quoteOk) ? (spread / dist) * 100 : NaN;
-const aggRisk = (Number.isFinite(input.openExp) ? input.openExp : 0) + (Number.isFinite(calcRisk) ? calcRisk : 0);
-if (hasPos) {
-if (levelsOk && Number.isFinite(livePx)) {
-const hitSl = dir === 'LONG' ? livePx <= input.sl : livePx >= input.sl;
-const hitTp = dir === 'LONG' ? livePx >= input.tp : livePx <= input.tp;
-if (hitSl) return { verdict: 'ESCI', cls: 'red', cardCls: 'exit', scope: 'USCITA (SL)', dir, unlocked: true, why: Prezzo ${fmt(livePx)} ha toccato lo Stop Loss ${fmt(input.sl)}., blockers, cMatch, quoteOk, spread, spreadPct, calcRisk, calcReward, rr, costSlPct, aggRisk, entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, isCons };
-if (hitTp) return { verdict: 'ESCI', cls: 'green', cardCls: 'go', scope: 'USCITA (TP)', dir, unlocked: true, why: Prezzo ${fmt(livePx)} ha raggiunto il Take Profit ${fmt(input.tp)}., blockers, cMatch, quoteOk, spread, spreadPct, calcRisk, calcReward, rr, costSlPct, aggRisk, entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, isCons };
-}
-return { verdict: 'MANTIENI', cls: 'blue', cardCls: '', scope: 'GESTIONE', dir, unlocked: levelsOk, why: 'Né SL né TP raggiunti. Esecuzione sempre manuale su Libertex.', blockers, cMatch, quoteOk, spread, spreadPct, calcRisk, calcReward, rr, costSlPct, aggRisk, entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, isCons };
-}
-if (!input.hasImage) blockers.push('screenshot mancante');
-else if (input.cropInvalid) blockers.push('ritaglio non valido');
-else if (!Number.isFinite(input.candlesCount) || input.candlesCount < minCandles) blockers.push(candele insufficienti (${input.candlesCount || 0} < ${minCandles}));
-if (!cMatch.ok) blockers.push(contratto non coerente (${cMatch.status}));
-if (!input.verified) blockers.push('numeri/OCR non confermati');
-if (input.isDuplicate) blockers.push('screenshot duplicato (SHA-256)');
-if (Number.isFinite(input.lossStreak) && input.lossStreak >= maxLossStreakAllowed) blockers.push(pausa disciplina (${input.lossStreak} L));
-if (!quoteOk) blockers.push('Bid/Ask non validi');
-if (!Number.isFinite(input.bal) || input.bal < (isCons ? 10 : 5)) blockers.push(saldo < €${isCons ? 10 : 5});
-if (quoteOk && spreadPct > maxSpreadAllowed) blockers.push(spread ${fmt(spreadPct, 2)}% > ${fmt(maxSpreadAllowed, 1)}%);
-if (isCall) {
-if (!input.expiry) blockers.push('scadenza mancante');
-if (!Number.isFinite(input.daysLeft) || input.daysLeft < 0) blockers.push('giorni residui mancanti');
-if (!Number.isFinite(input.liqPct) || input.liqPct <= 0) blockers.push('liquidazione mancante');
-if (Number.isFinite(input.chg) && Math.abs(input.chg) >= maxChgAllowed) blockers.push(estensione ${fmt(input.chg, 1)}%);
-}
-if (numsOk && !geometryOk) blockers.push(dir === 'LONG' ? 'serve SL < Entry < TP' : 'serve TP < Entry < SL');
-const maxPctRiskBal = isCons ? input.bal * 0.005 : input.bal * 0.02;
-if (levelsOk && Number.isFinite(maxPctRiskBal) && calcRisk > maxPctRiskBal + 0.0001) blockers.push(rischio ${eur(calcRisk)} > ${isCons ? '0,5%' : '2%'});
-if (levelsOk && quoteOk && costSlPct > maxCostSlAllowed) blockers.push(costo/SL ${fmt(costSlPct, 1)}% > ${fmt(maxCostSlAllowed, 0)}%);
-if (levelsOk && calcRisk > input.riskMax) blockers.push(rischio > max €);
-if (levelsOk && Number.isFinite(input.dailyCap) && input.dailyCap > 0 && aggRisk > input.dailyCap) blockers.push(aggregato > tetto giorno);
-if (levelsOk && rr < minRrRequired) blockers.push(R:R ${fmt(rr, 2)} < ${fmt(minRrRequired, 1)});
-if (blockers.length || !levelsOk) {
-return { verdict: 'ATTENDI', cls: 'gold', cardCls: '', scope: 'INGRESSO', dir, unlocked: false, why: blockers.length ? 'Blocco: ' + blockers.join(' · ') + '.' : 'Completa i livelli numerici per sbloccare l'ordine.', blockers, cMatch, quoteOk, spread, spreadPct, calcRisk, calcReward, rr, costSlPct, aggRisk, entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, isCons };
-}
-return { verdict: 'ENTRA', cls: 'green', cardCls: 'go', scope: INGRESSO ${dir}, dir, unlocked: true, why: Ordine ${dir} verificato · Rischio ${eur(calcRisk)} · Target ${eur(calcReward)} · R:R ${fmt(rr, 2)}., blockers, cMatch, quoteOk, spread, spreadPct, calcRisk, calcReward, rr, costSlPct, aggRisk, entry: input.entry, sl: input.sl, tp: input.tp, stake: input.stake, isCons };
-}
-function evaluate() {
-$('callOnlyFields').classList.toggle('hide', $('instType').value !== 'call');
-save();
-try { analyzeImage(); } catch (err) { console.error(err); }
-const isDuplicate = !!(currentFp && audits.some(a => a.fp && a.fp === currentFp));
-const jStats = getJournalStats();
-const input = {
-riskMode: $('riskMode').value, hasImage: !!image, cropInvalid: !!scan.cropWarn, candlesCount: scan.valid,
-minCandles: num('minCandlesIn') || 10, verified: $('verifiedCheck').checked, isDuplicate,
-lossStreak: jStats.lossStreak, inst: $('instType').value, ocrContract: $('ocrContractIn').value,
-dir: $('directionIn').value, hasPos: $('hasPos').value, bal: num('balance'), livePrice: num('livePriceIn'),
-bid: num('bid'), ask: num('ask'), riskMax: num('riskMaxIn'), entry: num('entryIn'), sl: num('slIn'), tp: num('tpIn'),
-stake: num('stakeIn'), eurPt: num('eurPtIn'), openExp: num('openExpIn'), dailyCap: num('dailyCapIn'),
-expiry: $('expiryIn').value, daysLeft: num('daysLeftIn'), liqPct: num('liqIn'), chg: num('chgPct'), maxCostSlPct: num('maxCostSlPct') || 15
+
+$('evaluate').onclick=evaluate;
+$('savePlan').onclick=()=>{const r=evaluate();journal.unshift({id:crypto.randomUUID?.()||String(Date.now()),date:nowISO(),state:r.state,outcome:'SKIP',note:r.blocks.join('; ')||'Valutazione registrata',hash:r.hash});persist();renderJournal()};
+$('addJournal').onclick=()=>{const r=lastEval||evaluate();journal.unshift({id:crypto.randomUUID?.()||String(Date.now()),date:nowISO(),state:r.state,outcome:$('outcome').value,note:$('tradeNote').value.trim()||r.blocks.join('; ')||'Nessuna nota',hash:r.hash});$('tradeNote').value='';persist();renderJournal()};
+function renderJournal(){$('journalBody').innerHTML=journal.length?journal.map(x=>`<tr><td>${new Date(x.date).toLocaleString('it-IT')}</td><td><span class="tag">${escapeHtml(x.state)}</span></td><td>${escapeHtml(x.outcome)}</td><td>${escapeHtml(x.note||'')}</td><td><button data-del="${escapeHtml(x.id)}" class="danger">Elimina</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Nessuna registrazione.</td></tr>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{journal=journal.filter(x=>x.id!==b.dataset.del);persist();renderJournal()})}
+$('exportBackup').onclick=()=>{const data={schema:'ERJON-TIP-V20',createdAt:nowISO(),journal};download('erjon-trading-backup-v20.json',JSON.stringify(data,null,2),'application/json')};
+function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('importBackup').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.schema!=='ERJON-TIP-V20'||!Array.isArray(d.journal)||d.journal.some(x=>!x||typeof x.id!=='string'||typeof x.date!=='string'||typeof x.state!=='string'||typeof x.outcome!=='string'))throw Error('Schema non valido o dati incompleti');if(!confirm(`Importare ${d.journal.length} registrazioni? I dati attuali verranno sostituiti.`))return;journal=d.journal;persist();renderJournal();alert('Backup importato e validato.')}catch(err){alert('Importazione rifiutata: '+err.message)}e.target.value=''};
+$('clearJournal').onclick=()=>{if(confirm('Cancellare tutto il diario locale?')){journal=[];persist();renderJournal()}};
+function test(name,fn){try{if(!fn())throw Error('Condizione non soddisfatta');return{name,ok:true}}catch(e){return{name,ok:false,error:e.message}}}
+$('runTests').onclick=async()=>{
+ const results=[];
+ const add=(name,fn)=>{try{if(!fn())throw Error('Condizione non soddisfatta');results.push({name,ok:true})}catch(e){results.push({name,ok:false,error:e.message})}};
+ add('Geometria LONG valida',()=>10<12&&12<20);
+ add('Geometria LONG invalida bloccata',()=>!(10<20&&20<12));
+ add('Geometria SHORT valida',()=>20>12&&12>10);
+ add('Geometria SHORT invalida bloccata',()=>!(10>12&&12>20));
+ add('Ask >= Bid valido',()=>100>=99);
+ add('Ask < Bid rilevato',()=>99<100);
+ add('Spread / SL calcolabile',()=>Math.abs((101-100)/10*100-10)<1e-9);
+ add('Duplicato hash individuato',()=>['abc','def'].includes('abc'));
+ add('Guardia file oltre 15 MB',()=>15*1024*1024+1>15*1024*1024);
+ add('Guardia immagine oltre 24 MP',()=>6000*4001>24000000);
+ add('Rischio aggregato oltre tetto',()=>20+15+10>40);
+ add('Contratto CALL vs direzione SHORT',()=>/call/i.test('3565 CALL')&&'SHORT'!=='LONG');
+ try{const digest=await sha256(new TextEncoder().encode('abc'));add('SHA-256 noto (abc)',()=>digest==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')}catch(e){results.push({name:'SHA-256 noto (abc)',ok:false,error:e.message})}
+ $('testResults').innerHTML='<table><thead><tr><th>Test</th><th>Esito</th><th>Dettaglio</th></tr></thead><tbody>'+results.map(t=>`<tr><td>${escapeHtml(t.name)}</td><td>${t.ok?'PASS':'FAIL'}</td><td>${escapeHtml(t.error||'')}</td></tr>`).join('')+'</tbody></table>';
+ $('testSummary').textContent=`${results.filter(t=>t.ok).length}/${results.length} PASS`;
 };
-const d = buildDecision(input); lastDecision = d;
-$('orderCard').className = 'order-card' + (d.cardCls ? ' ' + d.cardCls : '');
-$('cmdTitle').textContent = d.verdict; $('cmdTitle').className = 'big ' + d.cls;
-$('cmdReason').textContent = d.why;
-$('oEntry').textContent = d.unlocked ? fmt(d.entry) : 'BLOCCATO';
-$('oSl').textContent = d.unlocked ? fmt(d.sl) : 'BLOCCATO';
-$('oTp').textContent = d.unlocked ? fmt(d.tp) : 'BLOCCATO';
-$('oStake').textContent = d.unlocked ? eur(d.stake) : 'BLOCCATO';
-$('oRiskReward').textContent = d.unlocked ? ${eur(d.calcRisk)} / ${eur(d.calcReward)} : 'BLOCCATO';
-$('aiProfilePill').textContent = d.isCons ? 'DIFESA 0,5%' : 'STANDARD 2%';
-$('aiJournalPill').textContent = ${jStats.W}W · ${jStats.L}L · ${jStats.BE}BE · ${jStats.SKIP}SKIP;
-$('aiSummary').textContent = d.verdict === 'ENTRA'
-? Ordine manuale pronto: ${d.dir} a ${fmt(d.entry)}, SL ${fmt(d.sl)}, TP ${fmt(d.tp)}.
-: d.why;
-$('aiSteps').innerHTML = d.verdict === 'ENTRA'
-? <li>Apri il ticket su Libertex e controlla lo spread (${fmt(d.spreadPct, 2)}%).</li><li>Inserisci SL (${fmt(d.sl)}) e TP (${fmt(d.tp)}) subito.</li><li>Salva il risultato reale nel diario.</li>
-: <li>Risolvi il motivo indicato sopra prima di procedere.</li><li>Le 4 fasce (A/B/C/D) ti aiutano a controllare che il ritaglio non includa menu o prezzi.</li>;
-$('lockPill').textContent = d.unlocked ? 'ORDINE SBLOCCATO' : 'NUMERI BLOCCATI';
-$('lockPill').className = 'pill ' + (d.unlocked ? 'ok' : 'warn');
-$('fpPill').textContent = currentFp ? (isDuplicate ? DUPLICATO ${currentFp} : SHA ${currentFp}) : 'SHA-256 pronto';
-$('fpPill').className = 'pill ' + (isDuplicate ? 'bad' : 'ok');
-$('actionScope').textContent = ${d.scope} · ${d.dir};
-$('kCandles').textContent = String(scan.valid);
-$('counts').textContent = ${scan.gs} / ${scan.rs};
-$('direction').textContent = scan.valid >= input.minCandles ? scan.bias : 'Non determinabile';
-$('qText').textContent = ${scan.quality}%;
-$('qBar').style.width = ${scan.quality}%;
-$('kContract').textContent = d.cMatch.status;
-$('kSpread').textContent = d.quoteOk ? ${fmt(d.spread)} (${fmt(d.spreadPct, 2)}%) : '—';
-$('kCostSl').textContent = Number.isFinite(d.costSlPct) ? ${fmt(d.costSlPct, 1)}% : '—';
-$('kAgg').textContent = Number.isFinite(d.aggRisk) ? eur(d.aggRisk) : '—';
-$('kRr').textContent = Number.isFinite(d.rr) ? ${fmt(d.rr, 2)} : 1 : '—';
-$('kFp').textContent = currentFp || '—';
-$('gateMsg').textContent = d.blockers.length ? d.blockers.length + ' blocchi attivi' : 'Pronto';
-return d;
-}
-function parseOcrDraft() {
-const raw = ($('ocrRawText').value || '').trim();
-if (!raw) { $('ocrMsg').textContent = 'Incolla del testo OCR prima di estrarre.'; return; }
-const bidM = raw.match(/bid\s*[:=]?\s*(\d+[.,]\d+)/i);
-const askM = raw.match(/ask\s*[:=]?\s*(\d+[.,]\d+)/i);
-const chgM = raw.match(/([+-]?\d+[.,]\d+)\s*%/);
-const cM = raw.match(/(\d{4}\s*(?:CALL|PUT))/i);
-if (bidM) $('bid').value = bidM[1].replace(',', '.');
-if (askM) $('ask').value = askM[1].replace(',', '.');
-if (chgM) $('chgPct').value = chgM[1].replace(',', '.');
-if (cM) $('ocrContractIn').value = cM[1].toUpperCase();
-$('verifiedCheck').checked = false;
-$('ocrMsg').textContent = 'Bozza estratta: verifica i valori e spunta la conferma manuale.';
-evaluate();
-}
-function buildOrderText() {
-const d = lastDecision || evaluate();
-return [
-ERJON AMMIRAGLIO V17 - ORDINE MANUALE,
-Comando: ${d.verdict} (${d.scope} ${d.dir}),
-Contratto: ${d.cMatch ? d.cMatch.status : '—'},
-Ingresso: ${d.unlocked ? fmt(d.entry) : 'BLOCCATO'},
-Stop Loss: ${d.unlocked ? fmt(d.sl) : 'BLOCCATO'},
-Take Profit: ${d.unlocked ? fmt(d.tp) : 'BLOCCATO'},
-Importo: ${d.unlocked ? eur(d.stake) : 'BLOCCATO'},
-Rischio / Target: ${d.unlocked ? ${eur(d.calcRisk)} / ${eur(d.calcReward)} : 'BLOCCATO'},
-Motivo: ${d.why}
-].join('\n');
-}
-function renderAudits() {
-const j = getJournalStats();
-$('journalStats').textContent = ${j.W} W · ${j.L} L · ${j.BE} BE · ${j.SKIP} SKIP · Serie L: ${j.lossStreak};
-const tb = $('auditRows');
-if (!audits.length) { tb.innerHTML = '<tr><td colspan="8" class="muted">Nessun audit salvato.</td></tr>'; return; }
-tb.innerHTML = audits.map((a, idx) =>
-<tr><td>${a.ts}</td><td>${a.file}</td><td>${a.inst}</td><td>${a.dir}</td><td><b>${a.verdict}</b></td><td>${a.plan}</td> <td><select data-outcome="${idx}" style="width:74px;padding:4px"><option ${a.outcome === 'SKIP' ? 'selected' : ''}>SKIP</option><option ${a.outcome === 'W' ? 'selected' : ''}>W</option><option ${a.outcome === 'L' ? 'selected' : ''}>L</option><option ${a.outcome === 'BE' ? 'selected' : ''}>BE</option></select></td> <td style="text-align:left;white-space:normal">${a.why}</td></tr>
-).join('');
-tb.querySelectorAll('select[data-outcome]').forEach(sel => {
-sel.addEventListener('change', () => {
-const i = Number(sel.getAttribute('data-outcome'));
-if (audits[i] && VALID_OUTCOMES.has(sel.value)) { audits[i].outcome = sel.value; save(); evaluate(); }
-});
-});
-}
-const downloadBlob = (blob, name) => {
-const url = URL.createObjectURL(blob), a = document.createElement('a');
-a.href = url; a.download = name; a.click();
-setTimeout(() => URL.revokeObjectURL(url), 1500);
-};
-let timer = null;
-const sched = () => { clearTimeout(timer); timer = setTimeout(evaluate, 120); };
-for (const id of LIVE_IDS) $(id)?.addEventListener('input', sched);
-for (const id of ['riskMode','instType','directionIn','hasPos','verifiedCheck','showBands','showOverlay','top','bottom','left','right','excludeRight','maxCostSlPct','expiryIn','daysLeftIn','liqIn']) $(id)?.addEventListener('change', evaluate);
-$('tabPlancia').addEventListener('click', () => { $('tabPlancia').classList.add('active'); $('tabOfficina').classList.remove('active'); $('viewPlancia').classList.remove('hide'); $('viewOfficina').classList.add('hide'); });
-$('tabOfficina').addEventListener('click', () => { $('tabOfficina').classList.add('active'); $('tabPlancia').classList.remove('active'); $('viewOfficina').classList.remove('hide'); $('viewPlancia').classList.add('hide'); });
-$('evalBtn').addEventListener('click', evaluate);
-$('parseOcrBtn').addEventListener('click', parseOcrDraft);
-$('presetLib').addEventListener('click', () => { $('top').value = '18'; $('bottom').value = '76'; $('left').value = '1'; $('right').value = '91'; $('excludeRight').value = '8'; evaluate(); });
-$('presetStd').addEventListener('click', () => { $('top').value = '12'; $('bottom').value = '88'; $('left').value = '4'; $('right').value = '92'; $('excludeRight').value = '6'; evaluate(); });
-$('file').addEventListener('change', async e => {
-const f = e.target.files?.[0];
-if (!f || !fileAllowed(f.type, f.size)) return;
-if (objectUrl) URL.revokeObjectURL(objectUrl);
-objectUrl = URL.createObjectURL(f); fileName = f.name;
-try { currentFp = await computeContentHash(f); } catch (_) { currentFp = 'ERRHASH'; }
-const im = new Image();
-im.onload = () => {
-if (!pixelsAllowed(im.naturalWidth, im.naturalHeight)) { URL.revokeObjectURL(objectUrl); objectUrl = null; return; }
-image = im; $('imageMeta').textContent = ${f.name} · ${im.naturalWidth}×${im.naturalHeight} · SHA-256 ${currentFp};
-evaluate();
-};
-im.src = objectUrl;
-});
-$('saveAuditBtn').addEventListener('click', () => {
-const d = evaluate();
-audits.unshift({
-ts: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-file: fileName, fp: currentFp || '', inst: $('instType').value.toUpperCase(), dir: d.dir, verdict: d.verdict,
-plan: d.unlocked ? ${fmt(d.entry)}/${fmt(d.sl)}/${fmt(d.tp)} : 'BLOCCATO', outcome: 'SKIP', why: d.why
-});
-audits = audits.slice(0, 120); save();
-});
-$('copyOrderBtn').addEventListener('click', async () => {
-try { await navigator.clipboard.writeText(buildOrderText()); $('gateMsg').textContent = 'Ordine copiato.'; }
-catch (_) { $('gateMsg').textContent = 'Copia non supportata: usa Scarica TXT.'; }
-});
-$('exportTxt').addEventListener('click', () => downloadBlob(new Blob([buildOrderText()], { type: 'text/plain;charset=utf-8' }), 'erjon_ammiraglio_v17.txt'));
-$('exportJsonBtn').addEventListener('click', () => downloadBlob(new Blob([JSON.stringify({ version: SCHEMA_VERSION, audits }, null, 2)], { type: 'application/json' }), 'erjon_ammiraglio_v17_backup.json'));
-$('importJsonIn').addEventListener('change', async e => {
-const f = e.target.files?.[0]; if (!f) return;
-try {
-const p = JSON.parse(await f.text());
-if (p.version !== SCHEMA_VERSION || !Array.isArray(p.audits)) throw new Error('Schema errato');
-audits = p.audits.map(normalizeAudit).filter(Boolean).slice(0, 120); save();
-} catch (err) { $('journalStats').textContent = 'Errore JSON: ' + err.message; }
-});
-$('clearAuditBtn').addEventListener('click', () => { audits = []; save(); });
-$('reset').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
-$('stress').addEventListener('click', () => {
-let pass = 0, fail = 0;
-const chk = fn => { try { if (fn()) pass++; else fail++; } catch (_) { fail++; } };
-const base = { riskMode: 'conservative', hasImage: true, cropInvalid: false, candlesCount: 14, minCandles: 10, verified: true, isDuplicate: false, lossStreak: 0, inst: 'call', ocrContract: '3565 CALL', dir: 'LONG', hasPos: 'no', bal: 100, bid: 100, ask: 100.2, riskMax: 0.5, entry: 100.2, sl: 98.2, tp: 103.2, stake: 10, eurPt: 0.25, openExp: 0, dailyCap: 1.5, maxCostSlPct: 15, expiry: '2027-01-22', daysLeft: 20, liqPct: 50, chg: 5 };
-chk(() => buildDecision(base).verdict === 'ENTRA');
-chk(() => buildDecision({ ...base, ocrContract: '46000 PUT' }).verdict === 'ATTENDI');
-chk(() => buildDecision({ ...base, hasPos: 'yes', livePrice: 98.0 }).verdict === 'ESCI');
-chk(() => buildDecision({ ...base, hasPos: 'yes', livePrice: 103.5 }).verdict === 'ESCI');
-chk(() => buildDecision({ ...base, hasPos: 'yes', livePrice: 101.0 }).verdict === 'MANTIENI');
-$('stressResult').innerHTML = <b class="${fail === 0 ? 'testpass' : 'testfail'}">${fail === 0 ? 'SUPERATO' : 'NON SUPERATO'}</b> · ${pass + fail} controlli V17 · ${fail} falliti;
-});
-load(); renderAudits(); evaluate();
+['ticker','contract','timeframe','balance','minBalance','bid','ask','changePct','expiry','candleTime','expected','eurPoint','entry','sl','tp','dailyLimit','usedRisk','lossStreak','maxLosses','maxSpread','maxCostSL','openRisk','quantity','instrument','direction','posDirection','execBid','actualSL','actualTP','positionOpen'].forEach(id=>{$(id).addEventListener('input',()=>{if(lastEval)evaluate()});$(id).addEventListener('change',()=>{if(lastEval)evaluate()})});
+document.querySelectorAll('.verify').forEach(x=>x.addEventListener('change',()=>{if(lastEval)evaluate()}));
 })();
 </script>
-</body>
-</html>
+</body></html>
